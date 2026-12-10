@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eval Frameworks for LLM &amp;amp; Agentic Applications · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="benchmarks.html">Benchmarks</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="eval-frameworks-for-llm-agentic-applications">Eval Frameworks for LLM &amp; Agentic Applications</h1>
+<p>Last updated: 2026-12-10</p>
+<p><strong>What this space is:</strong> tools and practices for checking whether an LLM-powered product (chatbot, voice agent, tool-using agent, RAG system) does what it should, keeps doing it after every prompt, model or tool change, and stays safe. In practice it combines <strong>test harnesses</strong> (datasets + graders + runners), <strong>observability platforms</strong> (traces → scores → datasets), <strong>simulators</strong> (synthetic users and callers), and <strong>red-teaming scanners</strong>. Late 2026 it is consolidating fast: model labs and data platforms are buying eval vendors (OpenAI–Promptfoo, ClickHouse–Langfuse, Cisco/Splunk–Galileo, Anthropic took in the Humanloop team), and OpenAI has <strong>shut down its own hosted Evals product (30 Nov 2026)</strong>.</p>
+<p>Files in this folder:
+- <a href="landscape.html">landscape.md</a>: tool-by-tool profiles plus a comparison matrix
+- <a href="practices.html">practices.md</a>: a playbook for setting up an eval framework, with agent and multi-turn specifics and anti-patterns
+- <a href="benchmarks.html">benchmarks.md</a>: public agent and LLM benchmarks, current leaders, and why they are not product evals
+- <a href="sources.html">sources.md</a>: a monthly monitoring watchlist (feeds, people, queries, creative signals)
+- <a href="updates/2026-12.html">updates/2026-12.md</a>: baseline "what's new" for Sep–Dec 2026</p>
+<hr />
+<h2 id="tldr-for-a-practitioner-10-lines">TL;DR for a practitioner (10 lines)</h2>
+<ol>
+<li>Start with <strong>error analysis on real transcripts</strong>, not with a tool or a metric library. Write metrics only for the failure modes you actually see (<a href="https://hamel.dev/blog/posts/evals-faq/">Hamel &amp; Shreya FAQ</a>).</li>
+<li>Begin with <strong>20–50 tasks taken from real failures</strong>. That is enough at the start (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, Jan 2026</a>).</li>
+<li>Prefer <strong>code-based checks</strong> (state, tool arguments, policy rules). Use LLM judges only for what code can't check, and <strong>calibrate them against human labels</strong>.</li>
+<li>For customer-facing agents, report <strong>pass^k (consistency)</strong>, not only pass@1. At 75% per trial, pass^3 is about 42%.</li>
+<li><strong>Grade outcomes, not exact paths.</strong> Check the final DB or CRM state plus a few must and must-not tool calls.</li>
+<li>Multi-turn CX agents need <strong>user simulation</strong> (personas × scenarios), as in τ-bench. Since Oct 2026 τ-bench 2.0 covers voice and six languages.</li>
+<li>Keep a <strong>regression suite near 100%</strong> as a CI gate, and a separate <strong>capability suite</strong> you hill-climb on.</li>
+<li>Close the loop: <strong>production traces → flagged failures → new dataset rows</strong>. Pick a platform that makes this one click.</li>
+<li>New in late 2026: <strong>"decision models"</strong> (TypeSafe Jev, OpenAI Decisions API, Microsoft-Decision-1.1) are a cheap, calibrated alternative to LLM judges for classification-style checks. Tune their thresholds yourself.</li>
+<li>Avoid lock-in. Use <strong>OpenTelemetry/OpenInference</strong> tracing and keep datasets and graders in your repo. Vendors are being acquired and shut down (OpenAI Evals ended 2026-11-30).</li>
+</ol>
+<hr />
+<h2 id="mental-model">Mental model</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Typical tooling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Offline evals</strong></td>
+<td>Run a fixed dataset through the app before shipping, score it, compare with a baseline</td>
+<td>promptfoo, DeepEval, Inspect, Braintrust/LangSmith experiments</td>
+</tr>
+<tr>
+<td><strong>Online evals</strong></td>
+<td>Score sampled production traces asynchronously (judges, code checks, user signals)</td>
+<td>Langfuse, Phoenix/Arize AX, Braintrust, LangSmith, MLflow, Foundry continuous eval, AgentCore Evaluations</td>
+</tr>
+<tr>
+<td><strong>Unit / regression evals</strong></td>
+<td>Small, fast, deterministic assertions per behavior; run on every PR; expected pass rate near 100%</td>
+<td>promptfoo assertions, DeepEval + pytest, Vitest/Jest evals</td>
+</tr>
+<tr>
+<td><strong>Capability evals</strong></td>
+<td>Hard tasks with a low starting pass rate; you hill-climb on them; graduate them into regression when they saturate</td>
+<td>Inspect, Harbor, custom</td>
+</tr>
+<tr>
+<td><strong>LLM-as-judge</strong></td>
+<td>A model grades output against a rubric. Needs a binary/ordinal scale, one judge per dimension, and validation against human labels (TPR/TNR)</td>
+<td>All platforms; Patronus Glider, Galileo Luna-2, decision models</td>
+</tr>
+<tr>
+<td><strong>Human review</strong></td>
+<td>Domain experts label traces. This is the gold standard and is used to calibrate judges</td>
+<td>Annotation queues in Langfuse, LangSmith, Braintrust, Phoenix, Foundry (preview)</td>
+</tr>
+<tr>
+<td><strong>Trajectory / tool-call evals</strong></td>
+<td>Check the tool selected, arguments, ordering constraints, final environment state, and loops</td>
+<td>DeepEval agent metrics, LangChain agentevals, Vertex/Agent Platform trajectory metrics, AgentCore tool-selection accuracy</td>
+</tr>
+<tr>
+<td><strong>Multi-turn conversation evals</strong></td>
+<td>Score per turn and per conversation (task completion, policy adherence, frustration, handoff)</td>
+<td>DeepEval ConversationalGEval, Foundry multi-turn (preview Nov 2026), MLflow session scorers, Giskard v3</td>
+</tr>
+<tr>
+<td><strong>Simulation-based evals</strong></td>
+<td>An LLM plays the user or caller (persona, goal, noise, interruptions) against your agent; then you grade the transcript and final state</td>
+<td>τ-bench, DeepEval/Confident simulator, Coval, Cekura, Hamming, Bluejay, Agent Platform "Agent Simulation"</td>
+</tr>
+<tr>
+<td><strong>Red-teaming / safety</strong></td>
+<td>Adversarial probing (prompt injection, jailbreaks, data exfiltration, harmful content, policy bypass)</td>
+<td>promptfoo redteam, garak, PyRIT, DeepTeam, Giskard scan</td>
+</tr>
+<tr>
+<td><strong>Benchmarks vs product evals</strong></td>
+<td>Public benchmarks rank models on generic tasks. Product evals measure <em>your</em> agent on <em>your</em> policies, tools, users and failure modes</td>
+<td>See <a href="benchmarks.html">benchmarks.md</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-id-pick-for-what">What I'd pick for what</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Pick</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI regression gate for prompts and agents, code-first, any model</td>
+<td><strong>promptfoo</strong> (MIT, YAML; now OpenAI-owned) or <strong>DeepEval</strong> (pytest-native)</td>
+<td>Mature assertions, matrix runs, red-team built in; both run in GitHub Actions</td>
+</tr>
+<tr>
+<td>Multi-turn chat or voice CX agent with simulated customers</td>
+<td><strong>DeepEval / Confident AI</strong> simulator (text + voice since v4.1–4.3); for voice at scale, <strong>Coval</strong> or <strong>Cekura</strong>; for research-grade, use the <strong>τ-bench 2.0</strong> harness</td>
+<td>Persona simulation, voice connectors (SIP/Twilio/LiveKit), DTMF, audio-quality metrics</td>
+</tr>
+<tr>
+<td>Self-hosted observability + evals + annotation (data residency)</td>
+<td><strong>Langfuse</strong> (MIT core, ClickHouse-owned) or <strong>Arize Phoenix</strong> (ELv2)</td>
+<td>OTel-native, annotation queues, trace→dataset loop</td>
+</tr>
+<tr>
+<td>Team-wide eval platform with strong experiment UX</td>
+<td><strong>Braintrust</strong> or <strong>LangSmith</strong></td>
+<td>Experiments, diffing, online scoring, human review; LangSmith if you're on LangGraph</td>
+</tr>
+<tr>
+<td>Rigorous agent capability evals in sandboxes</td>
+<td><strong>Inspect AI</strong> (UK AISI) or <strong>Harbor</strong></td>
+<td>Docker/K8s sandboxes, external agents (Claude Code/Codex), 200+ ready-made evals</td>
+</tr>
+<tr>
+<td>Already on Databricks or MLflow</td>
+<td><strong>MLflow 3.x GenAI eval</strong></td>
+<td>Judges, session scorers, online evaluation, issue detection (3.18)</td>
+</tr>
+<tr>
+<td>Azure / GCP / AWS-native shop</td>
+<td><strong>Foundry Evaluations</strong> / <strong>Agent Platform Evaluation</strong> / <strong>AgentCore Evaluations</strong></td>
+<td>Built-in agent evaluators, continuous eval, governance; weaker portability</td>
+</tr>
+<tr>
+<td>Cheap, high-volume classification judges</td>
+<td><strong>Decision models</strong> (Jev, OpenAI Decisions, Microsoft-Decision-1.1), or Phoenix/MLflow/DeepEval integrations</td>
+<td>Roughly 100× cheaper than generative judges; calibrated probabilities; you still must tune thresholds</td>
+</tr>
+<tr>
+<td>Security red-teaming before launch</td>
+<td><strong>promptfoo redteam</strong> + <strong>garak</strong>; <strong>PyRIT</strong> for orchestration</td>
+<td>Different probe libraries; use more than one</td>
+</tr>
+<tr>
+<td>Migrating off OpenAI hosted Evals</td>
+<td><strong>promptfoo</strong> (OpenAI's named replacement)</td>
+<td>See the <a href="https://developers.openai.com/api/docs/deprecations">deprecations page</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-questions-to-track-monthly">Open questions (to track monthly)</h2>
+<ul>
+<li><strong>Vendor survival and independence.</strong> Will promptfoo stay model-neutral inside OpenAI? Will Langfuse stay MIT under ClickHouse? What happens to Galileo users now that it is "Splunk Agent Observability"?</li>
+<li><strong>Decision models as judges.</strong> Do Jev, OpenAI Decisions and Microsoft-Decision-1.1 hold up on independent evaluations? No large-scale independent reproduction was found as of Dec 2026.</li>
+<li><strong>Auto-eval and hill-climb agents</strong> (Anthropic <code>build-eval</code>/<code>hillclimb</code>, LangSmith Engine, Foundry agent optimizer, Arize Eval Health agent, MLflow issue detection). Do they overfit evals? Hamel's critique: they skip error analysis.</li>
+<li><strong>Voice-agent eval standards.</strong> τ-voice and voice-v2 vs vendor simulators. Is there a shared metric set for latency, barge-in and entity capture?</li>
+<li><strong>Benchmark validity.</strong> Benchmarks saturate and get contaminated (SWE-bench Verified dropped by OpenAI; Terminal-Bench reissued 2.0→2.1→3.0→4.0→4.1 in 13 months; the BFCL v4 critique).</li>
+<li><strong>Multi-agent / A2A evals.</strong> Tooling is still thin. Google lists it as an open item.</li>
+</ul>
+<h2 id="latest">Latest</h2>
+<ul>
+<li><strong>Dec 2026</strong> — baseline covering Sep–Dec 2026: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
+</ul></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

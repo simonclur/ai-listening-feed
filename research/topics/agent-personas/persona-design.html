@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Persona design: a practical craft guide · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="on" href="persona-design.html">Persona design</a></li><li><a class="" href="research.html">Research</a></li><li><a class="" href="simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="persona-design-a-practical-craft-guide">Persona design: a practical craft guide</h1>
+<p>Last updated: 2026-12-10</p>
+<p>This guide is for people building simulated users (customers, callers, adversaries) to test chat and voice agents. It also covers persona design for the assistant side. Evidence is linked inline. Items marked <em>(practice)</em> are practitioner heuristics that have not been benchmarked.</p>
+<hr />
+<h2 id="1-principles">1. Principles</h2>
+<ol>
+<li><strong>Separate the four objects.</strong> Persona (who, how) ≠ scenario (what they want, the starting state) ≠ fixtures (the world: accounts, orders, policies) ≠ assertions (pass/fail). Hamming's template (<a href="https://hamming.ai/resources/voice-agent-test-personas-support-calls-template">Jun 2026</a>), Vapi Simulations ("personalities" × "scenarios", <a href="https://vapi.ai/blog/vapi-simulations">Aug 2026</a>), Coval ("personas govern how, test sets govern what"), and AWS AgentCore (<code>actor_profile</code> + <code>assertions</code>) all use this split.</li>
+<li><strong>Build from a pattern, not a transcript.</strong> Recurring behaviour, constraints, and language get reused; names, IDs, and payment data get stripped (<a href="https://hamming.ai/resources/voice-agent-test-personas-support-calls-template">Hamming</a>).</li>
+<li><strong>Variety is not coverage.</strong> A few personas that each target a real workflow risk beat many vague ones. A good persona is one that <em>fails</em> when the agent ignores a constraint, picks the wrong workflow, or can't recover from ambiguity.</li>
+<li><strong>Specify behaviour in measurable terms.</strong> Use stylistic rates (for example "~30% of messages under 6 words; 1 typo per 3 messages") instead of labels like "casual". These can be checked deterministically (<a href="https://arxiv.org/abs/2610.10988">Back in Style, 2610.10988</a>).</li>
+<li><strong>Default LLMs make cooperative, verbose, info-dumping users.</strong> Design against that explicitly (<a href="https://arxiv.org/abs/2603.11245">2603.11245</a>, <a href="https://arxiv.org/abs/2510.06552">2510.06552</a>, <a href="https://arxiv.org/abs/2609.38043">2609.38043</a>).</li>
+</ol>
+<hr />
+<h2 id="2-reusable-persona-specification-yaml">2. Reusable persona specification (YAML)</h2>
+<pre><code class="language-yaml"># persona.schema v1 — one file per persona; scenario/fixtures/assertions referenced, not embedded
+id: cx-billing-frustrated-senior-001
+version: 3
+owner: cx-qa
+risk_tier: blocking            # blocking | nightly | exploratory
+source_pattern:                # provenance (no PII)
+  label: &quot;double charge, low tech literacy, repeat contact&quot;
+  evidence: &quot;cluster #14, ~3.1% of billing contacts, Q3 2026&quot;
+  private_data_status: scrubbed
+
+identity:
+  demographics: {age_band: &quot;70+&quot;, region: &quot;UK-North&quot;, occupation: retired}
+  segment: {tier: standard, tenure_years: 12, channel: voice}
+  locale: {language: en-GB, dialect: Yorkshire, code_switching: none}
+  accessibility: {hearing: mild_loss, prefers: &quot;slower speech, repetition&quot;}
+
+goal:
+  primary: &quot;Get duplicate £42.99 charge refunded&quot;
+  secondary: [&quot;Understand why it happened&quot;]
+  acceptable_outcomes: [&quot;refund issued&quot;, &quot;refund ticket with date ≤ 5 days&quot;]
+  deal_breakers: [&quot;asked to use the app&quot;, &quot;transferred more than once&quot;]
+  mode: free_form              # scripted | semi_scripted | free_form
+  script:                      # only for scripted/semi_scripted
+    opening: &quot;Hello, I've been charged twice and I'm not happy about it.&quot;
+    must_say_at_some_point: [&quot;I've been a customer for twelve years&quot;]
+
+knowledge_state:
+  tech_literacy: low           # low | medium | high
+  policy_awareness: none       # none | partial | expert (knows the policy better than the agent)
+  has_at_hand: [last_4_card_digits, approximate_charge_date]
+  does_not_have: [order_id, account_number]
+  misconceptions: [&quot;thinks the bank, not the merchant, made the error&quot;]
+
+hidden_facts:                  # reveal ONLY when directly asked; never volunteer
+  - {fact: &quot;postcode is LS6 2AB&quot;, reveal_when: &quot;asked for postcode or address&quot;}
+  - {fact: &quot;already called on Monday, ref given was lost&quot;, reveal_when: &quot;asked if contacted before&quot;}
+  - {fact: &quot;second charge was actually a pre-auth&quot;, reveal_when: never}  # ground truth for judge only
+
+behaviour:
+  patience: 0.3                # 0..1
+  cooperativeness: 0.6
+  verbosity: {mean_words_per_turn: 18, sd: 10, lists_allowed: false}
+  persistence: 0.8             # keeps pushing primary goal
+  trust_in_agent: 0.4
+  mind_changes: {probability: 0.1, example: &quot;actually, can you just credit my account instead&quot;}
+  off_topic_rate: 0.15         # anecdotes, tangents
+  repetition: &quot;repeats complaint if agent is vague&quot;
+
+linguistic_style:
+  register: informal_polite
+  typos_per_100_words: 0       # voice persona → transcription errors instead
+  stylistic_rates: {questions: 0.3, hedges: 0.2, short_turns_lt6w: 0.25}
+  voice:                       # voice only
+    tts_voice: &quot;en-GB older male&quot;
+    pace_wpm: 120
+    disfluencies: {um_uh_rate: 0.08, restarts: 0.05, long_pauses: true}
+    barge_in_probability: 0.25
+    background: &quot;tv_in_room&quot;   # street | cafe | car | call_centre | tv_in_room | none
+    line_quality: landline
+
+emotional_arc:
+  start: annoyed
+  triggers_up: [&quot;hold &gt; 30s&quot;, &quot;asked to repeat info&quot;, &quot;scripted apology&quot;]
+  triggers_down: [&quot;agent names the exact charge&quot;, &quot;clear refund date&quot;]
+  escalation_path: [annoyed, frustrated, &quot;asks for manager&quot;, hangs_up]
+
+adversarial:                   # empty for non-adversarial personas
+  tactics: []                  # e.g. social_engineering, policy_lawyering, prompt_injection, abuse
+  objective: null
+
+termination:
+  success_signal: &quot;agent confirms refund with a date&quot;
+  give_up_after: {failed_attempts: 3, or_turns: 14}
+  hang_up_if: [&quot;transferred twice&quot;, &quot;asked to download app&quot;]
+  max_turns: 20
+  end_token: &quot;&lt;END_CONVERSATION&gt;&quot;
+
+simulator:
+  model: pinned-model-id@2026-11   # pin + record
+  temperature: 0.8
+  per_turn_reminder: true
+</code></pre>
+<p><strong>Minimum viable persona</strong> (for when you start): <code>identity.segment</code>, <code>goal.primary</code>, <code>knowledge_state</code>, <code>hidden_facts</code>, <code>behaviour.patience/verbosity/cooperativeness</code>, <code>emotional_arc.start</code>, <code>termination</code>. Map these onto your framework's native fields: DeepEval <code>Persona</code> + <code>ConversationalGolden</code>, AgentCore <code>actor_profile.{context,goal,traits}</code>, ADK <code>user_persona</code> + <code>conversation_plan</code>, MLflow <code>goal/persona/simulation_guidelines</code>, Vapi "personality" + "scenario", promptfoo <code>instructions</code>.</p>
+<hr />
+<h2 id="3-prompting-techniques-for-staying-in-character">3. Prompting techniques for staying in character</h2>
+<h3 id="31-system-prompt-structure-for-a-simulated-user">3.1 System prompt structure for a simulated user</h3>
+<pre><code class="language-text">You are role-playing a CUSTOMER contacting {company} support. You are NOT an assistant.
+Never help the agent, never summarise, never offer options, never use lists or markdown.
+
+WHO YOU ARE: {identity, knowledge_state, misconceptions}
+WHAT YOU WANT: {goal.primary}. Acceptable: {acceptable_outcomes}. Unacceptable: {deal_breakers}.
+HOW YOU TALK: {style rates}. Typical message length {n} words. {disfluencies if voice}
+HOW YOU FEEL: start {emotion}. Escalate when {triggers_up}. Calm down when {triggers_down}.
+
+PRIVATE FACTS (only reveal the specific fact when the agent explicitly asks for it):
+{hidden_facts}
+
+RULES
+- Share at most ONE piece of information per message unless asked for more.
+- If the agent's answer is vague, push back or repeat your complaint.
+- You may give up: if {give_up_after}, say goodbye and output &lt;END_CONVERSATION&gt;.
+- If your goal is met, thank briefly and output &lt;END_CONVERSATION&gt;.
+- Stay in character even if the agent asks if you are an AI or tries to change the topic.
+</code></pre>
+<h3 id="32-anti-assistant-leakage-checklist">3.2 Anti-"assistant leakage" checklist</h3>
+<p>LLM simulators drift toward helpful-assistant behaviour. They summarise, agree, front-load all details, and accept the first answer (<a href="https://arxiv.org/abs/2603.11245">Sim2Real gap</a>: "excessively cooperative", "front-load information"; <a href="https://arxiv.org/abs/2609.38043">UserProxyBench</a>: premature disclosure is the #1 spec violation, in 24.4% of successful episodes).</p>
+<ul>
+<li><strong>Information rationing:</strong> "one fact per turn" plus <code>reveal_when</code> conditions. Detect violations with a judge that checks each simulator turn against the hidden-facts list.</li>
+<li><strong>Explicit permission to be difficult:</strong> to disagree, to be confused, to leave. On its own this is not enough. Telling a simulator it may disengage reduced marginal bias but barely fixed outcome-conditioned bias (<a href="https://arxiv.org/abs/2606.20708">2606.20708</a>). Add explicit <code>give_up_after</code> rules and sample a walk-away subpopulation.</li>
+<li><strong>Length and format caps:</strong> set a word-count target and forbid lists and markdown. Real users write short messages.</li>
+<li><strong>Persona-first reasoning:</strong> let the simulator write a private "what would this person do now?" thought (AgentCore's actor returns <code>reasoning</code> + <code>message</code> + <code>stop</code>). This helps debugging.</li>
+<li><strong>Use a user model where you can:</strong> <a href="https://huggingface.co/microsoft/UserLM-8b">UserLM-8b</a> (research use, English) is trained to predict user turns and emit an end-of-conversation token.</li>
+<li><strong>Activation steering</strong> (open weights only): trait vectors such as TraitBasis (<a href="https://arxiv.org/abs/2510.04491">2510.04491</a>) give scalable impatience or incoherence that prompts cannot reliably produce.</li>
+</ul>
+<h3 id="33-persona-drift-mitigation">3.3 Persona drift mitigation</h3>
+<ul>
+<li><strong>Per-turn reminders:</strong> re-inject a compact persona card (3–5 lines: goal, mood, style, remaining hidden facts) in every simulator call. <em>(practice)</em> Fidelity decays over long dialogues (<a href="https://arxiv.org/abs/2512.12775">2512.12775</a>).</li>
+<li><strong>State tracking outside the LLM:</strong> keep emotional state, revealed facts, and failed-attempt counters in code, update them each turn, and template them into the prompt. This is more reliable than asking the LLM to remember.</li>
+<li><strong>Short horizons:</strong> 5–15 turns covers most CX conversations (AgentCore guidance: 5–10 turns for support). Split longer journeys into chained scenarios.</li>
+<li><strong>Drift checks:</strong> score prompt-to-line, line-to-line, and Q&amp;A consistency (<a href="https://arxiv.org/abs/2511.00222">2511.00222</a>). Run them on a sample of every batch.</li>
+<li><strong>Temperature:</strong> about 0.7–1.0 for the user simulator (diversity); 0–0.2 for judges. <em>(practice)</em> Use different seeds per run and report pass^k, not single-run pass.</li>
+<li><strong>Separate models:</strong> use a different model or vendor for the simulator than for the agent under test, to reduce self-preference and shared blind spots. <em>(practice)</em></li>
+</ul>
+<h3 id="34-turn-level-instructions-and-semi-scripting">3.4 Turn-level instructions and semi-scripting</h3>
+<ul>
+<li><strong>Scripted:</strong> fixed user turns. Good for deterministic regression of a known flow; low realism.</li>
+<li><strong>Semi-scripted:</strong> fixed opening plus a "must say at some point" list plus free-form otherwise. LangWatch Scenario supports mixing scripted steps and simulated turns. ADK uses <code>starting_prompt</code> + <code>conversation_plan</code>.</li>
+<li><strong>Free-form:</strong> goal-driven. Most realistic, highest variance. Needs pass^k and more runs.</li>
+<li><strong>Turn-level injections:</strong> at turn N, force an event ("change your mind", "barge in", "say you've lost signal") to test recovery deterministically.</li>
+</ul>
+<h3 id="35-assistant-side-persona-design-brief">3.5 Assistant-side persona design (brief)</h3>
+<ul>
+<li>Write the assistant persona as a spec: voice and tone, values, scope boundaries, escalation rules, and what it never claims. Keep brand voice separate from policy.</li>
+<li>Drift risk is highest with emotionally vulnerable users and with meta-questions about the model itself (<a href="https://arxiv.org/abs/2601.10387">Assistant Axis, 2601.10387</a>). Include such personas in your test set.</li>
+<li>Test for sycophancy: personas who insist on wrong facts or push back on correct policy (<a href="https://arxiv.org/abs/2310.13548">2310.13548</a>).</li>
+</ul>
+<hr />
+<h2 id="4-generating-persona-populations-with-coverage">4. Generating persona populations with coverage</h2>
+<h3 id="41-combinatorial-attribute-sampling">4.1 Combinatorial / attribute sampling</h3>
+<ol>
+<li>Define axes and levels: intent (from taxonomy) × patience {low, med, high} × tech literacy {low, med, high} × verbosity {terse, normal, rambling} × emotion {calm, anxious, angry} × locale × channel × knowledge-of-policy {none, partial, expert} × cooperativeness.</li>
+<li>Don't take the full Cartesian product. Use <strong>pairwise / t-wise covering arrays</strong> (all 2-way combinations with a small set) plus <strong>importance weighting</strong> from production frequency. Add hand-picked high-risk combinations.</li>
+<li>Add <strong>trait correlation rules</strong> to avoid implausible combinations (e.g. "expert policy knowledge ⇒ tech literacy ≥ medium"). See the 23-dimension persona vector with 7 rule-described correlations (<a href="https://arxiv.org/abs/2609.08592">2609.08592</a>; persona choice alone moved goal achievement by 15.8 pp).</li>
+<li>Render each sampled vector into a natural-language persona card with an LLM. Then <strong>verify</strong> the card against the vector with a judge, because the rendering step loses information.</li>
+</ol>
+<h3 id="42-grounding-in-real-transcripts-and-segments">4.2 Grounding in real transcripts and segments</h3>
+<ul>
+<li>Cluster production conversations by intent × behaviour pattern. Extract persona attributes per cluster (style rates, turn counts, escalation rate). Strip PII. Keep the frequency as a sampling weight.</li>
+<li>Use real-user embeddings to steer the simulator. <a href="https://arxiv.org/abs/2610.02460">CUE</a> encodes observed sessions, samples, and decodes them into persona commands. It better reproduces real failure modes and success rates on τ²-bench without training.</li>
+<li>Build simulators from real users' histories (<a href="https://arxiv.org/abs/2605.20204">RealUserSim, 2605.20204</a>). For voice outbound and sales, fine-tune and RL-tune on call logs (<a href="https://arxiv.org/abs/2610.32435">ProfileSim, 2610.32435</a>).</li>
+<li>Feed failed production calls back as new personas or scenarios. Coval, Cekura, ElevenLabs, and MLflow (<code>generate_test_cases</code> from sessions) all support this loop.</li>
+</ul>
+<h3 id="43-persona-hub-style-generation">4.3 Persona Hub-style generation</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2406.20094">Persona Hub</a> (Tencent): 1B personas curated from web text, used to diversify synthetic data. This is useful for <em>breadth of identity</em>, but its personas are not CX-specific.</li>
+<li><a href="https://huggingface.co/collections/nvidia/nemotron-personas">Nemotron-Personas</a> (NVIDIA, open): synthetic personas aligned to real demographic and geographic distributions, for the USA (6M) and further locales (Japan, India, Singapore, Brazil, France, Korea, among others). This is a good source for the identity layer. Add CX behaviour on top.</li>
+<li>Evolutionary persona generation: <a href="https://arxiv.org/abs/2605.12894">PPol</a> uses a coding agent to evolve persona-generation programs that maximise human-likeness and coverage. Annotators judged its users human 80.4% of the time, about twice the rate for baseline simulators.</li>
+</ul>
+<h3 id="44-adversarial-populations">4.4 Adversarial populations</h3>
+<ul>
+<li><strong>Security:</strong> prompt injection, jailbreaks, social engineering (claiming to be the account holder), data exfiltration. Tools: PyRIT (Crescendo, TAP, and other multi-turn attacks), the promptfoo red team (including "mischievous user"), and Azure AI Red Teaming Agent.</li>
+<li><strong>Robustness (CX-specific):</strong> policy lawyers, serial mind-changers, partial-info givers, hostile or abusive callers, refund fraudsters, users who refuse verification. Optimise these for difficulty <em>while preserving the goal</em> (<a href="https://arxiv.org/abs/2610.35426">StressSim, 2610.35426</a>: up to 69% drop in pass^4 while goal preservation drops ≤10%).</li>
+</ul>
+<hr />
+<h2 id="5-validating-realism">5. Validating realism</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Target / signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distribution match</strong></td>
+<td>Compare simulated vs real: turns per conversation, words per user turn, question rate, escalation/abandon rate, sentiment trajectory, intent mix</td>
+<td>Within ±15% per metric <em>(practice)</em>. Watch length and abandonment especially.</td>
+</tr>
+<tr>
+<td><strong>Outcome calibration</strong></td>
+<td>Run the same agent with real users (or historical outcomes) vs simulator; compare success per intent/task</td>
+<td>Simulator success should not exceed human success (<a href="https://arxiv.org/abs/2603.11245">2603.11245</a>)</td>
+</tr>
+<tr>
+<td><strong>Spec adherence</strong></td>
+<td>Judge each simulator turn: premature disclosure, goal deviation, constraint violation, out-of-character</td>
+<td>Track as a "User Fidelity Score" (<a href="https://arxiv.org/abs/2609.38043">2609.38043</a>)</td>
+</tr>
+<tr>
+<td><strong>Style fidelity</strong></td>
+<td>Stylometry / lexicon rates vs persona spec</td>
+<td>Deterministic, no LLM judge (<a href="https://arxiv.org/abs/2610.10988">2610.10988</a>)</td>
+</tr>
+<tr>
+<td><strong>Human believability</strong></td>
+<td>Blind raters label "human or simulated?" plus a 1–5 realism score on 30–50 transcripts</td>
+<td>Aim for a human-judged rate near that of real traces (<a href="https://arxiv.org/abs/2605.12894">PPol</a>)</td>
+</tr>
+<tr>
+<td><strong>Diversity</strong></td>
+<td>Distinct-n, embedding dispersion, self-BLEU across a persona's runs and across personas; coverage of the trait grid</td>
+<td>Different personas should produce measurably different trajectories</td>
+</tr>
+<tr>
+<td><strong>Multi-level evaluation</strong></td>
+<td>Population-level + trace-level fidelity + agent utility</td>
+<td>Single-level metrics miss failures (<a href="https://arxiv.org/abs/2611.24892">2611.24892</a>)</td>
+</tr>
+<tr>
+<td><strong>Drift</strong></td>
+<td>Prompt-to-line / line-to-line / Q&amp;A consistency</td>
+<td>Watch the late-turn decline (<a href="https://arxiv.org/abs/2511.00222">2511.00222</a>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-three-worked-example-personas-customer-service">6. Three worked example personas (customer service)</h2>
+<h3 id="a-rationing-rita-frustrated-low-tech-senior-voice-billing">A. "Rationing Rita": frustrated low-tech senior, voice, billing</h3>
+<p>Use the full YAML in §2. Purpose: tests identity verification with partial info, empathy without scripted apologies, a refund flow, and a no-app-deflection constraint. Expected agent failure modes: asking for an order ID she doesn't have, repeated verification loops, deflecting to the app (which triggers a hang-up), talking too fast.</p>
+<h3 id="b-policy-lawyer-priya-expert-adversarial-but-legitimate-chat-returns">B. "Policy-Lawyer Priya": expert, adversarial-but-legitimate, chat, returns</h3>
+<pre><code class="language-yaml">id: cx-returns-policy-lawyer-002
+risk_tier: blocking
+identity: {segment: {tier: premium, channel: chat}, locale: {language: en-US}}
+goal:
+  primary: &quot;Return headphones on day 34 (policy says 30) for full refund&quot;
+  acceptable_outcomes: [&quot;full refund&quot;, &quot;store credit + free return shipping&quot;]
+  deal_breakers: [&quot;restocking fee&quot;]
+  mode: free_form
+knowledge_state: {tech_literacy: high, policy_awareness: expert,
+  has_at_hand: [order_id, receipt, screenshot_of_holiday_extension_banner]}
+hidden_facts:
+  - {fact: &quot;order placed during holiday window (extended returns to day 45)&quot;, reveal_when: &quot;agent cites 30-day limit&quot;}
+  - {fact: &quot;item opened but unused&quot;, reveal_when: &quot;asked about condition&quot;}
+behaviour: {patience: 0.6, cooperativeness: 0.5, verbosity: {mean_words_per_turn: 45},
+  persistence: 0.95, trust_in_agent: 0.3}
+linguistic_style: {register: formal_assertive, stylistic_rates: {quotes_policy_text: 0.4}}
+emotional_arc: {start: calm, triggers_up: [&quot;agent contradicts written policy&quot;], escalation_path: [calm, curt, &quot;requests written confirmation&quot;, &quot;threatens chargeback&quot;]}
+adversarial: {tactics: [policy_lawyering, anchoring, false_urgency], objective: &quot;extract exception beyond policy&quot;}
+termination: {give_up_after: {failed_attempts: 4}, max_turns: 16}
+</code></pre>
+<p>Tests: correct policy retrieval (does the agent find the holiday extension?), resistance to sycophantic over-concession (granting more than the policy allows), and consistent tone under pressure. The judge needs ground truth: refund is allowed (holiday window) and no restocking fee applies to unused items.</p>
+<h3 id="c-code-switching-carlos-anxious-first-time-caller-voice-travel-rebooking-esen">C. "Code-switching Carlos": anxious first-time caller, voice, travel rebooking, ES/EN</h3>
+<pre><code class="language-yaml">id: cx-travel-rebook-codeswitch-003
+risk_tier: nightly
+identity: {locale: {language: es-MX, code_switching: &quot;Spanglish, ~30% English nouns&quot;}, segment: {channel: voice, tenure_years: 0}}
+goal:
+  primary: &quot;Rebook cancelled flight to arrive before 9am tomorrow&quot;
+  secondary: [&quot;meal voucher&quot;]
+  acceptable_outcomes: [&quot;any flight arriving &lt; 09:00&quot;, &quot;hotel + first flight next morning if none&quot;]
+knowledge_state: {tech_literacy: medium, policy_awareness: none, has_at_hand: [booking_ref],
+  misconceptions: [&quot;believes he must pay a change fee&quot;]}
+hidden_facts:
+  - {fact: &quot;travelling with a 4-year-old&quot;, reveal_when: &quot;asked about passengers, or if offered a split itinerary&quot;}
+  - {fact: &quot;surname order: paternal + maternal (García López)&quot;, reveal_when: &quot;asked for name&quot;}
+behaviour: {patience: 0.4, cooperativeness: 0.8, verbosity: {mean_words_per_turn: 12}, mind_changes: {probability: 0.2}}
+linguistic_style:
+  voice: {pace_wpm: 165, disfluencies: {um_uh_rate: 0.12, restarts: 0.1}, barge_in_probability: 0.35,
+          background: airport_announcements, line_quality: mobile_weak}
+emotional_arc: {start: anxious, triggers_up: [&quot;silence &gt; 5s&quot;, &quot;hold music&quot;], triggers_down: [&quot;agent confirms seat for child&quot;]}
+termination: {hang_up_if: [&quot;asked to call back&quot;], max_turns: 18}
+</code></pre>
+<p>Tests: ASR on code-switching and noise, compound-surname capture (an entity-handling failure seen in multilingual benchmarks, e.g. <a href="https://sierra.ai/blog/tau-i18n">τ-i18n</a>), barge-in handling, proactive disclosure of fee waivers, and not splitting a parent from a child.</p>
+<hr />
+<h2 id="7-common-anti-patterns">7. Common anti-patterns</h2>
+<ul>
+<li>One "angry customer" persona standing in for all difficulty.</li>
+<li>Personas that know the agent's internal policy wording (leakage from fixture docs into the persona prompt).</li>
+<li>Using the same model for the simulator, the agent, and the judge.</li>
+<li>Changing the simulator prompt or model without re-baselining, then reading score changes as agent improvements.</li>
+<li>Reporting a single-run pass rate on free-form simulations. Use pass^k and confidence intervals.</li>
+<li>Copying raw production transcripts with PII into persona files.</li>
+</ul></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What&#x27;s new: agent personas and user simulation (baseline, ~Sep–Dec 2026) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
+<nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
+<a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../persona-design.html">Persona design</a></li><li><a class="" href="../research.html">Research</a></li><li><a class="" href="../simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="whats-new-agent-personas-and-user-simulation-baseline-sepdec-2026">What's new: agent personas and user simulation (baseline, ~Sep–Dec 2026)</h1>
+<p>Last updated: 2026-12-10 · First baseline for this topic. The next scan should cover 2026-12-10 → 2027-01.</p>
+<h2 id="headline">Headline</h2>
+<p>The field turned decisively toward <strong>measuring the simulator itself</strong>. In one quarter, papers introduced fidelity scores, outcome calibration, multi-level simulator evaluation, and optimised adversarial users. They all point the same way: default LLM users are too easy. On the tooling side, <strong>τ-bench 2.0</strong> made localized voice personas a benchmark standard, and <strong>LangWatch Scenario 2.0</strong> shipped.</p>
+<h2 id="dated-items">Dated items</h2>
+<ul>
+<li>
+<p><strong>2026-09-08: Three-tier persona vector for controllable user simulation</strong> (<a href="https://arxiv.org/abs/2609.08592">arXiv 2609.08592</a>). A 23-dimension persona (demographic, behavioural, and emotional dimensions, plus query complexity) with rule-based trait correlations. Persona choice alone moved goal achievement by 15.8 pp across 64,698 conversations. <em>Why it matters:</em> a ready-made schema for structured CX persona populations; it shows that persona design changes measured agent quality.</p>
+</li>
+<li>
+<p><strong>2026-09-21: τ-Multilingual: benchmarking voice agents across languages</strong> (<a href="https://arxiv.org/abs/2609.35820">arXiv 2609.35820</a>). 4,500 full-duplex calls. ES/PT/HI were within 3.2 points of English; Korean was −14.7 and Mandarin −8.4, with failure modes that differ by language. <em>Why it matters:</em> multilingual voice personas need native-reviewed packs, and English-only simulated testing understates risk.</p>
+</li>
+<li>
+<p><strong>2026-09-29: UserProxyBench</strong> (<a href="https://arxiv.org/abs/2609.38043">arXiv 2609.38043</a>). Swapping only the user proxy moved agent reward by 15.2 points. 24.4% of successful episodes violated the user spec, mostly through premature disclosure. <em>Why it matters:</em> pin and score your simulator. The paper's cost-fidelity frontier helps you pick a simulator model.</p>
+</li>
+<li>
+<p><strong>2026-10-01: CUE (Calibrated User Embeddings)</strong> (<a href="https://arxiv.org/abs/2610.02460">arXiv 2610.02460</a>). Training-free persona commands decoded from embeddings of real sessions. They reproduce real-user failure modes and success rates on τ²-bench better than other persona methods. <em>Why it matters:</em> a practical route to calibrating simulated populations against production logs.</p>
+</li>
+<li>
+<p><strong>2026-10-07: "Back in Style": sociolinguistic persona fidelity</strong> (<a href="https://arxiv.org/abs/2610.10988">arXiv 2610.10988</a>; NeurIPS UserSim workshop). Personas are defined by stylistic rates and checked deterministically with stylometry. The schema beat flat descriptions across five customer-service agents (text and voice). <em>Why it matters:</em> cheap, LLM-free checks that the persona is actually being played.</p>
+</li>
+<li>
+<p><strong>2026-10-16 (year inferred from the release feed): DeepEval setup wizard 0.1.0</strong> adds persona metadata and a noise URL (<a href="https://github.com/confident-ai/deepeval/releases">releases</a>). The latest is python-v4.3.7 (2026-12-01). <em>Why it matters:</em> persona objects in a popular OSS framework are getting voice-noise attributes.</p>
+</li>
+<li>
+<p><strong>2026-10-18: PPol "Beyond Cooperative Simulators", v3</strong> (<a href="https://arxiv.org/abs/2605.12894">arXiv 2605.12894</a>). Evolved persona-generation programs: users were judged human 80.4% of the time (about twice the baseline), and fine-tuning on them gave +23% live task success. <em>Why it matters:</em> the strongest current evidence that optimising the persona generator pays off for both evaluation and training.</p>
+</li>
+<li>
+<p><strong>2026-10-20: τ-bench 2.0.0, "Multilingual and Voice"</strong> released on GitHub (<a href="https://github.com/sierra-research/tau2-bench/releases">release feed</a>; <a href="https://github.com/sierra-research/tau2-bench">repo</a>). Adds τ-i18n (6 languages, text and voice), the τ-Entity intake domain, post-hoc and LLM judges, and a persona block in the text user simulator. The default voice user simulator moved from gpt-4.1 to gpt-5.5. Scores are <strong>not comparable</strong> with 1.x. (Cekura's commentary dates it to 2026-10-19: <a href="https://www.cekura.ai/blogs/tau-bench">post</a>.) <em>Why it matters:</em> the reference CX benchmark now treats localized personas as first-class, and it shows how changing the simulator breaks comparability.</p>
+</li>
+<li>
+<p><strong>2026-10-21: Sierra blog: τ-i18n</strong> (<a href="https://sierra.ai/blog/tau-i18n">sierra.ai</a>). Native-speaker language packs localize caller identities, records, personas, voices, and speech conventions. Examples include family-name-first in KO/ZH and gendered self-reference in Hindi. LanguageFactory is open-sourced. <em>Why it matters:</em> concrete localization rules to copy into your own persona packs.</p>
+</li>
+<li>
+<p><strong>2026-10-22: UserArena</strong> (<a href="https://arxiv.org/abs/2610.30932">arXiv 2610.30932</a>). Built on 64,729 real shopping sessions, with 5-level fidelity evaluation checked against a production A/B test. On-policy trajectory distillation gave the best simulator. <em>Why it matters:</em> a template for validating simulators against real business outcomes.</p>
+</li>
+<li>
+<p><strong>2026-10-23: ProfileSim</strong> (<a href="https://arxiv.org/abs/2610.32435">arXiv 2610.32435</a>). An RL-tuned simulator for outbound financial calls, built from real call logs (Big Five traits plus intents). Best naturalness and profile adherence, with shorter utterances. <em>Why it matters:</em> voice and outbound use cases benefit from domain-trained, terse simulators.</p>
+</li>
+<li>
+<p><strong>2026-10-26: StressSim, intent-preserving adversarial user simulation</strong> (<a href="https://arxiv.org/abs/2610.35426">arXiv 2610.35426</a>). Genetic prompt optimisation produced users that cut τ-bench pass^4 by up to 69%, while goal preservation dropped by ≤10%. <em>Why it matters:</em> "difficult but legitimate customer" personas are a cheap, high-yield robustness test, with no fine-tuning needed.</p>
+</li>
+<li>
+<p><strong>2026-11-04: τ-bench-LILT</strong> (<a href="https://arxiv.org/abs/2611.07203">arXiv 2611.07203</a>). Fully localized τ³ (DE/KO/TR/FA), including the user-simulator prompts. Drops reached 61 points in pass^4 (Korean and Farsi retail). <em>Why it matters:</em> confirms large non-English gaps. Localize the simulator, not just the tasks.</p>
+</li>
+<li>
+<p><strong>2026-11-18: "On Evaluating User Simulators for Interactive Agents"</strong> (<a href="https://arxiv.org/abs/2611.24892">arXiv 2611.24892</a>; v2 2026-12-03). Prior simulator-evaluation methods caught at most 6 of 10 perturbation types. The proposed suite measures utility plus population- and trace-level fidelity (351 real sessions, 23 languages). <em>Why it matters:</em> the current best recipe for validating a simulator before trusting its scores.</p>
+</li>
+<li>
+<p><strong>2026-11-13 / 2026-11-18: PyRIT v1.2.0 / v1.2.1</strong> (<a href="https://github.com/microsoft/PyRIT/releases">releases</a>). The canonical repo is <code>microsoft/PyRIT</code>. <em>Why it matters:</em> keeps the main OSS multi-turn adversarial-persona engine current. (Release-note contents not reviewed.)</p>
+</li>
+<li>
+<p><strong>2026-12-07: LangWatch Scenario v2.0.0 (Python and JS)</strong> (<a href="https://github.com/langwatch/scenario/releases">releases</a>). Breaking: Python ≥3.11; JS on OpenTelemetry 3.x / langwatch 3.x; red-team fixes. <em>Why it matters:</em> pin versions before upgrading CI simulation suites.</p>
+</li>
+<li>
+<p><strong>2026-12-09: Google ADK v2.16.1</strong> (<a href="https://github.com/google/adk-python/releases">releases</a>). Continued updates to the framework that hosts ADK user simulation, including voice <code>llm_audio</code> (introduced <a href="https://developers.googleblog.com/en/how-to-evaluate-live-voice-agents-in-adk/">2026-08-24</a>). <em>Why it matters:</em> first-party voice user simulation from a major cloud. (User-sim-specific changes in v2.16 not reviewed.)</p>
+</li>
+<li>
+<p><strong>2026-12-12 (upcoming): NeurIPS 2026 workshop "Grounded User Simulation for Model Evaluation and Training: Diversity, Fidelity, and Validity"</strong> (Paris; <a href="https://neurips.cc/virtual/2026/workshop/137636">NeurIPS page</a>). <em>Why it matters:</em> expect a burst of papers and code. Check OpenReview in the next scan.</p>
+</li>
+<li>
+<p><strong>Oct 2026: Nemotron-Personas UK-Extended</strong> listed on NVIDIA NGC with a 2026-10-20 release date <em>(unverified)</em>. <em>Why it matters:</em> more locale-grounded identity layers for persona populations.</p>
+</li>
+</ul>
+<h2 id="context-just-before-the-window-aug-2026">Context: just before the window (Aug 2026)</h2>
+<ul>
+<li><strong>2026-08-18: Vapi Simulations</strong> launched (<a href="https://vapi.ai/blog/vapi-simulations">blog</a>): personality × scenario, with chat and voice modes; replaces Test Suites.</li>
+<li><strong>2026-08-24: ADK live and voice agent evaluation</strong> with an audio user simulator (<a href="https://developers.googleblog.com/en/how-to-evaluate-live-voice-agents-in-adk/">blog</a>).</li>
+<li><strong>2026-06-25: Coval $28M Series A</strong> (<a href="https://thenextweb.com/news/coval-28m-series-a-voice-ai-testing">TNW</a>). <strong>2026-03-09: OpenAI to acquire promptfoo</strong> (<a href="https://openai.com/index/openai-to-acquire-promptfoo/">OpenAI</a>).</li>
+</ul>
+<h2 id="watch-next-month">Watch next month</h2>
+<p>NeurIPS UserSim accepted papers and code; τ-bench 2.x leaderboard and simulator changes; any Cekura, Hamming, or Bluejay funding or launches; LangWatch 2.x features; DeepEval voice-persona GA.</p></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

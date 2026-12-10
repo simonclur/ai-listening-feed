@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Landscape: eval tools &amp;amp; platforms (as of 2026-12-10) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="benchmarks.html">Benchmarks</a></li><li><a class="on" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="landscape-eval-tools-platforms-as-of-2026-12-10">Landscape: eval tools &amp; platforms (as of 2026-12-10)</h1>
+<p>Last updated: 2026-12-10. GitHub star counts and latest-release data were pulled from the GitHub and PyPI APIs on 2026-12-10. "(unverified)" means I could not confirm the claim against a live primary source.</p>
+<p><strong>Big picture, late 2026:</strong> consolidation and platformization.
+- OpenAI agreed to acquire <strong>promptfoo</strong> (announced 2026-03-09) and <strong>shut down its own hosted Evals</strong> (2026-11-30).
+- ClickHouse acquired <strong>Langfuse</strong> (2026-01-16).
+- Cisco closed its acquisition of <strong>Galileo</strong> (2026-05-22). It is now Splunk Agent Observability.
+- The <strong>Humanloop</strong> platform was sunset on 2025-09-08 after its team joined Anthropic.
+- Cloud providers shipped agent-eval GA products: AWS AgentCore Evaluations (2026-03-31), Microsoft Foundry Evaluations (Mar 2026), Google Agent Platform Evaluations (2026-07-31).
+- New category in H2 2026: <strong>decision models</strong> as cheap judges (TypeSafe Jev, OpenAI Decisions API).</p>
+<hr />
+<h2 id="a-open-source-frameworks-self-hostable-platforms">A. Open-source frameworks &amp; self-hostable platforms</h2>
+<h3 id="promptfoo">promptfoo</h3>
+<ul>
+<li><strong>What:</strong> A CLI and library for declarative (YAML) prompt, model and agent testing, plus a large red-teaming module. It runs a matrix of prompts × providers × test cases with assertions (deterministic, model-graded, custom JS/Python).</li>
+<li><strong>License/pricing:</strong> MIT, OSS. An enterprise tier existed; it is being folded into <strong>OpenAI Frontier</strong> after the acquisition (<a href="https://openai.com/index/openai-to-acquire-promptfoo/">OpenAI, 2026-03-09</a>). OpenAI said the project stays open source under its current license. A deal-close announcement was not found (unverified).</li>
+<li><strong>Strengths:</strong> The best CI story (GitHub Action, caching, JUnit-style output); provider-agnostic; strong red-team plugins (prompt injection, agent-specific attacks); OpenAI's officially named replacement for its Evals platform (<a href="https://developers.openai.com/api/docs/deprecations">deprecations</a>).</li>
+<li><strong>Weaknesses:</strong> YAML gets unwieldy for complex agents. Multi-turn support exists but is less native than DeepEval's. The company blog has been quiet since Mar 2026. Long-term neutrality toward non-OpenAI models is an open question.</li>
+<li><strong>Agent/multi-turn:</strong> Multi-turn via conversation vars and custom providers; agent/tool red-teaming; trajectory assertions (basic).</li>
+<li><strong>Simulation:</strong> Red-team "simulated user" attack strategies; there is no full persona-simulation product.</li>
+<li><strong>CI:</strong> Excellent.</li>
+<li><strong>Latest release:</strong> 0.127.0 (2026-12-02). Requires Node ≥22.22.</li>
+<li><strong>URL:</strong> https://www.promptfoo.dev · <strong>Repo:</strong> https://github.com/promptfoo/promptfoo (★ 28.2k)</li>
+</ul>
+<h3 id="deepeval-confident-ai">DeepEval / Confident AI</h3>
+<ul>
+<li><strong>What:</strong> A pytest-style Python eval framework (plus a TypeScript SDK) with 50+ metrics (G-Eval, RAG, agent, conversational, safety). <strong>Confident AI</strong> is the commercial platform for datasets, tracing, online evals and simulation. <strong>DeepTeam</strong> is the companion red-teaming package.</li>
+<li><strong>License/pricing:</strong> Apache-2.0. Confident AI: Free (2 seats, 5 test runs/week), Starter $200/mo, Team $2,000/mo, Enterprise custom (<a href="https://www.confident-ai.com/pricing">pricing</a>, checked 2026-12-10).</li>
+<li><strong>Strengths:</strong> The most complete <strong>multi-turn + simulation</strong> OSS story: conversation simulator with structured personas, and since 2026 <strong>voice simulation</strong> (generated audio, WebRTC/Phone/SIP/LiveKit/Twilio connectors, DTMF keypad input, barge-in, transcription accuracy and audio-glitch metrics). Deterministic CI metrics (AgentLoopDetectionMetric, ToolPermissionMetric). Integrations with Jev and the OpenAI Decisions API (<a href="https://deepeval.com/changelog/changelog-2026">changelog 2026</a>).</li>
+<li><strong>Weaknesses:</strong> Metric sprawl invites "dashboard of generic metrics" anti-patterns. Breaking metric-direction change in v4.2.0. The platform gates self-hosting to higher tiers.</li>
+<li><strong>Agent/multi-turn:</strong> Strong (ConversationalGEval, ConversationalJevEval, turn-level and E2E).</li>
+<li><strong>Simulation:</strong> Yes (text + voice).</li>
+<li><strong>CI:</strong> Yes (pytest, <code>deepeval test run</code>).</li>
+<li><strong>Latest release:</strong> PyPI 4.3.7 (2026-12-01).</li>
+<li><strong>URL:</strong> https://deepeval.com · https://www.confident-ai.com · <strong>Repo:</strong> https://github.com/confident-ai/deepeval (★ 20.2k)</li>
+</ul>
+<h3 id="ragas">Ragas</h3>
+<ul>
+<li><strong>What:</strong> An evaluation library, originally RAG-focused (faithfulness, context precision/recall), with agent/tool-call metrics and test-set generation added later. The repo moved from <code>explodinggradients/ragas</code> to <strong><code>vibrantlabsai/ragas</code></strong>.</li>
+<li><strong>License/pricing:</strong> Apache-2.0.</li>
+<li><strong>Strengths:</strong> Still the reference for RAG metrics; synthetic test-set generation.</li>
+<li><strong>Weaknesses:</strong> Release cadence has slowed: v0.4.3 (2026-01-13), then v0.4.4 (2026-11-14). Its RAG-centric metrics are often misused as generic quality scores.</li>
+<li><strong>Agent/multi-turn:</strong> Basic (tool-call accuracy, agent goal accuracy, multi-turn samples).</li>
+<li><strong>Simulation:</strong> No (test generation only).</li>
+<li><strong>CI:</strong> Via pytest/scripts.</li>
+<li><strong>Latest release:</strong> v0.4.4 (2026-11-14).</li>
+<li><strong>Repo:</strong> https://github.com/vibrantlabsai/ragas (★ 16.6k)</li>
+</ul>
+<h3 id="openai-evals-oss-repo-and-openai-platform-evals">OpenAI Evals (OSS repo) and OpenAI platform Evals</h3>
+<ul>
+<li><strong>Status: hosted product discontinued.</strong> OpenAI's deprecations page lists "Evals API and dashboard, Datasets, prompt optimizer, and graders for eval workflows" as <strong>shut down on 2026-11-30</strong>, with notice given 2026-06-03 and content read-only from 2026-10-31. The named replacement is <strong>Promptfoo</strong> (plus fine-tuning). Agent Builder was shut down the same day (<a href="https://developers.openai.com/api/docs/deprecations">deprecations</a>). Trace grading was presumably part of this (unverified).</li>
+<li><strong>OSS repo:</strong> <code>openai/evals</code> (★ 19.9k) has had no push since 2026-04-14 and is effectively dormant. <code>openai/simple-evals</code> (★ 4.7k) is a reference for model benchmarks.</li>
+<li><strong>Still useful:</strong> <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices guide</a>, and the new <strong>Decisions API</strong> (GA Oct 2026), which can serve as a cheap judge (<a href="https://openai.com/index/decisions-api/">OpenAI</a>).</li>
+</ul>
+<h3 id="inspect-ai-uk-ai-security-institute">Inspect AI (UK AI Security Institute)</h3>
+<ul>
+<li><strong>What:</strong> A Python framework for rigorous LLM and agent evaluations. It covers datasets → solvers → scorers, ReAct and multi-agent primitives, can run <strong>external agents (Claude Code, Codex CLI, Gemini CLI)</strong>, and provides sandboxes (Docker, K8s, Modal, Proxmox), MCP tools, the Inspect View log viewer and a VS Code extension. <strong>Inspect Evals</strong> offers 200+ pre-built evals.</li>
+<li><strong>License:</strong> MIT.</li>
+<li><strong>Strengths:</strong> The best for <strong>capability and safety evals in sandboxes</strong>; very active (near-daily releases); reproducible logs; government/research credibility.</li>
+<li><strong>Weaknesses:</strong> Research-oriented, with no production-monitoring or trace-ingestion story; CX-style persona simulation must be built by you.</li>
+<li><strong>Agent/multi-turn:</strong> Strong (agents, tools, multi-turn).</li>
+<li><strong>Simulation:</strong> DIY (you can write a simulated-user solver).</li>
+<li><strong>CI:</strong> Yes (CLI; eval sets).</li>
+<li><strong>Latest release:</strong> 0.3.297 (2026-12-09).</li>
+<li><strong>URL:</strong> https://inspect.aisi.org.uk · <strong>Repo:</strong> https://github.com/UKGovernmentBEIS/inspect_ai (★ 3.5k)</li>
+</ul>
+<h3 id="lm-evaluation-harness-eleutherai">lm-evaluation-harness (EleutherAI)</h3>
+<ul>
+<li><strong>What:</strong> The standard harness for <strong>model</strong> benchmarks (MMLU-style, generative tasks); it backs many open leaderboards.</li>
+<li><strong>License:</strong> MIT.</li>
+<li><strong>Strengths:</strong> Huge task library; reproducible model comparisons.</li>
+<li><strong>Weaknesses:</strong> Not for app or agent evals; no tracing or multi-turn.</li>
+<li><strong>Latest release:</strong> v0.4.13 (2026-08-31). <strong>Repo:</strong> https://github.com/EleutherAI/lm-evaluation-harness (★ 14.6k)</li>
+</ul>
+<h3 id="helm-stanford-crfm">HELM (Stanford CRFM)</h3>
+<ul>
+<li><strong>What:</strong> Holistic Evaluation of Language Models: a framework and public leaderboards across many scenarios and metrics.</li>
+<li><strong>License:</strong> Apache-2.0.</li>
+<li><strong>Strengths:</strong> Transparent, multi-metric model comparisons.</li>
+<li><strong>Weaknesses:</strong> Model-centric; slowing cadence (last release v0.5.16 on 2026-04-30; last push 2026-09-01).</li>
+<li><strong>Repo:</strong> https://github.com/stanford-crfm/helm (★ 3.0k)</li>
+</ul>
+<h3 id="giskard">Giskard</h3>
+<ul>
+<li><strong>What:</strong> <strong>Giskard v3</strong> is a rewrite for dynamic, <strong>multi-turn testing of AI agents</strong>, split into packages (<code>giskard-checks</code>, <code>giskard-scan</code>, <code>giskard-core</code>). It covers evals, red teaming and test generation. v2 is no longer maintained. The repo is now <code>Giskard-AI/giskard-oss</code>. A commercial Giskard Hub also exists.</li>
+<li><strong>License:</strong> Apache-2.0 (OSS); Hub is commercial.</li>
+<li><strong>Strengths:</strong> Vulnerability scan + multi-turn agent checks; European vendor (relevant for EU data residency) (vendor location: unverified).</li>
+<li><strong>Weaknesses:</strong> The v2→v3 rewrite breaks old usage; Python 3.12+ only; smaller community.</li>
+<li><strong>Latest release:</strong> PyPI giskard 3.0.1 (2026-10-02); giskard-checks 1.0.7 (2026-11-16).</li>
+<li><strong>Repo:</strong> https://github.com/Giskard-AI/giskard-oss (★ 6.0k)</li>
+</ul>
+<h3 id="trulens-snowflake">TruLens (Snowflake)</h3>
+<ul>
+<li><strong>What:</strong> An eval and tracing library ("feedback functions", RAG triad), now OTel-based; maintained by Snowflake.</li>
+<li><strong>License:</strong> MIT.</li>
+<li><strong>Strengths:</strong> Good RAG metrics; Snowflake integration.</li>
+<li><strong>Weaknesses:</strong> Smaller mindshare; thinner agent/simulation features.</li>
+<li><strong>Latest release:</strong> trulens 2.17.0 (2026-12-04). <strong>Repo:</strong> https://github.com/truera/trulens (★ 3.7k)</li>
+</ul>
+<h3 id="arize-phoenix-oss-arize-ax-commercial">Arize Phoenix (OSS) / Arize AX (commercial)</h3>
+<ul>
+<li><strong>What:</strong> <strong>Phoenix</strong> is an OTel/OpenInference-native tracing, evals, datasets/experiments and prompt playground tool you can self-host. <strong>phoenix-evals</strong> is its eval library. <strong>Arize AX</strong> is the enterprise SaaS/on-prem platform (online evals, monitors, copilot agents).</li>
+<li><strong>License/pricing:</strong> Phoenix is Elastic License 2.0 (source-available, free to self-host). AX has a free tier, paid tiers and enterprise (exact prices unverified).</li>
+<li><strong>Strengths:</strong> The OpenInference instrumentation standard (★ 1.4k); strong trace UX. <strong>phoenix-evals 4.0</strong> (2026-12-09) adds decision-model judges, multiple-choice evaluators, sentiment and language detection. AX added an <strong>"Eval Health" agent</strong> that proposes eval fixes (Sep–Nov 2026 update) and Decision Judge providers (<a href="https://arize.com/docs/ax/release-notes">AX release notes</a>).</li>
+<li><strong>Weaknesses:</strong> ELv2 is not OSI-open. Very frequent breaking majors (v21→v22 in Nov 2026).</li>
+<li><strong>Agent/multi-turn:</strong> Sessions, agent trajectories, tool-call evals.</li>
+<li><strong>Simulation:</strong> Limited (unverified).</li>
+<li><strong>CI:</strong> Experiments via SDK/CLI (<code>@arizeai/phoenix-cli</code>).</li>
+<li><strong>Latest release:</strong> arize-phoenix 22.3.0 (2026-12-09).</li>
+<li><strong>Repo:</strong> https://github.com/Arize-ai/phoenix (★ 12.6k)</li>
+</ul>
+<h3 id="opik-comet">Opik (Comet)</h3>
+<ul>
+<li><strong>What:</strong> An open-source LLM/agent observability + eval platform (tracing, LLM-judge metrics, datasets, experiments, prompt optimization, guardrails).</li>
+<li><strong>License/pricing:</strong> Apache-2.0; Comet-hosted cloud with a free tier (pricing unverified).</li>
+<li><strong>Strengths:</strong> A fully permissive license with a full platform; fast star growth (23.6k); frequent releases.</li>
+<li><strong>Weaknesses:</strong> Fewer enterprise CX references; simulation features are thin (unverified).</li>
+<li><strong>Latest release:</strong> 2.4.11 (2026-12-09). <strong>Repo:</strong> https://github.com/comet-ml/opik (★ 23.6k)</li>
+</ul>
+<h3 id="mlflow-genai-evaluation-databricks">MLflow GenAI evaluation (Databricks)</h3>
+<ul>
+<li><strong>What:</strong> MLflow 3.x tracing + <code>mlflow.genai.evaluate</code>, LLM judges / Guidelines judges, session (multi-turn) scorers, review queues and prompt registry.</li>
+<li><strong>License:</strong> Apache-2.0; managed in Databricks.</li>
+<li><strong>Recent:</strong> <strong>3.17.0</strong> (2026-10-07) added TypeSafe <strong>Jev decision models</strong> in built-in scorers and judges. <strong>3.18.0</strong> (2026-11-04) added <strong>Automatic Issue Detection</strong>, revamped eval/trace comparisons for finding regressions, <strong>Online Evaluation</strong> with code-based checks, and hierarchical <code>session_level</code> scorers. 3.18.1 shipped 2026-12-09.</li>
+<li><strong>Strengths:</strong> Strong if you're already on Databricks/MLflow; fully OSS server.</li>
+<li><strong>Weaknesses:</strong> Generalist; the UX is heavier than Braintrust/LangSmith.</li>
+<li><strong>Repo:</strong> https://github.com/mlflow/mlflow (★ 29.2k)</li>
+</ul>
+<h3 id="langfuse">Langfuse</h3>
+<ul>
+<li><strong>What:</strong> An open-source LLM engineering platform: OTel tracing, prompt management, datasets/experiments, LLM-as-judge evaluators, annotation queues, and now an AI gateway. <strong>Acquired by ClickHouse on 2026-01-16</strong>. Core features stay MIT and the cloud continues (<a href="https://langfuse.com/blog/announcing-acquisition">Langfuse</a>).</li>
+<li><strong>Pricing:</strong> Cloud Hobby free (50k units), Core $29/mo, Pro $199/mo, Enterprise $2,499/mo; self-host free (<a href="https://langfuse.com/pricing">pricing</a>, checked 2026-12-10).</li>
+<li><strong>Strengths:</strong> The most-starred OSS option (38.4k); excellent self-hosting; near-daily releases; a good trace→dataset→experiment loop.</li>
+<li><strong>Weaknesses:</strong> Evals are less opinionated (you bring graders); no built-in simulation.</li>
+<li><strong>CI:</strong> Experiments via SDK.</li>
+<li><strong>Latest release:</strong> v4.95.0 (2026-12-08); Python SDK 5.3.0.</li>
+<li><strong>Repo:</strong> https://github.com/langfuse/langfuse (★ 38.4k)</li>
+</ul>
+<h3 id="uptrain">UpTrain</h3>
+<ul>
+<li><strong>Status: effectively dead.</strong> The last release was v0.7.1 (2024-05-14) and the last push 2024-08-18. uptrain.ai did not respond on 2026-12-10. Do not adopt it. <strong>Repo:</strong> https://github.com/uptrain-ai/uptrain (★ 2.4k)</li>
+</ul>
+<h3 id="other-notable-oss-20252026">Other notable OSS (2025–2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What</th>
+<th>Latest</th>
+<th>Stars</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/harbor-framework/harbor">Harbor</a></td>
+<td>Framework for evaluating and improving agents in containers; runs Terminal-Bench</td>
+<td>v0.28.0 (2026-12-04)</td>
+<td>7.9k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVIDIA/garak">garak</a> (NVIDIA)</td>
+<td>LLM vulnerability scanner</td>
+<td>v0.18.0 (2026-12-04)</td>
+<td>10.4k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/PyRIT">PyRIT</a> (Microsoft)</td>
+<td>Red-teaming orchestration (moved from Azure/PyRIT, which is archived)</td>
+<td>v1.2.1 (2026-11-18)</td>
+<td>5.3k</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/deepteam/">DeepTeam</a></td>
+<td>Red-teaming companion to DeepEval</td>
+<td>1.0.10 (2026-10-16)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/openevals">openevals</a> / <a href="https://github.com/langchain-ai/agentevals">agentevals</a></td>
+<td>LangChain's evaluator libraries (LLM-judge, trajectory match)</td>
+<td>openevals 0.2.6 (2026-12-06)</td>
+<td>1.3k / 0.8k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/braintrustdata/autoevals">autoevals</a></td>
+<td>Braintrust's scorer library</td>
+<td>py-0.6.1 (2026-12-08)</td>
+<td>1.1k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JudgmentLabs/judgeval">judgeval</a> (Judgment Labs)</td>
+<td>Agent eval + monitoring SDK</td>
+<td>v1.16.0 (2026-12-09)</td>
+<td>1.1k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Agenta-AI/agenta">Agenta</a></td>
+<td>LLMOps: prompt playground, evals, observability</td>
+<td>v0.133.3 (2026-12-07)</td>
+<td>5.0k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lmnr-ai/lmnr">Laminar</a></td>
+<td>Agent observability + evals</td>
+<td>v0.3.5 (2026-11-27)</td>
+<td>3.6k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Kiln-AI/Kiln">Kiln</a></td>
+<td>Desktop app: evals, synthetic data, fine-tuning</td>
+<td>v1.3.1 (2026-12-03)</td>
+<td>5.3k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/strands-agents/evals">Strands Evals</a> (AWS)</td>
+<td>Evals for Strands agents</td>
+<td>v1.13.2 (2026-11-30)</td>
+<td>0.3k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/evidentlyai/evidently">Evidently</a></td>
+<td>ML + LLM evals/monitoring</td>
+<td>v0.7.23 (2026-09-11)</td>
+<td>8.1k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/adk-python">Google ADK</a></td>
+<td>Agent framework with built-in <code>adk eval</code> (trajectory + response)</td>
+<td>v2.16.1 (2026-12-09)</td>
+<td>22.6k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/huggingface/lighteval">lighteval</a> (HF)</td>
+<td>Model benchmark harness</td>
+<td>v0.13.0 (2025-11-24)</td>
+<td>2.6k</td>
+</tr>
+<tr>
+<td><a href="https://github.com/traceloop/openllmetry">OpenLLMetry</a></td>
+<td>OTel instrumentation for LLMs</td>
+<td>0.63.1 (2026-11-16)</td>
+<td>7.6k</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b-commercial-platforms">B. Commercial platforms</h2>
+<h3 id="langsmith-langchain">LangSmith (LangChain)</h3>
+<ul>
+<li><strong>What:</strong> Tracing, datasets, experiments, online evaluators (including trajectory scoring), annotation queues, and the <strong>LangSmith Engine</strong> agent (issue detection, red-teaming and fix validation in Engine v2, announced Sept 2026). LangChain raised a <strong>$300M Series C at a $3B valuation (2026-11-13)</strong> and is repositioning LangSmith as an "Agent Platform" (runtime, improvement, governance) built around a persistent agent record (<a href="https://www.langchain.com/blog/series-c">LangChain</a>; <a href="https://unite.ai/langchain-rebuilds-langsmith-around-a-unified-agent-record">Unite.AI, 2026-11-16</a>).</li>
+<li><strong>Pricing:</strong> Developer $0 (1 seat, 5k base traces/mo), Plus $39/seat/mo (10k traces), Enterprise custom with self-host/hybrid (<a href="https://www.langchain.com/pricing">pricing</a>, checked 2026-12-10).</li>
+<li><strong>Strengths:</strong> Deep LangGraph integration; mature eval UX; pairwise and human review; framework-agnostic SDKs (Python SDK 0.16.10, 2026-12-08).</li>
+<li><strong>Weaknesses:</strong> Per-seat pricing; you get the most value when you use LangChain/LangGraph; it is moving fast toward a broader platform.</li>
+<li><strong>Simulation:</strong> Multi-turn simulation utilities exist in openevals (details unverified).</li>
+<li><strong>CI:</strong> pytest/Vitest integrations.</li>
+<li><strong>URL:</strong> https://docs.langchain.com/langsmith/changelog</li>
+</ul>
+<h3 id="braintrust">Braintrust</h3>
+<ul>
+<li><strong>What:</strong> An eval-first platform: experiments, datasets, scorers (autoevals), playgrounds, online scoring, human review, the <strong>Loop</strong> AI assistant, <strong>Patterns</strong> (clustering issues across traces), "Trace Lake" storage, and the Nitro query engine. Raised an <strong>$80M Series B at $800M post (2026-02-17)</strong> (<a href="https://siliconangle.com/2026/02/17/braintrust-breaks-80m-series-b-funding-round-become-observability-layer-ai/">SiliconANGLE</a>).</li>
+<li><strong>Pricing:</strong> Starter $0 (1 GB, 10k scores, 14-day retention), Pro $249/mo, Enterprise custom with on-prem/hosted options (<a href="https://www.braintrust.dev/pricing">pricing</a>, checked 2026-12-10).</li>
+<li><strong>Strengths:</strong> The best experiment-diffing UX; strong CI (<code>braintrust eval</code> + GitHub Action); "eval agent responses with Jev" support (2026-09-18 post); cost-per-task focus.</li>
+<li><strong>Weaknesses:</strong> Proprietary; costs grow with usage-based scores and data volume.</li>
+<li><strong>Agent/multi-turn:</strong> Trace-level scorers, conversation grouping.</li>
+<li><strong>Simulation:</strong> Not a core focus (unverified).</li>
+<li><strong>Latest:</strong> Python SDK 0.56.0 (2026-12-10); blog posts on Loop in Slack (2026-12-09) and Patterns (2026-12-02).</li>
+<li><strong>URL:</strong> https://www.braintrust.dev/blog</li>
+</ul>
+<h3 id="arize-ax">Arize AX</h3>
+<p>See Phoenix above. AX is the enterprise tier: online evals, monitors, an agentic copilot, the Eval Health agent, a Claude connector and on-prem releases (11.57.x, Nov 2026). URL: https://arize.com/docs/ax/release-notes</p>
+<h3 id="galileo-splunk-agent-observability-cisco">Galileo → Splunk Agent Observability (Cisco)</h3>
+<ul>
+<li><strong>Status:</strong> Cisco <strong>completed its acquisition on 2026-05-22</strong>. Galileo is now <strong>Splunk Agent Observability</strong>, integrated into Splunk Observability Cloud (<a href="https://www.cisco.com/site/us/en/about/corporate-development/acquisitions/galileo/index.html">Cisco</a>).</li>
+<li><strong>Strengths:</strong> <strong>Luna-2</strong> small evaluator models for low-cost, real-time guardrails; agent reliability metrics; the open-source Agent Control (2026-03, per secondary source).</li>
+<li><strong>Weaknesses:</strong> The roadmap is now tied to Splunk/Cisco; standalone buying will likely change (unverified).</li>
+<li><strong>Latest SDK:</strong> galileo 2.7.0 (2026-10-14). Docs: https://docs.galileo.ai/release-notes</li>
+</ul>
+<h3 id="patronus-ai">Patronus AI</h3>
+<ul>
+<li><strong>What:</strong> Eval models and services: <strong>Glider</strong> (judge model), <strong>Percival</strong> (an agent-trace debugging copilot that detects 20+ failure modes), and <strong>Generative Simulators / RL Environments</strong> (launched 2025-12-17) for agent training and eval (<a href="https://patronus.ai/blog/introducing-generative-simulators">Patronus</a>).</li>
+<li><strong>Pricing:</strong> Commercial (unverified).</li>
+<li><strong>Strengths:</strong> Research-grade judge models; trace-level failure taxonomy.</li>
+<li><strong>Weaknesses:</strong> Pivoting toward RL environments for labs; no 2026 product announcement found. SDK <code>patronus</code> 0.1.26 (2026-09-17).</li>
+</ul>
+<h3 id="humanloop">Humanloop</h3>
+<ul>
+<li><strong>Status: shut down.</strong> The platform was sunset on <strong>2025-09-08</strong> after the founders and most of the team joined Anthropic. Customer data was deleted (<a href="https://humanloop.com/docs/changelog">changelog</a>; <a href="https://techcrunch.com/2025/08/13/anthropic-nabs-humanloop-team-as-competition-for-enterprise-ai-talent-heats-up">TechCrunch</a>).</li>
+</ul>
+<h3 id="weights-biases-weave">Weights &amp; Biases Weave</h3>
+<ul>
+<li><strong>What:</strong> Tracing, evaluations, scorers, leaderboards and playground within W&amp;B (W&amp;B is part of CoreWeave). The acquisition is from memory and was not re-verified this session.</li>
+<li><strong>License:</strong> Weave SDK Apache-2.0; platform commercial.</li>
+<li><strong>Latest:</strong> weave 0.54.1 (2026-11-05). <strong>Repo:</strong> https://github.com/wandb/weave (★ 1.2k)</li>
+<li>Strong for ML teams already on W&B; less CX-specific.</li>
+</ul>
+<h3 id="google-vertex-ai-gen-ai-evaluation-gemini-enterprise-agent-platform">Google: Vertex AI Gen AI evaluation → Gemini Enterprise Agent Platform</h3>
+<ul>
+<li><strong>What:</strong> Vertex AI was folded into the <strong>Gemini Enterprise Agent Platform</strong> (announced at Cloud Next '26). <strong>Agent and Model Evaluations went GA on 2026-07-31.</strong> You can reach them via the Agent Platform SDK, agents-cli, the console and <strong>ADK</strong>. <strong>Adaptive rubrics</strong> (per-prompt pass/fail rubrics) are the defining feature. Trajectory + final-response metrics, plus <strong>Agent Simulation</strong> and Agent Observability for deployed agents (<a href="https://developers.googleblog.com/agent-and-model-evaluations-in-gemini-enterprise-agent-platform-are-now-ga/">Google Developers Blog</a>; <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-agents">docs</a>).</li>
+<li><strong>Pricing:</strong> Usage-based (judge-model tokens) (unverified).</li>
+<li><strong>Weaknesses:</strong> GCP lock-in; renamed surfaces make docs inconsistent.</li>
+</ul>
+<h3 id="microsoft-foundry-formerly-azure-ai-foundry-evaluations">Microsoft Foundry (formerly Azure AI Foundry) evaluations</h3>
+<ul>
+<li><strong>What:</strong> Built-in quality, safety and agent evaluators (<code>azure-ai-evaluation</code> SDK 1.18.12), with Evaluations, monitoring and tracing <strong>GA (Mar 2026)</strong>. Ignite, Nov 2026 added:<ul>
+<li><strong>Multi-turn evaluation</strong> (public preview, 2026-11-20): per-turn or whole-conversation scoring with task completion, CSAT, coherence, groundedness and tool-use quality.</li>
+<li><strong>Human annotation for agent evals</strong> (preview).</li>
+<li><strong>Microsoft-Decision-1.1 as a judge</strong> (GA).</li>
+<li>Rubric evaluators covering safety, golden datasets, scheduled evals and red-team scans, CI checks in GitHub Actions/Azure DevOps, and an agent optimizer (preview).</li>
+<li>Sources: <a href="https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/">Azure blog</a>; <a href="https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-conversations">Learn</a>.</li>
+</ul>
+</li>
+<li><strong>Also:</strong> ASSERT, an OSS policy-driven agent eval framework announced at Build 2026 (from secondary summary; unverified).</li>
+<li><strong>Strengths:</strong> The most CX-relevant cloud feature set (CSAT, multi-turn, annotation); integrated red teaming (PyRIT-based).</li>
+<li><strong>Weaknesses:</strong> Azure lock-in; many features are still in preview.</li>
+</ul>
+<h3 id="aws-bedrock-evaluations-agentcore-evaluations">AWS: Bedrock Evaluations &amp; AgentCore Evaluations</h3>
+<ul>
+<li><strong>Bedrock model/RAG evaluation:</strong> LLM-as-judge and programmatic evaluation of models and Knowledge Bases.</li>
+<li><strong>AgentCore Evaluations:</strong> GA on <strong>2026-03-31</strong> (preview at re:Invent 2025). Built-in evaluators for correctness, helpfulness, <strong>tool selection accuracy</strong>, safety, <strong>goal success rate</strong> and context relevance. On-demand mode for CI and <strong>online</strong> mode that samples production traces; integrates with AgentCore Observability (<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available">AWS</a>).</li>
+<li><strong>Amazon Connect</strong> (contact center) has its own gen-AI evaluation of self-service AI agents: May 2026, then points-based scoring Aug 2026. Per-agent scoring was reportedly announced at re:Invent 2026 (unverified).</li>
+<li><strong>Strengths:</strong> Native for Bedrock/AgentCore/Connect CX stacks.</li>
+<li><strong>Weaknesses:</strong> Lock-in; less flexible UX for dataset curation.</li>
+</ul>
+<h3 id="anthropic-console-claude-code-tooling">Anthropic (Console + Claude Code tooling)</h3>
+<ul>
+<li><strong>Console "Evaluate" tab:</strong> Run a prompt over test cases with <code>{{variables}}</code>, generate test cases, compare prompt versions side by side, and grade outputs (<a href="https://platform.claude.com/docs/en/test-and-evaluate/eval-tool">docs</a>). A support article reportedly scheduled <strong>legacy Workbench</strong> discontinuation for 2026-08-17 (unverified).</li>
+<li><strong>New (2026-09-28):</strong> <code>/claude-api build-eval</code> and <code>/claude-api hillclimb</code> in Claude Code.<ul>
+<li><code>build-eval</code> interviews you, gathers inputs, proposes a programmatic or LLM-judge grader and runs a baseline with confidence intervals.</li>
+<li><code>hillclimb</code> patches prompts, tools and model settings using a train/test split and keeps a change only if both sets improve.</li>
+<li>Source: <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">Claude blog</a>. Practitioner critique from <a href="https://hamel.dev/blog/posts/claude-auto-evals/">Hamel Husain (2026-09-30)</a>: it builds evals before error analysis and bundles failure modes.</li>
+</ul>
+</li>
+<li><strong>Guidance:</strong> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents (2026-01-09)</a>. This is the canonical pass@k vs pass^k write-up.</li>
+</ul>
+<h3 id="conversational-voice-agent-testing-simulation-vendors">Conversational &amp; voice-agent testing / simulation vendors</h3>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>What</th>
+<th>Status / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://www.coval.ai/">Coval</a></strong></td>
+<td>Simulation + eval + monitoring for voice and chat agents ("like self-driving car testing")</td>
+<td><strong>$28M Series A led by Norwest (2026-06-24)</strong>; customers include Zoom and Deepgram (<a href="https://thenextweb.com/news/coval-28m-series-a-voice-ai-testing">TNW</a>)</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.cekura.ai/">Cekura</a></strong> (formerly Vocera, YC)</td>
+<td>Voice/chat agent testing, simulation, monitoring; publishes τ-bench-style voice benchmarks</td>
+<td>Agent-testing module March 2026 (secondary source); funding ~$2.4M seed per a competitor (unverified)</td>
+</tr>
+<tr>
+<td><strong><a href="https://hamming.ai/">Hamming</a></strong> (YC)</td>
+<td>Automated voice-agent testing and production QA</td>
+<td>Active (2026 roundups)</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.getbluejay.ai/">Bluejay</a></strong></td>
+<td>Voice/chat agent simulation + monitoring</td>
+<td>Active; check SOC 2 scope (secondary source flagged ambiguity)</td>
+</tr>
+<tr>
+<td><strong><a href="https://labs.scale.com/leaderboard">Scale AI</a></strong></td>
+<td>SEAL leaderboards, SWE-bench Pro, MCP-Atlas, HLE host; enterprise eval services</td>
+<td>Public leaderboards actively updated</td>
+</tr>
+<tr>
+<td><strong>Haize Labs</strong></td>
+<td>Automated red-teaming / "haizing", judges</td>
+<td>Reportedly acquired by Beacon Software (2026-09-17) (unverified); website returned 403</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.maxim.ai/">Maxim AI</a></strong></td>
+<td>Simulation + eval + observability platform</td>
+<td>Active (details unverified)</td>
+</tr>
+<tr>
+<td><strong><a href="https://openlayer.com/">Openlayer</a></strong></td>
+<td>Eval/observability; claims mention in the 2026 Gartner Market Guide for AI Evaluation &amp; Observability Platforms</td>
+<td>Claim from vendor page (unverified)</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.datadoghq.com/product/llm-observability/">Datadog LLM Observability</a></strong></td>
+<td>Traces + evals + experiments inside Datadog</td>
+<td>Active</td>
+</tr>
+</tbody>
+</table>
+<h3 id="new-in-20252026-decision-models-as-judges">New in 2025–2026: decision models as judges</h3>
+<ul>
+<li><strong>TypeSafe AI Jev</strong> ("System One model", early access 2026-09-15). A non-generative model for classification, routing and scoring with typed, calibrated outputs; ~$0.042/M input tokens. Integrated by Braintrust, MLflow, DeepEval and Phoenix (<a href="https://thenewstack.io/typesafe-jev-system-one/">The New Stack</a>).</li>
+<li><strong>OpenAI Decisions API</strong> (gpt-6-luna). Limited preview at DevDay (2026-09-29), public beta 2026-10-06, <strong>GA Oct 2026</strong> (<a href="https://openai.com/index/decisions-api/">OpenAI</a>; <a href="https://developers.openai.com/api/docs/guides/decisions">guide</a>).</li>
+<li><strong>Microsoft-Decision-1.1</strong> as a Foundry judge (GA, Nov 2026).</li>
+<li><strong>Practitioner guidance:</strong> Measure them on your own labeled data and tune thresholds, rather than using the default 0.5 (<a href="https://hamel.dev/blog/posts/decision-model-evals/">Hamel, 2026-10-20</a>).</li>
+</ul>
+<hr />
+<h2 id="c-comparison-matrix">C. Comparison matrix</h2>
+<p>Legend: ●●● strong · ●● solid · ● basic · ○ none/DIY · ? unverified</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>License / model</th>
+<th>Offline evals</th>
+<th>Online / prod</th>
+<th>Agent trajectory</th>
+<th>Multi-turn</th>
+<th>User simulation</th>
+<th>Voice</th>
+<th>Red-team</th>
+<th>CI gate</th>
+<th>Self-host</th>
+<th>Stars (2026-12-10)</th>
+<th>Latest (date)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>promptfoo</td>
+<td>MIT (OpenAI-owned)</td>
+<td>●●●</td>
+<td>●</td>
+<td>●●</td>
+<td>●●</td>
+<td>●</td>
+<td>○</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>28.2k</td>
+<td>0.127.0 (12-02)</td>
+</tr>
+<tr>
+<td>DeepEval / Confident AI</td>
+<td>Apache-2.0 + SaaS</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●● (DeepTeam)</td>
+<td>●●●</td>
+<td>●●</td>
+<td>20.2k</td>
+<td>4.3.7 (12-01)</td>
+</tr>
+<tr>
+<td>Ragas</td>
+<td>Apache-2.0</td>
+<td>●●</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●●</td>
+<td>n/a</td>
+<td>16.6k</td>
+<td>0.4.4 (11-14)</td>
+</tr>
+<tr>
+<td>Inspect AI</td>
+<td>MIT</td>
+<td>●●●</td>
+<td>○</td>
+<td>●●●</td>
+<td>●●</td>
+<td>● (DIY)</td>
+<td>○</td>
+<td>●●</td>
+<td>●●●</td>
+<td>n/a</td>
+<td>3.5k</td>
+<td>0.3.297 (12-09)</td>
+</tr>
+<tr>
+<td>lm-eval-harness</td>
+<td>MIT</td>
+<td>●●● (models)</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●●</td>
+<td>n/a</td>
+<td>14.6k</td>
+<td>0.4.13 (08-31)</td>
+</tr>
+<tr>
+<td>HELM</td>
+<td>Apache-2.0</td>
+<td>●● (models)</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>n/a</td>
+<td>3.0k</td>
+<td>0.5.16 (04-30)</td>
+</tr>
+<tr>
+<td>Giskard v3</td>
+<td>Apache-2.0 + Hub</td>
+<td>●●</td>
+<td>●</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>○</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>6.0k</td>
+<td>3.0.1 (10-02)</td>
+</tr>
+<tr>
+<td>TruLens</td>
+<td>MIT</td>
+<td>●●</td>
+<td>●●</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●●</td>
+<td>3.7k</td>
+<td>2.17.0 (12-04)</td>
+</tr>
+<tr>
+<td>Phoenix / Arize AX</td>
+<td>ELv2 + SaaS</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>?</td>
+<td>●</td>
+<td>●●</td>
+<td>●●●</td>
+<td>12.6k</td>
+<td>22.3.0 (12-09)</td>
+</tr>
+<tr>
+<td>Opik</td>
+<td>Apache-2.0 + SaaS</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>○</td>
+<td>●</td>
+<td>●●</td>
+<td>●●●</td>
+<td>23.6k</td>
+<td>2.4.11 (12-09)</td>
+</tr>
+<tr>
+<td>MLflow GenAI</td>
+<td>Apache-2.0 / Databricks</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●● (sessions)</td>
+<td>?</td>
+<td>● (TraceAudio)</td>
+<td>○</td>
+<td>●●</td>
+<td>●●●</td>
+<td>29.2k</td>
+<td>3.18.1 (12-09)</td>
+</tr>
+<tr>
+<td>Langfuse</td>
+<td>MIT core (ClickHouse)</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●●</td>
+<td>●●●</td>
+<td>38.4k</td>
+<td>4.95.0 (12-08)</td>
+</tr>
+<tr>
+<td>LangSmith</td>
+<td>SaaS / ent. self-host</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●?</td>
+<td>?</td>
+<td>●● (Engine)</td>
+<td>●●●</td>
+<td>● (ent.)</td>
+<td>n/a</td>
+<td>SDK 0.16.10 (12-08)</td>
+</tr>
+<tr>
+<td>Braintrust</td>
+<td>SaaS / ent. hosted</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>?</td>
+<td>●</td>
+<td>●●●</td>
+<td>● (ent.)</td>
+<td>autoevals 1.1k</td>
+<td>SDK 0.56.0 (12-10)</td>
+</tr>
+<tr>
+<td>W&amp;B Weave</td>
+<td>Apache SDK + SaaS</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●●</td>
+<td>●</td>
+<td>1.2k</td>
+<td>0.54.1 (11-05)</td>
+</tr>
+<tr>
+<td>Splunk Agent Obs. (Galileo)</td>
+<td>Commercial</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>?</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>n/a</td>
+<td>SDK 2.7.0 (10-14)</td>
+</tr>
+<tr>
+<td>Patronus</td>
+<td>Commercial</td>
+<td>●●</td>
+<td>●●</td>
+<td>●● (Percival)</td>
+<td>●</td>
+<td>●● (Gen. Sims)</td>
+<td>○</td>
+<td>●●</td>
+<td>●</td>
+<td>?</td>
+<td>n/a</td>
+<td>SDK 0.1.26 (09-17)</td>
+</tr>
+<tr>
+<td>Google Agent Platform Eval</td>
+<td>GCP usage</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>●</td>
+<td>●●</td>
+<td>○</td>
+<td>n/a</td>
+<td>GA 2026-07-31</td>
+</tr>
+<tr>
+<td>Microsoft Foundry Eval</td>
+<td>Azure usage</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●● (preview)</td>
+<td>●</td>
+<td>?</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>○</td>
+<td>n/a</td>
+<td>SDK 1.18.12 (11-12)</td>
+</tr>
+<tr>
+<td>AWS AgentCore / Bedrock Eval</td>
+<td>AWS usage</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●●</td>
+<td>○</td>
+<td>n/a</td>
+<td>GA 2026-03-31</td>
+</tr>
+<tr>
+<td>Anthropic Console + build-eval</td>
+<td>Included</td>
+<td>●●</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>2026-09-28</td>
+</tr>
+<tr>
+<td>Coval / Cekura / Hamming / Bluejay</td>
+<td>Commercial</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●●</td>
+<td>●●</td>
+<td>●●</td>
+<td>?</td>
+<td>n/a</td>
+<td>Coval Series A 2026-06-24</td>
+</tr>
+<tr>
+<td>OpenAI hosted Evals</td>
+<td><strong>Shut down 2026-11-30</strong></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>19.9k (dormant repo)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>UpTrain</td>
+<td>Apache-2.0</td>
+<td><strong>Dormant since 2024</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2.4k</td>
+<td>0.7.1 (2024-05-14)</td>
+</tr>
+</tbody>
+</table></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

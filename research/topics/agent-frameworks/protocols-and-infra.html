@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent protocols and infrastructure · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="on" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="agent-protocols-and-infrastructure">Agent protocols and infrastructure</h1>
+<p>Last updated: 2026-12-10</p>
+<p>This file covers the standards and infrastructure that sit <em>around</em> agent frameworks: tool and agent interop (MCP, A2A), agent-to-UI protocols, commerce, telemetry, sandboxes, gateways and identity. Framework-by-framework profiles are in <a href="landscape.html">landscape.md</a>. The architecture playbook is in <a href="practices.html">practices.md</a>.</p>
+<p>Every status line was checked against a live source on 2026-12-10 unless it is marked <code>(unverified)</code>. Release-feed versions come from the GitHub <code>releases.atom</code> feeds listed in <a href="sources.html">sources.md</a>.</p>
+<hr />
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Standard / infra</th>
+<th>Status on 2026-12-10</th>
+<th>Governance</th>
+<th>Why it matters to an orchestrator + specialists design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent ↔ tools/data</td>
+<td><strong>MCP</strong></td>
+<td>Spec <strong>2026-07-28</strong> (stateless core). Next: <strong>2027-03-30</strong></td>
+<td>Agentic AI Foundation (AAIF, Linux Foundation) since 2025-12-09</td>
+<td>Default way to expose tools, data and (via MCP Apps) UI to any agent host</td>
+</tr>
+<tr>
+<td>Agent ↔ agent</td>
+<td><strong>A2A</strong></td>
+<td><strong>v1.0</strong> (Mar 2026); <strong>v1.1.0-rc</strong> tagged 2026-10-29</td>
+<td>LF project Jun 2025 → AAIF hosted project 2026-08-17</td>
+<td>Cross-vendor delegation to remote agents you don't own (Copilot Studio, Foundry, AgentCore, ADK)</td>
+</tr>
+<tr>
+<td>Agent ↔ UI (runtime)</td>
+<td><strong>AG-UI</strong></td>
+<td>Date-versioned releases (latest "Release 2026-12-08")</td>
+<td>CopilotKit-led open source</td>
+<td>Streams agent events, state and HITL prompts to your own front end</td>
+</tr>
+<tr>
+<td>Agent → UI (declarative)</td>
+<td><strong>MCP Apps</strong>; <strong>A2UI</strong></td>
+<td>MCP Apps stable 2026-01-26; A2UI <strong>1.0</strong> 2026-11-11</td>
+<td>MCP/AAIF; Google-led OSS</td>
+<td>Rich cards and forms inside Claude, ChatGPT, Copilot or your app</td>
+</tr>
+<tr>
+<td>Commerce / payments</td>
+<td>UCP, ACP, AP2, x402, MPP</td>
+<td>All pre-1.0 or date-versioned; fragmented</td>
+<td>Mixed: FIDO (AP2), x402 Foundation (LF), vendors</td>
+<td>Only relevant if agents transact. Watch, don't bet</td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td><strong>OTel GenAI semconv</strong></td>
+<td><strong>Development</strong> status; first release of dedicated repo v0.1.0 (2026-11-21)</td>
+<td>OpenTelemetry (CNCF)</td>
+<td>Vendor-neutral traces for agents, tools and MCP</td>
+</tr>
+<tr>
+<td>Execution isolation</td>
+<td>Sandboxes (E2B, Daytona, Modal, Vercel, Cloudflare, AgentCore, ACA sessions)</td>
+<td>Mature commercial market</td>
+<td>Vendors</td>
+<td>Needed for code execution, "code mode" MCP and long-running agents</td>
+</tr>
+<tr>
+<td>Traffic control</td>
+<td>AI / MCP gateways (APIM, Kong, LiteLLM, agentgateway, Portkey)</td>
+<td>Mature for LLM traffic; MCP/A2A support maturing</td>
+<td>Vendors; agentgateway in AAIF</td>
+<td>Central auth, quotas, routing, logging for model + MCP + A2A calls</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>OAuth 2.1 + CIMD for MCP; EMA (ID-JAG); Entra Agent ID; IETF WIMSE AIMS</td>
+<td>MCP auth stable; Entra Agent ID GA; IETF drafts</td>
+<td>IETF, OpenID Foundation, vendors</td>
+<td>Who the agent is, and on whose behalf it acts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-model-context-protocol-mcp">1. Model Context Protocol (MCP)</h2>
+<p><strong>What it is.</strong> An open JSON-RPC protocol that lets an AI host (Claude, ChatGPT, Copilot, VS Code, your own agent) connect to "servers" that expose tools, resources and prompts. Created by Anthropic (Nov 2024).</p>
+<h3 id="current-version-2026-07-28">Current version: 2026-07-28</h3>
+<ul>
+<li>Released <strong>2026-07-28</strong> (<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">blog</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28">spec</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">changelog</a>). The release candidate was announced 2026-05-21 and Tier 1 SDK betas followed on 2026-06-29.</li>
+<li><strong>Biggest change: MCP is now stateless.</strong> The <code>initialize</code> handshake and the <code>Mcp-Session-Id</code> header are gone. Every request carries its protocol version and client capabilities in <code>_meta</code> (SEP-2575, SEP-2567). A new <code>server/discover</code> RPC advertises versions and capabilities. Servers that need state across calls mint explicit handles and pass them as tool arguments. In practice, remote MCP servers can now sit behind ordinary load balancers and serverless runtimes without sticky sessions.</li>
+<li><strong>Multi Round-Trip Requests (MRTR)</strong> replace server-initiated requests (sampling, elicitation, roots). A server returns <code>resultType: "input_required"</code>, and the client retries the original request with the answers (SEP-2322).</li>
+<li><strong><code>subscriptions/listen</code></strong> replaces the HTTP GET stream and resource subscribe/unsubscribe.</li>
+<li><strong>Cacheable lists.</strong> <code>tools/list</code> and similar calls return <code>ttlMs</code> and <code>cacheScope</code>, and servers SHOULD return tools in a deterministic order "to improve LLM prompt cache hit rates" (SEP-2549).</li>
+<li><strong>Header routing.</strong> <code>Mcp-Method</code> and <code>Mcp-Name</code> headers are required on Streamable HTTP POSTs (SEP-2243). Gateways can route and authorise without parsing bodies.</li>
+<li><strong>OpenTelemetry context propagation.</strong> <code>traceparent</code>, <code>tracestate</code> and <code>baggage</code> travel in <code>_meta</code> (SEP-414). Traces can now cross the agent→MCP boundary.</li>
+<li><strong>Deprecated</strong> (12-month minimum window under the new feature-lifecycle policy, SEP-2596): Roots, Sampling and Logging (SEP-2577); the legacy HTTP+SSE transport; and <strong>OAuth Dynamic Client Registration</strong>, in favour of <strong>Client ID Metadata Documents (CIMD)</strong> (PR #2858).</li>
+<li><strong>Tasks</strong> (long-running, pollable operations) moved out of core into the official extension <code>io.modelcontextprotocol/tasks</code> (SEP-2663).</li>
+</ul>
+<h3 id="release-cadence-and-roadmap">Release cadence and roadmap</h3>
+<ul>
+<li>From 2026-11-11, specs ship <strong>twice a year, on the last Tuesday of March and September</strong>. The next versions are <strong>2027-03-30</strong> and <strong>2027-09-28</strong> (<a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/">post</a>). Soft freeze is 2.5 months before release, and Tier 1 SDK betas arrive 1.5 months before.</li>
+<li>The roadmap of 2026-08-22 (<a href="https://blog.modelcontextprotocol.io/posts/mcp-roadmap/">post</a>) has five priorities: agentic messaging primitives (server-initiated events, Tasks into core); HTTP-native transport unification; <strong>agent identity and enterprise security (DPoP, Workload Identity Federation, token exchange, with IETF OAuth and WIMSE)</strong>; a single tool-result contract plus <strong>progressive discovery for large tool catalogs</strong>; and SDK developer experience. Working groups include Server Card (<code>.well-known</code> discovery), Agents, Transports, and Triggers &amp; Events.</li>
+</ul>
+<h3 id="sdks-and-adoption">SDKs and adoption</h3>
+<ul>
+<li>Tier 1 SDKs (all on 2026-07-28): <strong>TypeScript, Python, Go, C#</strong>. Ruby reached Tier 1 on 2026-10-30. Rust is beta.</li>
+<li>Latest releases (GitHub feeds, 2026-12-10): typescript-sdk 2.5.0 (2026-12-08), python-sdk v2.3.0 (2026-10-02), csharp-sdk v2.4.1 (2026-12-04), go-sdk v1.9.1 (2026-12-07).</li>
+<li><strong>Adoption.</strong> The official SDKs passed <strong>5 billion total downloads</strong>, with "&gt;700 million" in the 30 days to 2026-11-23 and "&gt;2,500 contributors" (<a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/">Two Years of MCP Builders, 2026-11-24</a>). Our own check on 2026-12-10 matches: npm <code>@modelcontextprotocol/sdk</code> 399.8M downloads/month, PyPI <code>mcp</code> 371.9M/month, <code>fastmcp</code> 115.2M/month.</li>
+<li><strong>Hosts.</strong> Claude, ChatGPT, VS Code/GitHub Copilot, Goose and Microsoft Copilot Studio (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp">MCP in Copilot Studio</a>) all consume MCP. Most agent frameworks (see landscape.md) ship MCP clients.</li>
+</ul>
+<h3 id="governance-agentic-ai-foundation-verified">Governance: Agentic AI Foundation (verified)</h3>
+<ul>
+<li>The Linux Foundation formed the <strong>Agentic AI Foundation (AAIF)</strong> on <strong>2025-12-09</strong> as a directed fund, with founding projects <strong>MCP</strong> (Anthropic), <strong>goose</strong> (Block) and <strong>AGENTS.md</strong> (OpenAI) (<a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">LF press release</a>, <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">MCP blog</a>). Platinum members include AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft and OpenAI.</li>
+<li>Projects added since then: <strong>agentgateway</strong> (Solo.io; reported as joining 2026-06-04, <code>(unverified date)</code>), <strong>A2A</strong> (2026-08-17, <a href="https://aaif.io/blog/a2a-joins-aaif">AAIF blog</a>) and <strong>Agent Skills / agentskills.io</strong> (2026-10-22, <a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic</a>).</li>
+<li>MCP technical governance is unchanged: core maintainers plus the SEP process, now PR-based (SEP-1850). AAIF runs <strong>AGNTCon + MCPCon</strong> (North America 2027-04-28/29, San Francisco) and MCP Dev Summits (<a href="https://aaif.io/events">events</a>).</li>
+</ul>
+<h3 id="authorization-oauth">Authorization (OAuth)</h3>
+<ul>
+<li>The spec uses <strong>OAuth 2.1</strong>: MCP servers are resource servers, with Protected Resource Metadata, PKCE and resource indicators. 2026-07-28 adds the RFC 9207 <code>iss</code> check (SEP-2468), binds client credentials to their issuer (SEP-2352), deprecates DCR in favour of <strong>CIMD</strong>, and requires <code>application_type</code> in DCR (SEP-837).</li>
+<li><strong>Enterprise-Managed Authorization (EMA)</strong> is a <strong>stable</strong> extension (2026-06-18, <a href="https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth/">post</a>). The IdP issues an <strong>ID-JAG</strong> (<a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/">draft-ietf-oauth-identity-assertion-authz-grant</a>, based on Okta's Cross App Access) at SSO, and the client exchanges it for an MCP access token, so there is no per-server consent screen. At launch, Okta was the only named IdP. Named clients were Claude, Claude Code, Cowork and VS Code (preview). Named servers were Asana, Atlassian, Canva, Figma, Granola, Linear and Supabase.</li>
+<li>An <strong>OAuth client-credentials</strong> extension (machine-to-machine) is listed as stable in secondary coverage <code>(unverified)</code>.</li>
+<li><strong>Microsoft angle.</strong> Entra ID now supports <strong>CIMD (preview)</strong>, so MCP clients can reach Entra-protected MCP servers without pre-registration (<a href="https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id">Entra Agent ID what's new</a>). Entra is not named as an EMA IdP yet. Watch this space.</li>
+</ul>
+<h3 id="registry">Registry</h3>
+<ul>
+<li>The <strong>official MCP Registry</strong> (<a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a>) launched in <strong>preview 2025-09-08</strong> (<a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/">post</a>). No GA announcement was found, so treat it as still preview <code>(unverified)</code>. The API is live (<code>/v0.1/servers</code>, cursor-paginated, <code>updated_since</code> filter), and registry code releases continue (v1.8.23 on 2026-12-06). It is an <em>upstream metaregistry</em>: GitHub, VS Code and others build curated sub-registries on top (<a href="https://github.blog/ai-and-ml/meet-the-github-mcp-registry-the-fastest-way-to-discover-mcp-servers">GitHub MCP Registry</a>).</li>
+<li>Size: a secondary analysis counted <strong>39,238 servers (62% remote)</strong> on 2026-10-04, up from 456 in Sep 2025 <code>(unverified)</code>. Counts differ by method (versions vs unique names).</li>
+<li>Enterprises are building <strong>private registries and allow-lists</strong>: JFrog MCP Registry (GA), Azure API Center / APIM, and Agent 365 for agent inventory.</li>
+</ul>
+<h3 id="remote-servers">Remote servers</h3>
+<ul>
+<li>Streamable HTTP is the standard transport. The stateless 2026-07-28 core makes remote servers horizontally scalable. <strong>MCP Bundles (.mcpb)</strong> package local servers (2025-11-21).</li>
+<li>Practitioner debate in 2026: "MCP vs CLI/skills" (many HN threads, e.g. "When does MCP make sense vs CLI?"). The consensus emerging is: use MCP for <strong>remote, authenticated, multi-tenant</strong> integrations; use CLIs and skills for local developer tooling.</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li><strong>Threats.</strong> <em>Tool poisoning</em> (malicious instructions in tool descriptions or metadata), <em>rug pulls</em> (definitions that change after approval), <em>cross-server tool shadowing</em>, <em>indirect prompt injection</em> through tool results, token passthrough and confused-deputy issues, and over-broad scopes.</li>
+<li><strong>Evidence.</strong> A March 2026 study tested 7 MCP clients against 4 tool-poisoning attack types, and most failed because of weak static validation (<a href="https://arxiv.org/abs/2603.22489">arXiv 2603.22489</a>). The CSA research note (2026-05-04) argues the spec has no native defence against poisoning or shadowing (<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-security-crisis/">CSA</a>). Named CVEs include CVE-2025-49596 (MCP Inspector RCE), CVE-2025-6514 (mcp-remote command injection) and CVE-2025-54136 (Cursor "MCPoison") <code>(severity per secondary sources; check NVD)</code>.</li>
+<li><strong>Frameworks.</strong> <a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a> (still beta, e.g. MCP03 tool poisoning, MCP09 shadow MCP servers). <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a> (2025-12-09). The MCP spec's own <a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices">security best practices</a>. The MCP blog's "Tool annotations as risk vocabulary" (2026-03-16) warns that annotations are <em>hints</em>, not enforcement.</li>
+<li><strong>Mitigations.</strong> Pin and hash tool definitions. Allow-list servers through a gateway or private registry. Treat tool output as untrusted. Keep credentials out of the model's sandbox (Anthropic's <a href="https://www.anthropic.com/research/managed-agents">Managed Agents</a> proxies MCP calls through a vault). Apply least-privilege scopes per agent identity.</li>
+</ul>
+<h3 id="mcp-apps-ui-extension">MCP Apps (UI extension)</h3>
+<ul>
+<li>An <strong>official extension <code>io.modelcontextprotocol/ui</code>, stable since 2026-01-26</strong> (<a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">post</a>). Tools declare a <code>ui://</code> resource (bundled HTML/JS), and the host renders it in a sandboxed iframe with a postMessage bridge. It was co-authored by OpenAI and Anthropic maintainers with the MCP-UI creators, and it converges with the OpenAI Apps SDK model.</li>
+<li>Hosts: Claude (web, desktop), ChatGPT, VS Code and Goose. The SDK <code>modelcontextprotocol/ext-apps</code> is at v2.1.0 (2026-11-10).</li>
+<li><strong>Why it matters for CX.</strong> One MCP server can carry a rich card (an order tracker, a booking form) into Claude, ChatGPT and your own web chat.</li>
+</ul>
+<hr />
+<h2 id="2-a2a-agent2agent">2. A2A (Agent2Agent)</h2>
+<ul>
+<li><strong>What it is.</strong> An HTTP/JSON-RPC (plus gRPC) protocol for one agent to discover (via an <strong>Agent Card</strong>), task, stream from and receive artifacts from another <em>opaque</em> agent, possibly owned by another vendor. It complements MCP: MCP connects an agent to tools, and A2A connects an agent to agents.</li>
+<li><strong>Status.</strong> <strong>v1.0, the first stable spec, in March 2026</strong> (<a href="https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html">Google OSS blog</a>). It contains breaking interaction changes, but Agent Cards can advertise both 0.3 and 1.0. <strong>v1.1.0-rc</strong> was tagged 2026-10-29 (<a href="https://github.com/a2aproject/A2A/releases">releases</a>). a2a-python is at v1.4.1 (2026-12-08).</li>
+<li><strong>Governance.</strong> Google launched A2A in Apr 2025. It became a Linux Foundation project in Jun 2025 and moved into the <strong>AAIF on 2026-08-17</strong> (<a href="https://aaif.io/blog/a2a-joins-aaif">AAIF</a>), alongside MCP.</li>
+<li><strong>Adoption.</strong> <strong>150+ organisations</strong> (LF, 2026-04-09). Integrated in <strong>Azure AI Foundry and Copilot Studio</strong>, <strong>Amazon Bedrock AgentCore Runtime</strong> and Google ADK / Gemini Enterprise (<a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">LF press</a>). SDKs exist in Python, JS, Java, Go and .NET. Downloads on 2026-12-10: PyPI <code>a2a-sdk</code> 14.7M/month, npm <code>@a2a-js/sdk</code> 31.7M/month. Azure APIM exposes <strong>A2A APIs (GA)</strong>, per a June 2026 Microsoft post <code>(unverified exact date)</code>.</li>
+<li><strong>Why it matters.</strong> In a Microsoft 365 shop, A2A is the bridge between a code-first orchestrator (Claude/MAF) and <strong>Copilot Studio</strong> or Foundry agents built by other teams. Use it at <em>organisational</em> boundaries. Inside one codebase, in-process sub-agents or agents-as-tools are simpler.</li>
+<li>Links: <a href="https://a2a-protocol.org/latest/">a2a-protocol.org</a> · <a href="https://github.com/a2aproject/A2A">GitHub</a></li>
+</ul>
+<hr />
+<h2 id="3-agent-ui-protocols">3. Agent ↔ UI protocols</h2>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>What it does</th>
+<th>Status (2026-12-10)</th>
+<th>Who's behind it / adoption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AG-UI</strong> (Agent-User Interaction)</td>
+<td>Event stream (~16 standard event types: text deltas, tool calls, state snapshots and deltas, interrupts) between any agent back end and a front end. Handles streaming, shared state and HITL approvals</td>
+<td>Active; date-stamped releases (latest <strong>2026-12-08</strong>) (<a href="https://docs.ag-ui.com/">docs</a>, <a href="https://github.com/ag-ui-protocol/ag-ui">GitHub</a>)</td>
+<td>CopilotKit. PyPI <code>ag-ui-protocol</code> 10.0M/month, npm <code>@ag-ui/core</code> 34.4M/month (2026-12-10). Integrations listed for LangGraph, CrewAI, Mastra, Pydantic AI, ADK, Strands, Microsoft Agent Framework and others <code>(per AG-UI docs; not individually verified)</code>. Thoughtworks Radar has questioned whether a separate layer is needed now that MCP Apps exists</td>
+</tr>
+<tr>
+<td><strong>MCP Apps</strong></td>
+<td>Server-supplied HTML UI rendered in the host (see §1)</td>
+<td>Stable (2026-01-26)</td>
+<td>Claude, ChatGPT, VS Code, Goose</td>
+</tr>
+<tr>
+<td><strong>A2UI</strong></td>
+<td><em>Declarative</em> UI: the agent describes components and the client renders them natively (React, Angular, Lit, Flutter, SwiftUI; Compose at 0.9.1)</td>
+<td><strong>1.0 stable, 2026-11-11</strong> (<a href="https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">Google Developers Blog</a>, <a href="https://a2ui.org/">a2ui.org</a>)</td>
+<td>Google. Gemini, Gemini Enterprise, Atlassian (Jira), Alation, ByteDance Lynx. Renders inside MCP Apps and is carried over AG-UI</td>
+</tr>
+<tr>
+<td>OpenAI Apps SDK / ChatKit</td>
+<td>ChatGPT apps (built on MCP Apps) and an embeddable chat UI</td>
+<td>Active <code>(see landscape.md)</code></td>
+<td>OpenAI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical layering.</strong> Use AG-UI as the transport to <em>your own</em> web or Teams-adjacent front end. Use A2UI or MCP Apps for <em>what</em> to render. Use MCP Apps when the UI must also appear inside third-party assistants (Claude, ChatGPT, Copilot).</p>
+<hr />
+<h2 id="4-agent-payments-and-commerce-notable-fragmented">4. Agent payments and commerce (notable, fragmented)</h2>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Owner / governance</th>
+<th>Status</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UCP</strong> (Universal Commerce Protocol)</td>
+<td>Google + Shopify. Tech council includes Stripe</td>
+<td>Launched 2026-01-11. Latest release tag v2026-08-25 (<a href="https://ucp.dev/">ucp.dev</a>, <a href="https://github.com/universal-commerce-protocol/ucp">GitHub</a>)</td>
+<td>Discovery, cart, checkout, identity linking, orders. Transport-agnostic over REST, MCP or A2A. Merchants include Etsy, Target, Walmart and Wayfair</td>
+</tr>
+<tr>
+<td><strong>ACP</strong> (Agentic Commerce Protocol)</td>
+<td>OpenAI + Stripe</td>
+<td>Launched 2025-09-29 with ChatGPT Instant Checkout (<a href="https://www.agenticcommerce.dev/">agenticcommerce.dev</a>). 2026 status of Instant Checkout <code>(unverified)</code></td>
+<td>Merchant checkout inside an AI surface</td>
+</tr>
+<tr>
+<td><strong>AP2</strong> (Agent Payments Protocol)</td>
+<td>Google → <strong>FIDO Alliance</strong> (donated 2026-04-28, with <strong>v0.2</strong>, "human-not-present" payments) (<a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/">Google</a>)</td>
+<td>Pre-1.0. Mastercard's Verifiable Intent also contributed to FIDO</td>
+<td>Cryptographic mandates proving what the user authorised</td>
+</tr>
+<tr>
+<td><strong>x402</strong></td>
+<td>Coinbase → <strong>x402 Foundation (Linux Foundation)</strong>, operational 2026-07-14 (<a href="https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications">LF</a>)</td>
+<td>Spec V2. SDK pypi-x402 v2.30.0 (2026-12-01)</td>
+<td>HTTP 402 pay-per-request, mainly stablecoins</td>
+</tr>
+<tr>
+<td><strong>MPP</strong> (Machine Payments Protocol)</td>
+<td>Stripe + Tempo; Visa card spec</td>
+<td>Launched 2026-03-18 (<a href="https://stripe.com/blog/machine-payments-protocol">Stripe</a>)</td>
+<td>Machine-to-machine payment for APIs and services; rail-agnostic</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters (or not).</strong> For CX and B2B orchestration, these only matter if agents will buy or sell on a user's behalf. Expect consolidation. AAIF has an Agentic Commerce working group and argues "there is no one agentic commerce protocol" (<a href="https://aaif.io/blog/there-is-no-one-agentic-commerce-protocol">AAIF</a>). Research in Jul 2026 reported 33 protocol vulnerabilities across three agentic-commerce platforms <code>(unverified)</code>.</p>
+<hr />
+<h2 id="5-opentelemetry-genai-semantic-conventions">5. OpenTelemetry GenAI semantic conventions</h2>
+<ul>
+<li><strong>What it is.</strong> Standard span, metric and event names for model calls (<code>gen_ai.*</code> attributes, <code>chat</code>/<code>embeddings</code> operations), <strong>agent spans</strong> (<code>create_agent</code>, <code>invoke_agent</code> client and internal, <strong>plan</strong>), <strong><code>execute_tool</code></strong> spans, <strong>MCP</strong> spans, and provider-specific pages (Anthropic, OpenAI, Bedrock, Azure AI Inference).</li>
+<li><strong>Status.</strong> Every GenAI convention is still <strong>Development</strong> (not Stable). In 2026 the conventions <strong>moved to a dedicated repo</strong>, <a href="https://github.com/open-telemetry/semantic-conventions-genai">open-telemetry/semantic-conventions-genai</a>, so they can iterate faster. Its <strong>first release is v0.1.0 (2026-11-21)</strong>, and it builds on core semconv v1.45.0. The old opentelemetry.io GenAI pages say they are "no longer maintained".</li>
+<li><strong>Adoption.</strong> Datadog ingests OTel GenAI ≥1.37. Most agent frameworks emit OTel natively or via OpenLLMetry/OpenInference: Microsoft Agent Framework ships "built-in OpenTelemetry", and Claude Agent SDK, OpenAI Agents SDK, ADK, Strands, Pydantic AI (Logfire) and Mastra have it too (details in landscape.md). MCP 2026-07-28 standardises <code>traceparent</code> propagation in <code>_meta</code>.</li>
+<li><strong>Why it matters.</strong> It lets you swap observability back ends (Azure Monitor / App Insights, Langfuse, Phoenix, Datadog) without re-instrumenting. Pin the semconv version and use <code>OTEL_SEMCONV_STABILITY_OPT_IN</code>-style gating, because names may still change.</li>
+</ul>
+<hr />
+<h2 id="6-agent-sandboxes-and-runtimes">6. Agent sandboxes and runtimes</h2>
+<p>Agents that run code (code-mode MCP, data analysis, coding agents) need isolated compute. Separating the "brain" (harness) from the "hands" (sandbox) is now the reference design. Anthropic's <a href="https://www.anthropic.com/research/managed-agents">Managed Agents post</a> (2026-04-08) and OpenAI's <a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">Agents SDK update</a> (2026-04-15) both describe it. OpenAI's SDK ships native adapters for <strong>Blaxel, Cloudflare, Daytona, E2B, Modal, Runloop and Vercel</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Sandbox / runtime</th>
+<th>Isolation</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://e2b.dev/docs">E2B</a></td>
+<td>Firecracker microVM</td>
+<td>Reference microVM sandbox. JS SDK e2b@2.67.1 (2026-11-30)</td>
+</tr>
+<tr>
+<td><a href="https://www.daytona.io/docs">Daytona</a></td>
+<td>Containers by default (sub-100 ms starts claimed)</td>
+<td>Snapshot/persistent workspaces</td>
+</tr>
+<tr>
+<td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td>
+<td>gVisor</td>
+<td>GPU access; Python-first</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/docs/vercel-sandbox">Vercel Sandbox</a></td>
+<td>microVM</td>
+<td>Good fit with Vercel AI SDK</td>
+</tr>
+<tr>
+<td><a href="https://developers.cloudflare.com/sandbox/">Cloudflare Sandbox SDK</a> + <a href="https://github.com/cloudflare/agents">Agents SDK</a></td>
+<td>Containers + Durable Objects</td>
+<td>Cloudflare popularised "Code Mode" (<a href="https://blog.cloudflare.com/code-mode/">blog</a>)</td>
+</tr>
+<tr>
+<td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html">Amazon Bedrock AgentCore</a> (Runtime, Code Interpreter, Browser, Gateway, Identity, Memory)</td>
+<td>Firecracker per session</td>
+<td>Framework-agnostic managed runtime; supports A2A</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/container-apps/sessions">Azure Container Apps dynamic sessions</a></td>
+<td>Hyper-V isolated</td>
+<td><strong>The Microsoft-native code interpreter sandbox</strong>; fits Foundry / Agent Framework</td>
+</tr>
+<tr>
+<td><strong>Managed agent runtimes</strong> (harness + sandbox + session)</td>
+<td>Vendor-managed</td>
+<td><strong>Claude Managed Agents</strong> (public beta 2026-04-08; multi-agent orchestration, outcomes and webhooks in beta 2026-05-06, <a href="https://claude.com/changelog/managed-agents-multiagent-outcomes">changelog</a>). <strong>Gemini API Managed Agents</strong> (preview May 2026, <a href="https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/">Google</a>). <strong>LangSmith Managed Deep Agents</strong> (public beta 2026-08-07, <a href="https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta">LangChain</a>). <strong>Microsoft Foundry Hosted Agents</strong> (GA in 2026, per <a href="https://www.infoq.com/news/2026/08/agent-framework-harness-ga/">InfoQ</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The isolation classes above come from vendor docs and an Upstash comparison (<a href="https://upstash.com/blog/ai-agent-sandbox-providers-compared-2026">2026</a>). Re-check before procurement.</p>
+<p><strong>Lessons from Anthropic's "How we contain Claude" (2026-05-25).</strong> Contain at the environment layer first, and steer the model second. Deny egress by default, and remember that every allow-listed domain is an attack surface. Credentials never enter the sandbox. Match isolation strength to how well the user can oversee the agent (<a href="https://www.anthropic.com/research/how-we-contain-claude">post</a>).</p>
+<hr />
+<h2 id="7-ai-gateways-llm-mcp-a2a-traffic">7. AI gateways (LLM + MCP + A2A traffic)</h2>
+<table>
+<thead>
+<tr>
+<th>Gateway</th>
+<th>Type</th>
+<th>Agent-relevant features (2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Azure API Management AI gateway</strong> (<a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">docs</a>)</td>
+<td>Managed (Microsoft)</td>
+<td>Token limits and metrics, semantic caching, load balancing across Foundry / Azure OpenAI, <strong>expose REST APIs as MCP servers, govern remote MCP servers, and A2A agent APIs</strong>. Content safety for MCP/A2A. A dedicated <strong>AI Gateway tier is in preview</strong> (<a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/ai-gateway-tier-of-api-management-now-in-public-preview/4540170">Microsoft</a>). The natural choice for a Microsoft 365 / Azure shop</td>
+</tr>
+<tr>
+<td><strong>Kong AI Gateway / Kong Agent Gateway</strong></td>
+<td>OSS + commercial</td>
+<td>Semantic routing and caching, prompt guards. Agent Gateway (Apr 2026) governs LLM, MCP and A2A traffic <code>(per secondary sources)</code></td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong> (<a href="https://docs.litellm.ai/">docs</a>)</td>
+<td>OSS proxy</td>
+<td>100+ providers, budgets and keys, MCP gateway features. v1.112.4 (2026-12-10). A critical CVE (CVE-2026-30623) was patched in 2026 <code>(severity unverified)</code>. Keep it updated</td>
+</tr>
+<tr>
+<td><strong>agentgateway</strong> (<a href="https://agentgateway.dev/">agentgateway.dev</a>)</td>
+<td>OSS (Rust), <strong>AAIF project</strong></td>
+<td>Purpose-built MCP + A2A proxy with authn/z, tool federation and OTel. v1.8.1 (2026-12-01)</td>
+</tr>
+<tr>
+<td><strong>Portkey</strong></td>
+<td>Commercial</td>
+<td>Rebranded as part of Palo Alto Networks Prisma AIRS after an acquisition in 2026 <code>(closing date unverified)</code></td>
+</tr>
+<tr>
+<td>Cloudflare AI Gateway, Envoy AI Gateway, TrueFoundry, OpenRouter</td>
+<td>Various</td>
+<td>Mostly LLM routing, caching and analytics. MCP support varies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters.</strong> The gateway is where you enforce <em>per-agent identity</em>, quotas, PII redaction, model routing and audit logs once, instead of in every framework.</p>
+<hr />
+<h2 id="8-agent-identity-standards">8. Agent identity standards</h2>
+<table>
+<thead>
+<tr>
+<th>Effort</th>
+<th>Body</th>
+<th>Status</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MCP authorization</strong> (OAuth 2.1, PRM, CIMD, EMA/ID-JAG)</td>
+<td>MCP / AAIF + IETF OAuth WG</td>
+<td>Stable (2026-07-28; EMA 2026-06-18)</td>
+<td>User-delegated and enterprise-provisioned access to MCP tools</td>
+</tr>
+<tr>
+<td><strong>draft-ietf-wimse-aims</strong> ("AI Identity Management System"), which replaced draft-klrc-aiagent-auth</td>
+<td>IETF WIMSE WG</td>
+<td><strong>WG document, -01, 2026-11-02</strong>, Informational (<a href="https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/">datatracker</a>)</td>
+<td>Profiles WIMSE + OAuth for agents: unique agent identity, delegation, attestation. No new protocol</td>
+</tr>
+<tr>
+<td><strong>ID-JAG</strong> (Identity Assertion JWT Authorization Grant)</td>
+<td>IETF OAuth WG</td>
+<td>WG draft (<a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/">datatracker</a>)</td>
+<td>Basis of MCP EMA and Okta Cross App Access</td>
+</tr>
+<tr>
+<td>draft-chen-oauth-agent-authz-use-cases</td>
+<td>IETF (individual)</td>
+<td>-05 (Oct 2026) (<a href="https://datatracker.ietf.org/doc/draft-chen-oauth-agent-authz-use-cases/">datatracker</a>)</td>
+<td>Gap analysis of OAuth for agent scenarios</td>
+</tr>
+<tr>
+<td><strong>OpenID Foundation AI Identity Management CG</strong></td>
+<td>OIDF</td>
+<td>Whitepaper "Identity Management for Agentic AI" (2025-10-07, <a href="https://openid.net/new-whitepaper-tackles-ai-agent-identity-challenges/">OIDF</a>, <a href="https://arxiv.org/abs/2510.25819">arXiv 2510.25819</a>). NIST RFI response 2026-03-06</td>
+<td>Recommends profiles of existing standards (OAuth, OIDC, SPIFFE, CAEP/SSF). Flags gaps such as agents acting for groups</td>
+</tr>
+<tr>
+<td>W3C Agent Identity Registry Protocol CG</td>
+<td>W3C</td>
+<td>Community group (<a href="https://www.w3.org/community/agent-identity/">W3C</a>)</td>
+<td>Early-stage registry/discovery work</td>
+</tr>
+<tr>
+<td><strong>Microsoft Entra Agent ID</strong></td>
+<td>Vendor</td>
+<td><strong>GA</strong> (Microsoft Learn says "now generally available"; secondary sources date GA to Apr 2026 <code>(unverified)</code>). Previews: CIMD, local agents as public clients, blueprint instance modes, dynamic agent risk (<a href="https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id">what's new</a>)</td>
+<td>Agent identity blueprints, OBO and autonomous flows, Conditional Access and ID Protection for agents, sponsor lifecycle. The registry converges into <strong>Microsoft Agent 365 (GA 2026-05-01, $15/user/month)</strong> (<a href="https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/">Microsoft</a>)</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>Vendors</td>
+<td>—</td>
+<td>Okta (Cross App Access, Auth for GenAI), Auth0 for AI Agents, AWS AgentCore Identity, SPIFFE/SPIRE for workload identity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters.</strong> An orchestrator calling specialists, which in turn call MCP servers, needs a chain of delegation you can audit: user → orchestrator → specialist → tool. Today the practical recipe in an Entra shop is: Entra Agent ID per agent (blueprint) + OBO tokens for user-delegated actions + APIM as the policy enforcement point + CIMD or EMA for MCP clients. Track WIMSE AIMS for the cross-vendor standard.</p>
+<hr />
+<h2 id="9-other-adjacent-standards-worth-knowing">9. Other adjacent standards worth knowing</h2>
+<ul>
+<li><strong>Agent Skills (SKILL.md)</strong>: folder-based packaged instructions, scripts and resources loaded by progressive disclosure. Opened as a standard on 2025-12-18 and <strong>donated to AAIF on 2026-10-22</strong>. Anthropic reports <strong>70+ platforms</strong>, about <strong>1M skills published and about 280M installs</strong> (<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic</a>, <a href="https://agentskills.io/specification">spec</a>). Hundreds of malicious skills were reported in early 2026 <code>(unverified count)</code>, so vet them like dependencies.</li>
+<li><strong>AGENTS.md</strong>: a repo-level instruction file for coding agents, under AAIF. Reported in 60k+ projects (LF).</li>
+<li><strong>OpenAI Agents SDK harness primitives</strong>: MCP, skills, AGENTS.md, shell and apply-patch are now converging across vendors (2026-04-15 announcement).</li>
+</ul></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

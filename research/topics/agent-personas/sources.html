@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sources: monthly monitoring watchlist (agent personas and user simulation) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="persona-design.html">Persona design</a></li><li><a class="" href="research.html">Research</a></li><li><a class="" href="simulation-frameworks.html">Simulation frameworks</a></li><li><a class="on" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="sources-monthly-monitoring-watchlist-agent-personas-and-user-simulation">Sources: monthly monitoring watchlist (agent personas and user simulation)</h1>
+<p>Last updated: 2026-12-10</p>
+<p>Priority: ★★★ check every month · ★★ skim monthly · ★ check quarterly or when a signal fires.
+URL status was checked on 2026-12-10 (HTTP 200 unless noted). Sites without RSS are marked "no RSS: page".</p>
+<hr />
+<h2 id="1-products-and-frameworks-release-feeds-github-releasesatom">1. Products and frameworks: release feeds (GitHub <code>releases.atom</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Project</th>
+<th>Feed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>τ-bench (Sierra)</td>
+<td>https://github.com/sierra-research/tau2-bench/releases.atom</td>
+<td>Reference user simulator and benchmark; simulator default changes break comparability</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>LangWatch Scenario</td>
+<td>https://github.com/langwatch/scenario/releases.atom</td>
+<td>Leading OSS simulation-testing lib (v2.0 Dec 2026)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>DeepEval</td>
+<td>https://github.com/confident-ai/deepeval/releases.atom</td>
+<td>ConversationSimulator, personas, voice mode</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google ADK (Python)</td>
+<td>https://github.com/google/adk-python/releases.atom</td>
+<td>User sim plus voice (<code>llm_audio</code>) eval</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Strands Evals (AWS)</td>
+<td>https://github.com/strands-agents/evals/releases.atom</td>
+<td>ActorSimulator / AgentCore user simulation</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>openevals (LangChain)</td>
+<td>https://github.com/langchain-ai/openevals/releases.atom</td>
+<td>LangSmith multi-turn simulation</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>promptfoo</td>
+<td>https://github.com/promptfoo/promptfoo/releases.atom</td>
+<td>Simulated user plus red team; now owned by OpenAI</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>PyRIT</td>
+<td>https://github.com/microsoft/PyRIT/releases.atom</td>
+<td>Multi-turn adversarial personas</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MLflow</td>
+<td>https://github.com/mlflow/mlflow/releases.atom</td>
+<td>ConversationSimulator (noisy feed: filter for "simulat")</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Ragas</td>
+<td>https://github.com/explodinggradients/ragas/releases.atom</td>
+<td>Multi-turn metrics</td>
+</tr>
+<tr>
+<td>★</td>
+<td>TinyTroupe</td>
+<td>https://github.com/microsoft/TinyTroupe/releases.atom</td>
+<td>Persona population simulation</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Concordia</td>
+<td>https://github.com/google-deepmind/concordia/releases.atom</td>
+<td>Generative ABM</td>
+</tr>
+<tr>
+<td>★</td>
+<td>CAMEL</td>
+<td>https://github.com/camel-ai/camel/releases.atom</td>
+<td>Role-play data generation</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Pipecat</td>
+<td>https://github.com/pipecat-ai/pipecat/releases.atom</td>
+<td>Voice stack; eval integrations (Coval and others)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LiveKit Agents</td>
+<td>https://github.com/livekit/agents/releases.atom</td>
+<td>Voice stack; testing hooks</td>
+</tr>
+<tr>
+<td>★</td>
+<td>SimulatorArena (commits)</td>
+<td>https://github.com/microsoft/SimulatorArena/commits/main.atom</td>
+<td>Simulator-fidelity benchmark</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Persona vectors code</td>
+<td>https://github.com/safety-research/persona_vectors (no releases: watch the repo)</td>
+<td>Trait steering and monitoring</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model card to watch:</strong> https://huggingface.co/microsoft/UserLM-8b (★★; new user-model releases).</p>
+<h2 id="2-vendor-changelogs-and-blogs">2. Vendor changelogs and blogs</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Source</th>
+<th>URL</th>
+<th>Feed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Sierra blog (τ-bench news)</td>
+<td>https://sierra.ai/blog</td>
+<td>no RSS: page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Vapi changelog</td>
+<td>https://docs.vapi.ai/changelog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Coval blog</td>
+<td>https://www.coval.ai/blog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Cekura changelog</td>
+<td>https://www.cekura.ai/changelog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Hamming blog/resources</td>
+<td>https://hamming.ai/blog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangWatch blog</td>
+<td>https://langwatch.ai/blog</td>
+<td>RSS: https://langwatch.ai/blog/rss.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Retell changelog</td>
+<td>https://www.retellai.com/changelog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>ElevenLabs docs changelog</td>
+<td>https://elevenlabs.io/docs/changelog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Confident AI blog</td>
+<td>https://www.confident-ai.com/blog</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>promptfoo blog</td>
+<td>https://www.promptfoo.dev/blog/</td>
+<td>RSS: https://www.promptfoo.dev/blog/rss.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangChain changelog / blog</td>
+<td>https://changelog.langchain.com · https://blog.langchain.com</td>
+<td>RSS: https://blog.langchain.com/rss/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google Developers Blog (ADK)</td>
+<td>https://developers.googleblog.com</td>
+<td>Atom: https://developers.googleblog.com/feeds/posts/default</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AWS ML blog (Strands/AgentCore)</td>
+<td>https://aws.amazon.com/blogs/machine-learning/</td>
+<td>RSS: https://aws.amazon.com/blogs/machine-learning/feed/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Microsoft Foundry devblog</td>
+<td>https://devblogs.microsoft.com/foundry/</td>
+<td>RSS: https://devblogs.microsoft.com/foundry/feed/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Anthropic research (persona and character work)</td>
+<td>https://www.anthropic.com/research</td>
+<td>no RSS: page</td>
+</tr>
+<tr>
+<td>★</td>
+<td>OpenAI news (Frontier/promptfoo)</td>
+<td>https://openai.com/news/</td>
+<td>RSS: https://openai.com/news/rss.xml</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Google DeepMind blog (Concordia)</td>
+<td>https://deepmind.google/blog/</td>
+<td>RSS: https://deepmind.google/blog/rss.xml</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Guardrails AI Snowglobe docs</td>
+<td>https://guardrailsai.com/snowglobe/docs/overview</td>
+<td>page</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Cyara Botium</td>
+<td>https://cyara.com/products/botium/llm-driven-ai-agent-testing/</td>
+<td>page (blocks bots, returns 403 to scripts)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LiveKit blog / Daily (Pipecat) blog</td>
+<td>https://blog.livekit.io · https://www.daily.co/blog/</td>
+<td>page</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-blogs-and-newsletters-rss-verified">3. Blogs and newsletters (RSS verified)</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Source</th>
+<th>RSS</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Hamel Husain</td>
+<td>https://hamel.dev/index.xml</td>
+<td>Practical evals; error analysis on conversational apps</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Eugene Yan</td>
+<td>https://eugeneyan.com/rss/</td>
+<td>Evals, LLM-as-judge, product ML</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Latent Space</td>
+<td>https://www.latent.space/feed</td>
+<td>Interviews with eval and voice-AI founders</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Interconnects (Nathan Lambert)</td>
+<td>https://www.interconnects.ai/feed</td>
+<td>Post-training; character and persona training</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Hugging Face blog</td>
+<td>https://huggingface.co/blog/feed.xml</td>
+<td>Persona datasets (Nemotron-Personas), user models</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Simon Willison</td>
+<td>https://simonwillison.net/atom/everything/</td>
+<td>Early pointers to new tools and prompts</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Import AI (Jack Clark)</td>
+<td>https://jack-clark.net/feed/</td>
+<td>Research digest; character and persona research</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-podcasts-and-youtube">4. Podcasts and YouTube</h2>
+<ul>
+<li>★★ <strong>Latent Space podcast</strong>: https://www.latent.space/podcast (eval and voice episodes).</li>
+<li>★★ <strong>AI Engineer (YouTube)</strong>: https://www.youtube.com/@aiDotEngineer. Conference talks on evals, simulation, and voice agents. The <a href="https://ai.engineer/orgs/coval">Coval org page</a> lists talks.</li>
+<li>★ <strong>Deepgram "AI Minds" podcast</strong>: it featured Coval's founder (<a href="https://deepgram.com/podcast/ai-minds-073-brooke-hopkins-founder-at-coval">episode 073</a>).</li>
+</ul>
+<h2 id="5-people-to-follow-why">5. People to follow (why)</h2>
+<p>Profile links are homepages verified on 2026-12-10. Social handles that have not been verified are marked <em>(verify handle)</em>.</p>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Person</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Victor Barres (Sierra)</td>
+<td>search "Victor Barres τ-bench" <em>(verify handle)</em></td>
+<td>τ-bench lead; NeurIPS 2026 UserSim co-organizer</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Graham Neubig (CMU)</td>
+<td>http://www.phontron.com · Bluesky https://bsky.app/profile/gneubig.bsky.social</td>
+<td>Sim2Real gap paper; agent evals</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Maarten Sap (CMU)</td>
+<td>https://maartensap.com</td>
+<td>Social simulation and user-sim fidelity (Sim2Real, SOTOPIA lineage)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Xuhui Zhou (CMU)</td>
+<td>https://xuhuiz.com</td>
+<td>First author of the Sim2Real gap paper; SOTOPIA</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Natasha Jaques (UW)</td>
+<td>https://natashajaques.ai</td>
+<td>Persona consistency RL; PPol persona policies</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Philippe Laban (Microsoft Research)</td>
+<td><em>(verify handle)</em></td>
+<td>UserLM, "Lost in multi-turn"</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Krisztian Balog</td>
+<td>https://krisztianbalog.com (blocks scripts with 406; open in a browser)</td>
+<td>User simulation for evaluation; UserSim workshop</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Jack Lindsey (Anthropic)</td>
+<td><em>(verify handle)</em></td>
+<td>Persona vectors, Assistant Axis</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Hamel Husain</td>
+<td>https://hamel.dev</td>
+<td>Evals practice for conversational products</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Shreya Shankar</td>
+<td>https://www.sh-reya.com</td>
+<td>Eval criteria drift, LLM-judge validation</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Nazneen Rajani</td>
+<td><em>(verify handle)</em></td>
+<td>TraitBasis / τ-Trait (impatient users)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Coval, Hamming, Cekura, and Bluejay founders</td>
+<td>company LinkedIn pages</td>
+<td>Product direction in voice persona testing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-ready-to-use-arxiv-api-queries">6. Ready-to-use arXiv API queries</h2>
+<p>Newest first; paste into a feed reader (they return Atom). Verified to return HTTP 200.</p>
+<pre><code class="language-text"># User simulators (core)
+https://export.arxiv.org/api/query?search_query=abs:%22user%20simulator%22%20OR%20abs:%22user%20simulation%22&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Persona + simulation
+https://export.arxiv.org/api/query?search_query=abs:%22user%20simulator%22%20AND%20abs:persona&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Persona drift / consistency
+https://export.arxiv.org/api/query?search_query=abs:%22persona%20drift%22%20OR%20abs:%22persona%20consistency%22%20OR%20abs:%22persona%20fidelity%22&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Role-play benchmarks
+https://export.arxiv.org/api/query?search_query=abs:%22role-playing%22%20AND%20abs:benchmark&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# tau-bench ecosystem
+https://export.arxiv.org/api/query?search_query=abs:%22tau-bench%22%20OR%20abs:%22tau2-bench%22%20OR%20all:%22%CF%84-bench%22&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Voice agent evaluation with simulated callers
+https://export.arxiv.org/api/query?search_query=abs:%22voice%20agent%22%20AND%20(abs:evaluation%20OR%20abs:simulat*)&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Adversarial / non-cooperative users
+https://export.arxiv.org/api/query?search_query=abs:%22adversarial%20user%22%20OR%20abs:%22non-cooperative%20user%22%20OR%20abs:%22uncooperative%20user%22&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+
+# Synthetic personas / persona generation
+https://export.arxiv.org/api/query?search_query=abs:%22synthetic%20personas%22%20OR%20abs:%22persona%20generation%22&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50
+</code></pre>
+<p>Also check ★★ https://huggingface.co/papers (daily trending), searching "user simulator" and "persona".</p>
+<h2 id="7-communities">7. Communities</h2>
+<ul>
+<li>★★ NeurIPS UserSim workshop: https://neurips.cc/virtual/2026/workshop/137636 (accepted papers on OpenReview; watch for a 2027 edition).</li>
+<li>★★ Pipecat community (open-source voice): https://pipecat.ai. Evals and testing integrations show up here first.</li>
+<li>★ Reddit r/LLMDevs, r/AI_Agents, r/voiceagents (blocks scripted checks; open in a browser).</li>
+<li>★ Hacker News (see queries below).</li>
+<li>★ SIGIR Sim4IA workshop series (simulation for information access), e.g. <a href="https://arxiv.org/abs/2505.11687">Sim4IA 2025</a>.</li>
+</ul>
+<h2 id="8-creative-signals-non-obvious-ways-to-spot-new-developments">8. Creative signals (non-obvious ways to spot new developments)</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Signal</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>τ-bench citations</strong></td>
+<td>New simulators nearly always evaluate on τ/τ². Use the arXiv τ query above, plus Semantic Scholar's "cited by" for <a href="https://arxiv.org/abs/2506.07982">2506.07982</a>.</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>GitHub topic pages</strong> (sort by recently updated)</td>
+<td>https://github.com/topics/user-simulation · https://github.com/topics/agent-testing · https://github.com/topics/voice-agents. Also search <code>"user simulator" language:Python pushed:&gt;2026-11-01 stars:&gt;50</code>.</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>HN Algolia API</strong></td>
+<td><code>https://hn.algolia.com/api/v1/search_by_date?query=%22user%20simulation%22&amp;tags=story</code> · <code>...query=%22voice%20agent%22%20testing...</code> · <code>...query=%22simulated%20users%22...</code> · <code>...query=persona%20agents...</code>. Show HN posts are where new OSS tools appear.</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Voice-platform changelogs</strong></td>
+<td>Vapi, Retell, ElevenLabs, LiveKit, Pipecat, Twilio, and Telnyx release notes. A partner integration (e.g. "Telnyx × Cekura", Jul 2026) signals traction.</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Benchmark leaderboard churn</strong></td>
+<td>The τ-bench leaderboard (taubench.com) and Cekura's τ-bench commentary page (<a href="https://www.cekura.ai/blogs/tau-bench">cekura.ai/blogs/tau-bench</a>). Watch for changes to the default simulator model.</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Funding news</strong></td>
+<td>Search monthly for "voice AI testing raises", "agent simulation seed", and "AI QA startup Series A". Also YC launches (https://www.ycombinator.com/launches), filtering for testing, evals, and simulation.</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Product Hunt</strong></td>
+<td>The AI agents and developer-tools categories; search "agent simulation" and "voice agent testing" (blocks scripts).</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Job posts</strong></td>
+<td>Search "user simulation", "simulation engineer agents", and "conversational QA" roles at CX-AI vendors (Sierra, Decagon, and the voice-testing vendors). New teams appear before product launches.</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Workshops and CFPs</strong></td>
+<td>NeurIPS/ICLR/ACL workshops with "user simulation" or "persona" in the title. Accepted-paper lists preview the next 6 months.</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>HF datasets</strong></td>
+<td>Search HF datasets for "personas" sorted by recent (Nemotron-Personas locale drops; new CX persona sets).</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Model cards</strong></td>
+<td>New "UserLM"-style models; search HF models for "user simulator".</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Vendor comparison pages</strong></td>
+<td>Vendors' "X alternative" pages reveal competitors' new features quickly. Treat them as marketing.</td>
+</tr>
+</tbody>
+</table></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

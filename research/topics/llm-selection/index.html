@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which LLM for what · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="which-llm-for-what">Which LLM for what</h1>
+<p>Last updated: 2026-12-10</p>
+<p>Which model to use for each job in conversational CX and B2B agent systems, and how to keep that choice current. </p>
+<h2 id="tldr">TL;DR</h2>
+<ol>
+<li><strong>Every lab released a new generation this quarter.</strong><ul>
+<li>Claude: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5.</li>
+<li>OpenAI: GPT-6.x (Astra, Sol, Terra, Luna).</li>
+<li>Google: Gemini 4 (Carbon, Neon, Hydrogen, Live).</li>
+<li>Meta moved from open Llama to mostly closed <strong>Muse</strong> models.</li>
+<li>Model names you remember from early 2026 are mostly out of date. See <a href="landscape.html">landscape.md</a>.</li>
+</ul>
+</li>
+<li><strong>Claude Fable 5.2 ($8/$40) leads the independent leaderboards:</strong> the Artificial Analysis index (65), ARC-AGI-3 (81.2%), Humanity's Last Exam (HLE) and Arena WebDev. Gemini 4 Carbon leads Arena Text, the human-preference ranking for chat.</li>
+<li><strong>Frontier prices fell 20% in Q4:</strong> Opus 5.5 is $4/$20 and GPT-6.2 Astra $8/$40.</li>
+<li><strong>Small models now cost $0.10/$0.50</strong> (Haiku 5.5, GPT-6 Luna), about 10× cheaper than a year ago.</li>
+<li><strong>Thinking is always on in most flagships; you control it with an "effort" setting.</strong> Try the strong model at low effort before building a cascade of cheaper models.</li>
+<li><strong>Platform decides the design.</strong><ul>
+<li>On Foundry, Claude has no advisor tool, Batches or server-side fallbacks.</li>
+<li>Models hosted on Azure also lack code execution, Files and Skills.</li>
+<li>Fable 5.2 runs only on Anthropic's own hosting.</li>
+</ul>
+</li>
+<li><strong>Residency.</strong> Claude via Azure or the Claude API offers Global or US only. EU-only inference needs Bedrock's <code>eu.</code> profiles or Vertex <code>eu</code>. Fable 5.2 doesn't support zero data retention (ZDR).</li>
+<li><strong>Several benchmarks are saturated:</strong> SWE-bench Verified, τ²-bench Telecom, ARC-AGI-2 and GPQA. Weight Terminal-Bench 4.x, SWE Atlas, MCP Atlas, ARC-AGI-3, HLE and, above all, your own evals.</li>
+<li><strong>Judge across model families.</strong> Self-preference bias is real, and temperature was removed on Claude, so use a judge panel from more than one family and repeat each run three times.</li>
+<li><strong>Retirements cluster from Dec 2026 to Feb 2027:</strong> o3 (Dec 11), GPT-4o and 4.1 (Jan 14; Apr 14 on Azure), and Opus 4.5 (Jan 22). Gemini 3.8 Flash doubles in price on Jan 1.</li>
+</ol>
+<h2 id="mental-model">Mental model</h2>
+<p>Choose <strong>per role, not per company</strong>. Each role in an agent system has its own quality bar, latency budget and volume:
+- <strong>Quality-critical, low volume:</strong> the orchestrator and the judge.
+- <strong>High volume:</strong> workers, classifiers and the compactor that summarises long context.
+- <strong>Latency-critical:</strong> voice and live chat.</p>
+<p>Then filter by <strong>what your platform supports</strong>: Foundry hosted on Azure, Foundry hosted on Anthropic, Bedrock or the Claude API. Pick a default per role and test it against one alternative on a golden set. Judge on <strong>cost per completed task</strong>, not $/MTok. Keep model choice in config, so a retirement or price cut is a config change plus an eval run.</p>
+<h2 id="what-id-pick-for-what">What I'd pick for what</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Default</th>
+<th>Alternative to test against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator</td>
+<td>Opus 5.5 at <code>high</code> effort, hosted on Azure via Foundry</td>
+<td>Fable 5.2 where evals show a gap and 30-day retention is acceptable</td>
+</tr>
+<tr>
+<td>Specialist sub-agents</td>
+<td>Sonnet 5.5 at <code>medium</code></td>
+<td>Opus 5.5 at <code>low</code> (keeps one prompt cache)</td>
+</tr>
+<tr>
+<td>Reading, extraction, compaction</td>
+<td>Haiku 5.5</td>
+<td>GPT-6 Luna (same price, also on Foundry)</td>
+</tr>
+<tr>
+<td>Customer-facing chat</td>
+<td>Sonnet 5.5 at <code>low</code>/<code>medium</code>; Haiku 5.5 for simple FAQ flows</td>
+<td>Measure refusal false positives on your domain</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>Azure speech-to-text → Haiku/Sonnet 5.5 → Azure text-to-speech</td>
+<td><code>gpt-realtime-2</code> via Azure Voice Live for barge-in and lowest latency</td>
+</tr>
+<tr>
+<td>LLM judge</td>
+<td>Opus 5.5 plus one GPT or Gemini judge</td>
+<td>Human-calibrated sample</td>
+</tr>
+<tr>
+<td>Persona simulator</td>
+<td>A different family from the agent under test</td>
+<td>Haiku 5.5 or an open model for volume</td>
+</tr>
+<tr>
+<td>Guardrail / classifier</td>
+<td>Haiku 5.5 at <code>low</code> + Azure AI Content Safety</td>
+<td>Small fine-tuned open model on-prem</td>
+</tr>
+<tr>
+<td>Embeddings / rerank</td>
+<td>Azure OpenAI or Cohere embeddings (Claude has none)</td>
+<td>Self-hosted open embeddings</td>
+</tr>
+<tr>
+<td>Second-vendor fallback</td>
+<td>GPT-6.2 Sol (Foundry, same price as Sonnet 5.5)</td>
+<td>Grok 4.7</td>
+</tr>
+</tbody>
+</table>
+<p>The full table with reasoning is <a href="practices.html#7-default-picks-by-role-claude-first">practices.md § 7</a>.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Does Fable 5.2 earn its 2× price over Opus 5.5 on real orchestration tasks? Retention also rules out using it for some data.</li>
+<li>Does Sonnet 5.5 at low effort beat Haiku 5.5 on cost per passed item for live CX chat?</li>
+<li>When will the advisor tool and Batches come to Foundry? Is the Foundry model router (preview) good enough to replace hand-coded routing?</li>
+<li>What's the EU residency path if a customer requires it: Bedrock <code>eu.</code>, Vertex <code>eu</code>, or wait for a Foundry EU Data Zone?</li>
+<li>Is a cascaded Claude voice stack fast enough against realtime speech-to-speech models (Gemini 4 Live 0.39 s, gpt-realtime-2)?</li>
+</ul>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="landscape.html">landscape.md</a></td>
+<td>16 providers: models, prices, context, licences, cloud availability, price tiers, capability leaders by task, retirement calendar</td>
+</tr>
+<tr>
+<td><a href="practices.html">practices.md</a></td>
+<td>Selection playbook: criteria, residency matrix, running your own comparison, routing and cascades, the advisor pattern, gateways, picks by role, checklist, anti-patterns</td>
+</tr>
+<tr>
+<td><a href="sources.html">sources.md</a></td>
+<td>Monthly watchlist: provider changelogs and deprecation pages, leaderboards, feeds, people, arXiv queries, creative signals</td>
+</tr>
+<tr>
+<td><a href="updates/index.html">updates/</a></td>
+<td>Monthly "what's new" (<a href="updates/2026-12.html">2026-12</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Related: <a href="../eval-frameworks/index.html">eval-frameworks</a> (how to run the bake-off), <a href="../agent-personas/index.html">agent-personas</a> (simulator model choice), <a href="../agent-frameworks/index.html">agent-frameworks</a> (where the model plugs in).</p>
+<h2 id="latest">Latest</h2></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

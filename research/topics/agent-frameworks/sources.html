@@ -1,0 +1,1171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sources &amp;amp; monthly watchlist: Agent frameworks · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="on" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="sources-monthly-watchlist-agent-frameworks">Sources &amp; monthly watchlist: Agent frameworks</h1>
+<p>Last updated: 2026-12-10</p>
+<p><strong>Priority:</strong> ★★★ must-check monthly · ★★ nice to check · ★ occasional.
+✅ = returned HTTP 200 on 2026-12-10. For feeds, ✅ also means the body parsed as RSS/Atom. GitHub release feeds follow <code>https://github.com/ORG/REPO/releases.atom</code>. The "Latest" column is the newest release entry in that feed on 2026-12-10. Machine-readable subset: feeds-additions.yaml (to merge into ../../radar/feeds.yaml). Cross-topic sources (LLM providers, general newsletters, podcasts) live in <a href="../../radar/global-sources.html">../../radar/global-sources.md</a> and aren't repeated here unless they matter especially to agent frameworks.</p>
+<p>Scanner tips: use a browser-like <code>User-Agent</code>. Send <code>GITHUB_TOKEN</code> for the GitHub API. Wait at least 3 s between arXiv calls. Several monorepos (LangGraph JS, Mastra, Vercel AI, Pydantic AI, LiteLLM) publish many package releases a day, so filter titles to the core package.</p>
+<hr />
+<h2 id="1-products-to-track">1. Products to track</h2>
+<h3 id="1a-changelogs-and-docs-html-unless-a-feed-is-given">1a. Changelogs and docs (HTML unless a feed is given)</h3>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Product</th>
+<th>Changelog / docs</th>
+<th>Blog feed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>Claude Agent SDK</strong> (Python, TS) + Claude Platform</td>
+<td>https://code.claude.com/docs/en/agent-sdk/overview ✅ · TS changelog https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md ✅ · Platform release notes https://platform.claude.com/docs/en/release-notes/overview ✅</td>
+<td>✅ https://claude.com/blog/rss.xml (official). Engineering posts now redirect <code>/engineering/*</code> → <code>/research/*</code>. Unofficial mirror ✅ https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Claude Managed Agents</strong></td>
+<td>https://claude.com/changelog/managed-agents-multiagent-outcomes ✅ (beta)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Microsoft Agent Framework</strong> (.NET + Python)</td>
+<td>https://learn.microsoft.com/en-us/agent-framework/overview/ ✅ · https://github.com/microsoft/agent-framework/releases ✅</td>
+<td>✅ https://devblogs.microsoft.com/agent-framework/feed/</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Microsoft Foundry / Copilot Studio / M365 Agents SDK / Agent 365 / Entra Agent ID</td>
+<td>https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/ ✅ · https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id ✅ · Copilot Studio and Foundry what's-new are in global-sources</td>
+<td>✅ https://devblogs.microsoft.com/microsoft365dev/feed/ · ✅ Azure Integration Services blog (APIM AI gateway) https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=IntegrationsonAzureBlog</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>LangGraph / LangChain / Deep Agents / LangSmith</strong></td>
+<td>https://docs.langchain.com/oss/python/releases/changelog ✅</td>
+<td>✅ https://www.langchain.com/blog/rss.xml (already in radar)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>OpenAI Agents SDK</strong> (Python, JS)</td>
+<td>https://openai.github.io/openai-agents-python/release/ ✅ · https://openai.github.io/openai-agents-js/ ✅ · API changelog (global)</td>
+<td>✅ https://openai.com/news/rss.xml (global)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>MCP spec + SDKs + registry</strong></td>
+<td>https://modelcontextprotocol.io/specification/2026-07-28/changelog ✅ · https://modelcontextprotocol.io/extensions/overview ✅ · https://registry.modelcontextprotocol.io/ ✅</td>
+<td>✅ https://blog.modelcontextprotocol.io/index.xml</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>A2A</strong></td>
+<td>https://a2a-protocol.org/latest/ ✅ · https://github.com/a2aproject/A2A/releases ✅</td>
+<td>No feed found (tried <code>feed_rss_created.xml</code>, 404). Use GitHub Atom</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>AAIF</strong> (MCP, A2A, goose, AGENTS.md, agentgateway, Agent Skills)</td>
+<td>https://aaif.io/projects ✅ · https://aaif.io/events ✅</td>
+<td>No feed (<code>/feed</code>, <code>/rss.xml</code>, <code>/blog/rss.xml</code> all 404). Scrape https://aaif.io/blog/... or follow the Linux Foundation feed ✅ https://www.linuxfoundation.org/blog/rss.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google ADK (Python, JS, Java) + Gemini Managed Agents</td>
+<td>https://adk.dev/ ✅ (google.github.io/adk-docs redirects here) · https://github.com/google/adk-python/blob/main/CHANGELOG.md ✅</td>
+<td>✅ https://developers.googleblog.com/rss/ (in radar) · ✅ https://blog.google/technology/developers/rss/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Strands Agents (now <strong>harness-sdk</strong>)</td>
+<td>https://strandsagents.com/ ✅. <strong>Repo renamed:</strong> <code>strands-agents/sdk-python</code> redirects to <code>strands-agents/harness-sdk</code> (a Python + TS monorepo)</td>
+<td>AWS ML blog (in radar)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Pydantic AI</td>
+<td>https://pydantic.dev/docs/ai/project/changelog/ ✅ (ai.pydantic.dev redirects)</td>
+<td>No feed (https://pydantic.dev/articles ✅ HTML only)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Mastra</td>
+<td>https://mastra.ai/blog ✅ (<code>/changelog</code> 404)</td>
+<td>No feed found</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Vercel AI SDK</td>
+<td>https://ai-sdk.dev/docs/introduction ✅ · https://ai-sdk.dev/docs/migration-guides ✅</td>
+<td>✅ https://vercel.com/atom</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>CrewAI</td>
+<td>https://docs.crewai.com/en/changelog ✅ (redirects to a versioned path)</td>
+<td>No feed found</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Temporal (durable execution)</td>
+<td>https://docs.temporal.io/ ✅ · https://temporal.io/blog ✅</td>
+<td>No blog feed (all variants 404). Use GitHub Atom + YouTube</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AG-UI / A2UI</td>
+<td>https://docs.ag-ui.com/ ✅ · https://a2ui.org/ ✅</td>
+<td>GitHub Atom</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OTel GenAI semconv</td>
+<td>https://github.com/open-telemetry/semantic-conventions-genai ✅</td>
+<td>✅ https://opentelemetry.io/blog/index.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Agent Skills standard</td>
+<td>https://agentskills.io/specification ✅</td>
+<td>none (the GitHub repo has no releases)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LlamaIndex</td>
+<td>https://github.com/run-llama/llama_index/blob/main/CHANGELOG.md ✅ · https://developers.llamaindex.ai/</td>
+<td>No feed (blog RSS 404)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>smolagents</td>
+<td>https://huggingface.co/docs/smolagents/index ✅</td>
+<td>HF blog (in radar). <strong>Quiet: last release v1.26.0, 2026-05-29</strong></td>
+</tr>
+<tr>
+<td>★</td>
+<td>DSPy</td>
+<td>https://dspy.ai/ ✅</td>
+<td>none</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Letta</td>
+<td>https://docs.letta.com/ ✅ · https://www.letta.com/blog ✅</td>
+<td>No feed. <strong>Activity moved:</strong> <code>letta-ai/letta</code> has had no release since 2026-05-14. Watch <code>letta-code</code> and <code>letta-agent-sdk</code> (both released 2026-12-08)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Agno</td>
+<td>https://docs.agno.com/ ✅</td>
+<td>none</td>
+</tr>
+<tr>
+<td>★</td>
+<td>DBOS / Restate / Inngest</td>
+<td>https://restate.dev/blog ✅</td>
+<td>✅ https://www.dbos.dev/blog/rss.xml (Restate and Inngest feeds 404)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Sandboxes: E2B, Cloudflare</td>
+<td>https://docs.e2b.dev/ ✅ · https://developers.cloudflare.com/sandbox/ ✅</td>
+<td>✅ https://e2b.dev/rss.xml · ✅ https://blog.cloudflare.com/tag/agents/rss/ · ✅ https://blog.cloudflare.com/tag/ai/rss/</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1b-github-releases-atom-all-2026-12-10">1b. GitHub releases (Atom). All ✅ 2026-12-10</h3>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Repo</th>
+<th>Feed</th>
+<th>Latest on 2026-12-10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>LangGraph (Py)</td>
+<td>https://github.com/langchain-ai/langgraph/releases.atom</td>
+<td>langgraph==1.3.1 (2026-12-10)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangGraph (JS)</td>
+<td>https://github.com/langchain-ai/langgraphjs/releases.atom</td>
+<td>noisy monorepo</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Deep Agents</td>
+<td>https://github.com/langchain-ai/deepagents/releases.atom</td>
+<td>deepagents-code 0.2.19 (2026-12-09)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>CrewAI</td>
+<td>https://github.com/crewAIInc/crewAI/releases.atom</td>
+<td>1.15.51 (2026-12-08)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>OpenAI Agents SDK (Py)</td>
+<td>https://github.com/openai/openai-agents-python/releases.atom</td>
+<td><strong>v1.0.0-alpha.6</strong> (2026-12-09). A 1.0 is in progress</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>OpenAI Agents SDK (JS)</td>
+<td>https://github.com/openai/openai-agents-js/releases.atom</td>
+<td>v0.23.2 (2026-12-09)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Claude Agent SDK (Py)</td>
+<td>https://github.com/anthropics/claude-agent-sdk-python/releases.atom</td>
+<td>v0.2.190 (2026-12-04)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Claude Agent SDK (TS)</td>
+<td>https://github.com/anthropics/claude-agent-sdk-typescript/releases.atom</td>
+<td>v0.3.341 (2026-12-09)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Google ADK (Py)</td>
+<td>https://github.com/google/adk-python/releases.atom</td>
+<td>v2.16.1 (2026-12-09)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google ADK (JS)</td>
+<td>https://github.com/google/adk-js/releases.atom</td>
+<td>v2.5.0 (2026-11-12)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Google ADK (Java)</td>
+<td>https://github.com/google/adk-java/releases.atom</td>
+<td>v1.16.0 (2026-11-30)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Microsoft Agent Framework</td>
+<td>https://github.com/microsoft/agent-framework/releases.atom</td>
+<td>python-1.27.0 (2026-12-08); .NET tags too</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Semantic Kernel (maintenance)</td>
+<td>https://github.com/microsoft/semantic-kernel/releases.atom</td>
+<td>python-1.48.0 (2026-12-08)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Strands (harness-sdk, Py + TS)</td>
+<td>https://github.com/strands-agents/harness-sdk/releases.atom (old <code>sdk-python</code> URL also redirects ✅)</td>
+<td>typescript/v1.28.0, harness-python/v0.7.0 (Dec 2026)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Strands TS (legacy repo)</td>
+<td>https://github.com/strands-agents/sdk-typescript/releases.atom</td>
+<td>v1.3.0 (2026-05-21). Superseded by the monorepo</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Pydantic AI</td>
+<td>https://github.com/pydantic/pydantic-ai/releases.atom</td>
+<td>noisy (includes CLI builds)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Mastra</td>
+<td>https://github.com/mastra-ai/mastra/releases.atom</td>
+<td>noisy monorepo (filter <code>@mastra/core</code>)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Vercel AI SDK</td>
+<td>https://github.com/vercel/ai/releases.atom</td>
+<td>noisy monorepo (filter <code>ai@</code>)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LlamaIndex</td>
+<td>https://github.com/run-llama/llama_index/releases.atom</td>
+<td>v0.14.26 (2026-11-13)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>smolagents</td>
+<td>https://github.com/huggingface/smolagents/releases.atom</td>
+<td>v1.26.0 (2026-05-29), stale</td>
+</tr>
+<tr>
+<td>★</td>
+<td>DSPy</td>
+<td>https://github.com/stanfordnlp/dspy/releases.atom</td>
+<td>3.5.0 (2026-11-10)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Letta (server)</td>
+<td>https://github.com/letta-ai/letta/releases.atom</td>
+<td>v0.16.8 (2026-05-14), stale</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Letta Code / Agent SDK</td>
+<td>https://github.com/letta-ai/letta-code/releases.atom · https://github.com/letta-ai/letta-agent-sdk/releases.atom</td>
+<td>both 2026-12-08</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Agno</td>
+<td>https://github.com/agno-agi/agno/releases.atom</td>
+<td>v3.3.2 (2026-12-08)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Temporal server</td>
+<td>https://github.com/temporalio/temporal/releases.atom</td>
+<td>v1.33.x (2026-12-09)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Temporal Python SDK</td>
+<td>https://github.com/temporalio/sdk-python/releases.atom</td>
+<td>1.38.0 (2026-12-09)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>DBOS (Py) / Restate / Inngest</td>
+<td>https://github.com/dbos-inc/dbos-transact-py/releases.atom · https://github.com/restatedev/restate/releases.atom · https://github.com/inngest/inngest/releases.atom</td>
+<td>3.7.0 / v1.8.2-rc.2 / v1.54.0</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>MCP specification</strong></td>
+<td>https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom</td>
+<td>2026-07-28. Next expected 2027-03-30</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>MCP TypeScript SDK</td>
+<td>https://github.com/modelcontextprotocol/typescript-sdk/releases.atom</td>
+<td>2.5.0 (2026-12-08)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>MCP Python SDK</td>
+<td>https://github.com/modelcontextprotocol/python-sdk/releases.atom</td>
+<td>v2.3.0 (2026-10-02)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MCP C# SDK</td>
+<td>https://github.com/modelcontextprotocol/csharp-sdk/releases.atom</td>
+<td>v2.4.1 (2026-12-04)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>MCP Go SDK</td>
+<td>https://github.com/modelcontextprotocol/go-sdk/releases.atom</td>
+<td>v1.9.1 (2026-12-07)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MCP Registry</td>
+<td>https://github.com/modelcontextprotocol/registry/releases.atom</td>
+<td>v1.8.23 (2026-12-06)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MCP Apps (ext-apps)</td>
+<td>https://github.com/modelcontextprotocol/ext-apps/releases.atom</td>
+<td>v2.1.0 (2026-11-10)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>A2A spec</strong></td>
+<td>https://github.com/a2aproject/A2A/releases.atom</td>
+<td><strong>v1.1.0-rc</strong> (2026-10-29)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>A2A Python SDK</td>
+<td>https://github.com/a2aproject/a2a-python/releases.atom</td>
+<td>v1.4.1 (2026-12-08)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AG-UI</td>
+<td>https://github.com/ag-ui-protocol/ag-ui/releases.atom</td>
+<td>Release 2026-12-08</td>
+</tr>
+<tr>
+<td>★</td>
+<td>A2UI</td>
+<td>https://github.com/google/A2UI/releases.atom</td>
+<td>a2ui-core 0.9.0 package (2026-12-09); spec 1.0 since 2026-11-11</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OTel GenAI semconv</td>
+<td>https://github.com/open-telemetry/semantic-conventions-genai/releases.atom</td>
+<td>v0.1.0 (2026-11-21), the first release</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>agentgateway</td>
+<td>https://github.com/agentgateway/agentgateway/releases.atom</td>
+<td>v1.8.1 (2026-12-01)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LiteLLM</td>
+<td>https://github.com/BerriAI/litellm/releases.atom</td>
+<td>v1.112.4 (2026-12-10), noisy</td>
+</tr>
+<tr>
+<td>★</td>
+<td>E2B</td>
+<td>https://github.com/e2b-dev/E2B/releases.atom</td>
+<td>e2b@2.67.1 (2026-11-30)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Cloudflare Agents SDK</td>
+<td>https://github.com/cloudflare/agents/releases.atom</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Daytona</td>
+<td>https://github.com/daytonaio/daytona/releases.atom</td>
+<td>v0.190.0 (2026-06-25), quiet</td>
+</tr>
+<tr>
+<td>★</td>
+<td>UCP / AP2 / x402</td>
+<td>https://github.com/universal-commerce-protocol/ucp/releases.atom · https://github.com/google-agentic-commerce/AP2/releases.atom · https://github.com/x402-foundation/x402/releases.atom</td>
+<td>v2026-08-25 / v0.2.0 (2026-04-28) / pypi-x402 v2.30.0</td>
+</tr>
+</tbody>
+</table>
+<p>Checked and not usable: <code>microsoft/Agents</code> (M365 Agents SDK) releases.atom returns 200 but has no entries, so watch the docs instead. <code>agentic-commerce-protocol/agentic-commerce-protocol</code> has no releases.</p>
+<hr />
+<h2 id="2-blogs-newsletters-rss-verified-2026-12-10">2. Blogs &amp; newsletters (RSS ✅ verified 2026-12-10)</h2>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Source</th>
+<th>Feed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>MCP blog</td>
+<td>https://blog.modelcontextprotocol.io/index.xml</td>
+<td>Spec releases, roadmap, extensions, auth</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Claude blog</td>
+<td>https://claude.com/blog/rss.xml</td>
+<td>Claude product and API features (advisor, Managed Agents, skills)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Anthropic Engineering (unofficial mirror)</td>
+<td>https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml</td>
+<td>The best primary source for agent architecture (context, tools, harnesses, memory)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Microsoft Agent Framework devblog</td>
+<td>https://devblogs.microsoft.com/agent-framework/feed/</td>
+<td>MAF releases and patterns. The Semantic Kernel feed (https://devblogs.microsoft.com/semantic-kernel/feed/ ✅) now carries the same posts</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>LangChain blog</td>
+<td>https://www.langchain.com/blog/rss.xml (in radar)</td>
+<td>Multi-agent architecture, Deep Agents, LangSmith</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Microsoft 365 Developer blog</td>
+<td>https://devblogs.microsoft.com/microsoft365dev/feed/</td>
+<td>M365 Agents SDK, Copilot extensibility, Teams</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Azure Integration Services blog (APIM AI gateway)</td>
+<td>https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=IntegrationsonAzureBlog</td>
+<td>MCP/A2A gateway features in APIM</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>InfoQ AI/ML</td>
+<td>https://feed.infoq.com/ai-ml-data-eng/</td>
+<td>Good neutral coverage of framework releases (MAF, harnesses, Diagrid)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Simon Willison: MCP tag</td>
+<td>https://simonwillison.net/tags/model-context-protocol.atom</td>
+<td>Hands-on MCP critique (the all-posts feed is in radar)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Simon Willison: ai-agents / context-engineering tags</td>
+<td>https://simonwillison.net/tags/ai-agents.atom · https://simonwillison.net/tags/context-engineering.atom</td>
+<td>Low volume</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OpenTelemetry blog</td>
+<td>https://opentelemetry.io/blog/index.xml</td>
+<td>GenAI semconv progress</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Cloudflare blog: agents tag</td>
+<td>https://blog.cloudflare.com/tag/agents/rss/</td>
+<td>Code Mode, Agents SDK, sandboxes, MCP hosting</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Vercel blog</td>
+<td>https://vercel.com/atom</td>
+<td>AI SDK, sandbox, agent UI</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>DBOS blog</td>
+<td>https://www.dbos.dev/blog/rss.xml</td>
+<td>Durable agents on Postgres</td>
+</tr>
+<tr>
+<td>★</td>
+<td>E2B blog</td>
+<td>https://e2b.dev/rss.xml</td>
+<td>Sandboxes</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>WorkOS blog</td>
+<td>https://workos.com/blog/rss.xml</td>
+<td>MCP auth (CIMD, EMA) explainers</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Auth0 blog</td>
+<td>https://auth0.com/blog/rss.xml</td>
+<td>Auth for agents</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Aaron Parecki</td>
+<td>https://aaronparecki.com/feed.xml</td>
+<td>OAuth editor. ID-JAG / MCP auth author</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Den Delimarsky (MCP core maintainer)</td>
+<td>https://den.dev/index.xml</td>
+<td>MCP auth and spec (last post Jul 2026)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OWASP GenAI Security Project</td>
+<td>https://genai.owasp.org/feed/</td>
+<td>Agentic Top 10 and MCP security</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Linux Foundation blog</td>
+<td>https://www.linuxfoundation.org/blog/rss.xml</td>
+<td>AAIF and x402 Foundation news (no AAIF feed exists)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Thoughtworks insights</td>
+<td>https://www.thoughtworks.com/rss/insights.xml</td>
+<td>Tech Radar takes on AG-UI, MCP Apps and frameworks</td>
+</tr>
+<tr>
+<td>★</td>
+<td>n8n blog</td>
+<td>https://blog.n8n.io/rss/</td>
+<td>Low-code agent patterns</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Already in radar (don't duplicate)</td>
+<td>Latent Space, Phil Schmid, Drew Breunig, Hamel Husain, HF blog, Google Developers Blog, AWS ML, Foundry, Copilot Studio</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Without feeds (scrape monthly):</strong> Cognition blog https://cognition.com/blog (no RSS; key multi-agent essays) · AAIF blog https://aaif.io/blog · Temporal blog · Pydantic articles · Mastra blog · Letta blog · Restate blog.</p>
+<hr />
+<h2 id="3-podcasts-youtube">3. Podcasts &amp; YouTube</h2>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Show / channel</th>
+<th>Feed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>AI Engineer (YouTube): conference talks</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA ✅</td>
+<td>Framework authors' talks (latest: "Gemini Managed Agents", 2026-12-09). Note: <code>@AIEngineer</code> (UCr55zAZm930X0sHQZ-FvUkw) is a <em>different</em>, unrelated channel</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Latent Space podcast</td>
+<td>https://podcast.latent.space/feed.xml (in radar)</td>
+<td>Builder interviews</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangChain (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCC-lyoTfSrcJzA1ab3APAgw ✅</td>
+<td>LangGraph, Deep Agents, LangSmith Managed Agents</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Anthropic (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA ✅</td>
+<td>Agent-building talks and launches</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Microsoft 365 Developer (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCV_6HOhwxYLXAGd-JOqKPoQ ✅</td>
+<td>M365 Agents SDK, Copilot extensibility</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Google for Developers (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw ✅</td>
+<td>ADK, A2A, A2UI</td>
+</tr>
+<tr>
+<td>★</td>
+<td>OpenAI (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A ✅</td>
+<td>Agents SDK, Codex</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Temporal (YouTube)</td>
+<td>https://www.youtube.com/feeds/videos.xml?channel_id=UCGovZyy8OfFPNlNV0i1fI1g ✅</td>
+<td>Durable agents</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Agentic Conversations · Chain of Thought · Vanishing Gradients</td>
+<td>in radar</td>
+<td>Agent engineering practice</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-people-to-follow">4. People to follow</h2>
+<p>X/Twitter and LinkedIn can't be fetched automatically, so handles marked <strong>(verify handle)</strong> come from public knowledge. Bluesky and blog feeds marked ✅ were fetched successfully.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walden Yan (Cognition)</td>
+<td>X @walden_yan (verify handle) · https://cognition.com/blog</td>
+<td>Author of "Don't build multi-agents" and the 2026 follow-up</td>
+</tr>
+<tr>
+<td>Erik Schluntz &amp; Barry Zhang (Anthropic)</td>
+<td>X @ErikSchluntz, @barry_zyj (verify handles)</td>
+<td>"Building effective agents", Agent Skills</td>
+</tr>
+<tr>
+<td>David Soria Parra &amp; Justin Spahr-Summers</td>
+<td>X @dsp_ , @jspahrsummers (verify handles)</td>
+<td>MCP co-creators and core maintainers</td>
+</tr>
+<tr>
+<td>Den Delimarsky</td>
+<td>https://den.dev/index.xml ✅ · X @localden (verify handle)</td>
+<td>MCP core maintainer (auth)</td>
+</tr>
+<tr>
+<td>Aaron Parecki</td>
+<td>Bluesky ✅ https://bsky.app/profile/aaronpk.com/rss · blog ✅</td>
+<td>OAuth 2.1 / ID-JAG / MCP authorization</td>
+</tr>
+<tr>
+<td>Harrison Chase</td>
+<td>X @hwchase17 (verify handle)</td>
+<td>LangChain direction (Deep Agents, managed agents)</td>
+</tr>
+<tr>
+<td>Sydney Runkle</td>
+<td>LinkedIn / X (verify handle)</td>
+<td>LangChain multi-agent architecture guide</td>
+</tr>
+<tr>
+<td>Lance Martin</td>
+<td>X @RLanceMartin (verify handle)</td>
+<td>Context engineering write-ups (LangChain)</td>
+</tr>
+<tr>
+<td>Samuel Colvin</td>
+<td>X @samuelcolvin (verify handle)</td>
+<td>Pydantic AI, Logfire, typed agents</td>
+</tr>
+<tr>
+<td>Sam Bhagwat</td>
+<td>X @calcsam (verify handle)</td>
+<td>Mastra (TS agents)</td>
+</tr>
+<tr>
+<td>João Moura</td>
+<td>X @joaomdmoura (verify handle)</td>
+<td>CrewAI</td>
+</tr>
+<tr>
+<td>Jerry Liu</td>
+<td>X @jerryjliu0 (verify handle)</td>
+<td>LlamaIndex document agents</td>
+</tr>
+<tr>
+<td>Omar Khattab</td>
+<td>X @lateinteraction (verify handle)</td>
+<td>DSPy</td>
+</tr>
+<tr>
+<td>Charles Packer</td>
+<td>X @charlespacker (verify handle)</td>
+<td>Letta / stateful memory</td>
+</tr>
+<tr>
+<td>Dex Horthy</td>
+<td>X @dexhorthy (verify handle)</td>
+<td>"12-factor agents", HITL patterns</td>
+</tr>
+<tr>
+<td>Kenton Varda</td>
+<td>X @KentonVarda (verify handle)</td>
+<td>Cloudflare Code Mode / Agents SDK</td>
+</tr>
+<tr>
+<td>Simon Willison</td>
+<td>Bluesky ✅ https://bsky.app/profile/simonwillison.net/rss</td>
+<td>Sceptical, hands-on MCP and agent analysis</td>
+</tr>
+<tr>
+<td>swyx</td>
+<td>X @swyx (verify handle) · Bluesky feed ✅ but dormant since Jan 2025</td>
+<td>AI Engineer conferences, Latent Space</td>
+</tr>
+<tr>
+<td>Philipp Schmid</td>
+<td>blog ✅ (radar)</td>
+<td>Context engineering, Gemini Managed Agents</td>
+</tr>
+<tr>
+<td>Drew Breunig</td>
+<td>blog ✅ (radar)</td>
+<td>Context failure modes, DSPy</td>
+</tr>
+<tr>
+<td>Microsoft Agent Framework team</td>
+<td>https://github.com/microsoft/agent-framework/discussions ✅</td>
+<td>Roadmap discussions (named individuals not verified)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-arxiv-api-queries-ready-to-use-all-2026-12-10-newest-entries-dated-2026-12-09">5. arXiv API queries (ready to use; all ✅ 2026-12-10, newest entries dated 2026-12-09)</h2>
+<p>Base: <code>https://export.arxiv.org/api/query?</code> (Atom). Replace <code>max_results</code> as needed. Wait at least 3 s between calls.</p>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Topic</th>
+<th>URL</th>
+<th>Total hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Multi-agent LLM systems</td>
+<td>https://export.arxiv.org/api/query?search_query=abs:%22multi-agent%22+AND+abs:LLM+AND+(cat:cs.MA+OR+cat:cs.AI+OR+cat:cs.CL)&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</td>
+<td>3,914</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Agent architectures / frameworks</td>
+<td>https://export.arxiv.org/api/query?search_query=(abs:%22agent+architecture%22+OR+abs:%22agentic+system%22+OR+abs:%22agent+framework%22)+AND+abs:LLM&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</td>
+<td>4,378</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>MCP / tool use</td>
+<td>https://export.arxiv.org/api/query?search_query=abs:%22Model+Context+Protocol%22+OR+(abs:%22tool+use%22+AND+abs:agent+AND+abs:LLM)&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</td>
+<td>1,775</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Agent memory / context engineering</td>
+<td>https://export.arxiv.org/api/query?search_query=(abs:%22agent+memory%22+OR+abs:%22long-term+memory%22+OR+abs:%22context+engineering%22)+AND+abs:LLM&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</td>
+<td>642</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Agent prompt-injection security</td>
+<td>https://export.arxiv.org/api/query?search_query=abs:%22prompt+injection%22+AND+abs:agent&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</td>
+<td>689</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Category RSS</td>
+<td>https://rss.arxiv.org/rss/cs.MA ✅ · https://rss.arxiv.org/rss/cs.AI ✅</td>
+<td>firehose</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-hugging-face-papers-sources">6. Hugging Face / papers sources</h2>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Source</th>
+<th>URL</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>HF Daily Papers API</td>
+<td><code>https://huggingface.co/api/daily_papers?date={date}</code> ✅</td>
+<td>Filter titles and abstracts for agent, MCP, multi-agent and memory. Upvotes act as a quality filter</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>HF trending papers</td>
+<td>https://huggingface.co/papers/trending ✅</td>
+<td>Monthly skim</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>alphaXiv</td>
+<td>https://www.alphaxiv.org/ ✅ (JS app, no feed)</td>
+<td>Discussion on hot papers</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Anthropic research index</td>
+<td>https://www.anthropic.com/research ✅</td>
+<td>Engineering posts now live under <code>/research/</code></td>
+</tr>
+<tr>
+<td>★</td>
+<td>Awesome lists (commit Atom)</td>
+<td>https://github.com/punkpeye/awesome-mcp-servers/commits/main.atom ✅ · https://github.com/modelcontextprotocol/servers/commits/main.atom ✅</td>
+<td>New notable MCP servers</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-conferences-communities">7. Conferences &amp; communities</h2>
+<table>
+<thead>
+<tr>
+<th>Pri</th>
+<th>Event / community</th>
+<th>When / where</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>AGNTCon + MCPCon North America</strong> (AAIF)</td>
+<td>2027-04-28/29, Moscone Center, San Francisco</td>
+<td>https://aaif.io/events ✅ (also China edition and many local MCP meetups)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>AI Engineer Europe 2027</strong></td>
+<td>2027-02-17/19, London (ExCeL)</td>
+<td>https://www.ai.engineer/europe ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>AI Engineer World's Fair 2027</strong></td>
+<td>2027-06-29 to 07-01, San Francisco (Moscone West)</td>
+<td>https://www.ai.engineer/worldsfair ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangChain Interrupt 2027</td>
+<td>2027-03-24/25, Fort Mason, San Francisco</td>
+<td>https://interrupt.langchain.com/ ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Microsoft Build / Ignite</td>
+<td>Build usually May–June, Ignite Nov <code>(2027 dates unverified)</code></td>
+<td>Watch MAF, Foundry, Agent 365 and Entra Agent ID launches</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Google I/O · AWS re:Invent · NeurIPS/ICLR agent workshops</td>
+<td>see global-sources</td>
+<td>—</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MCP contributors Discord</td>
+<td>https://discord.gg/modelcontextprotocol ✅</td>
+<td>Spec working groups</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>MCP spec discussions</td>
+<td>https://github.com/modelcontextprotocol/modelcontextprotocol/discussions ✅</td>
+<td>SEPs and roadmap debate</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Microsoft Agent Framework discussions</td>
+<td>https://github.com/microsoft/agent-framework/discussions ✅</td>
+<td>Roadmap, migration</td>
+</tr>
+<tr>
+<td>★</td>
+<td>LangChain Forum</td>
+<td>https://forum.langchain.com/ ✅</td>
+<td>Practitioner issues</td>
+</tr>
+<tr>
+<td>★</td>
+<td>r/AI_Agents</td>
+<td>https://www.reddit.com/r/AI_Agents/ ✅ in a browser (scripted .rss gets 403/429)</td>
+<td>Sentiment</td>
+</tr>
+<tr>
+<td>★</td>
+<td>AAIF working groups (Identity &amp; Trust, Observability, Agentic Commerce, Security…)</td>
+<td>https://aaif.io/ ✅</td>
+<td>Where cross-vendor standards emerge</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-creative-signals">8. Creative signals</h2>
+<p>Use <code>{since_date}</code> (YYYY-MM-DD) and <code>{since_unix}</code> (Unix seconds) for the start of the scan window. Every pattern was tested ✅ with concrete values on 2026-12-10.</p>
+<p><strong>GitHub star velocity (new repos, sorted by stars).</strong> The generic <code>topic:agent-framework</code>, <code>topic:ai-agents</code> and <code>topic:mcp</code> queries are already in radar. Add these:
+- MCP servers: <code>https://api.github.com/search/repositories?q=topic:mcp-server+created:&gt;{since_date}&amp;sort=stars&amp;order=desc&amp;per_page=30</code> (9,450 repos created in the 30 days to 2026-12-10, so filter by stars)
+- Multi-agent: <code>https://api.github.com/search/repositories?q=%22multi-agent%22+in:name,description+created:&gt;{since_date}+stars:&gt;50&amp;sort=stars&amp;order=desc&amp;per_page=30</code>
+- A2A: <code>https://api.github.com/search/repositories?q=topic:a2a+pushed:&gt;{since_date}&amp;sort=stars&amp;order=desc&amp;per_page=30</code>
+- Momentum of incumbents: <code>https://api.github.com/repos/{org}/{repo}</code> (<code>stargazers_count</code>, diffed monthly) · visual: https://star-history.com ✅ · https://ossinsight.io/collections/ai-agent-frameworks ✅</p>
+<p><strong>Hacker News (Algolia).</strong> URL-encode <code>&gt;</code> as <code>%3E</code>, or the API returns 400.
+- MCP stories: <code>https://hn.algolia.com/api/v1/search?query=MCP&amp;tags=story&amp;numericFilters=created_at_i%3E{since_unix},points%3E100&amp;hitsPerPage=50</code> (2026 themes: "MCP vs CLI", "MCP vs skills", "Stateless MCP")
+- Multi-agent: <code>https://hn.algolia.com/api/v1/search?query=multi-agent&amp;tags=story&amp;numericFilters=created_at_i%3E{since_unix},points%3E50&amp;hitsPerPage=50</code>
+- Framework mentions in comments: <code>https://hn.algolia.com/api/v1/search?query=LangGraph&amp;tags=comment&amp;numericFilters=created_at_i%3E{since_unix}&amp;hitsPerPage=50</code> (swap in Mastra, "Pydantic AI", "Claude Agent SDK", "Agent Framework")</p>
+<p><strong>Job-posting signal.</strong>
+- Find the latest HN "Who is hiring" story ID: <code>https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&amp;tags=story,author_whoishiring&amp;hitsPerPage=1</code> ✅. Then count mentions: <code>https://hn.algolia.com/api/v1/search?query=MCP&amp;tags=comment,story_{story_id}&amp;hitsPerPage=1</code> and read <code>nbHits</code>. Baseline for the Dec 2026 thread (50716606): MCP 28 · LangGraph 3 · "Agent Framework" 3 · "Claude Agent SDK" 2 · Temporal 2.
+- LinkedIn Jobs keyword pages (manual only, no scraping): https://www.linkedin.com/jobs/search/?keywords=Model%20Context%20Protocol ✅. Indeed returns 403 to scripts.</p>
+<p><strong>Download trends (APIs, JSON).</strong>
+- PyPI: <code>https://pypistats.org/api/packages/{pkg}/recent</code> ✅ and <code>/overall?mirrors=false</code> ✅ for time series.
+- npm: <code>https://api.npmjs.org/downloads/point/last-month/{pkg}</code> ✅ · <code>https://api.npmjs.org/downloads/range/last-year/{pkg}</code> ✅ · charts: <code>https://npm-stat.com/charts.html?package=@mastra/core&amp;package=@openai/agents&amp;package=@anthropic-ai/claude-agent-sdk</code> ✅.
+- <strong>Baseline, last month to 2026-12-10</strong> (raw downloads include CI noise; compare <em>trends</em>, not levels):</p>
+<table>
+<thead>
+<tr>
+<th>PyPI package</th>
+<th>/month</th>
+<th>npm package</th>
+<th>/month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mcp</td>
+<td>371.9M</td>
+<td>@modelcontextprotocol/sdk</td>
+<td>399.8M</td>
+</tr>
+<tr>
+<td>fastmcp</td>
+<td>115.2M</td>
+<td>ai (Vercel AI SDK)</td>
+<td>203.0M</td>
+</tr>
+<tr>
+<td>langgraph</td>
+<td>63.5M</td>
+<td>@anthropic-ai/claude-agent-sdk</td>
+<td>87.7M</td>
+</tr>
+<tr>
+<td>temporalio</td>
+<td>49.8M</td>
+<td>@ag-ui/core</td>
+<td>34.4M</td>
+</tr>
+<tr>
+<td>claude-agent-sdk</td>
+<td>42.8M</td>
+<td>@a2a-js/sdk</td>
+<td>31.7M</td>
+</tr>
+<tr>
+<td>strands-agents</td>
+<td>39.0M</td>
+<td>@langchain/langgraph</td>
+<td>22.2M</td>
+</tr>
+<tr>
+<td>openai-agents</td>
+<td>20.4M</td>
+<td>@mastra/core</td>
+<td>15.7M</td>
+</tr>
+<tr>
+<td>a2a-sdk</td>
+<td>14.7M</td>
+<td>agents (Cloudflare)</td>
+<td>14.9M</td>
+</tr>
+<tr>
+<td>google-adk</td>
+<td>11.9M</td>
+<td>@openai/agents</td>
+<td>10.0M</td>
+</tr>
+<tr>
+<td>deepagents</td>
+<td>11.1M</td>
+<td>@copilotkit/react-core</td>
+<td>3.6M</td>
+</tr>
+<tr>
+<td>ag-ui-protocol</td>
+<td>10.0M</td>
+<td>@strands-agents/sdk</td>
+<td>3.4M</td>
+</tr>
+<tr>
+<td>dspy</td>
+<td>7.5M</td>
+<td>@microsoft/agents-hosting (M365 Agents SDK)</td>
+<td>2.4M</td>
+</tr>
+<tr>
+<td>pydantic-ai</td>
+<td>6.9M</td>
+<td>@google/adk</td>
+<td>2.0M</td>
+</tr>
+<tr>
+<td>llama-index-core</td>
+<td>5.5M</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>agno</td>
+<td>2.8M</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>crewai</td>
+<td>2.5M</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>agent-framework-core (Microsoft)</td>
+<td>1.9M</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>smolagents</td>
+<td>0.7M</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>MCP registry growth.</strong>
+- Official registry API: <code>https://registry.modelcontextprotocol.io/v0.1/servers?updated_since={since_date}T00:00:00Z&amp;limit=100</code> ✅. Paginate with <code>metadata.nextCursor</code> and count new or updated servers per month. The API returns no total count.
+- Third-party catalogues (manual): https://glama.ai/mcp/servers ✅ · https://smithery.ai/ ✅ · PulseMCP returns 403 to scripts.
+- Baseline (secondary, <code>(unverified)</code>): about 39.2K registry servers on 2026-10-04, about 62% remote.</p>
+<p><strong>Other.</strong> The AAIF project list (new hosted projects are a strong standardisation signal), new SEPs in the MCP repo (<code>https://github.com/modelcontextprotocol/modelcontextprotocol/pulls?q=is:pr+label:SEP</code> <code>(label name unverified)</code>), and Microsoft Learn "what's new" pages for Agent ID, Copilot Studio and Foundry.</p></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

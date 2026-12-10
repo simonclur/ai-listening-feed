@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What&#x27;s new: Agent frameworks, baseline Sep–Dec 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
+<nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
+<a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="whats-new-agent-frameworks-baseline-sepdec-2026">What's new: Agent frameworks, baseline Sep–Dec 2026</h1>
+<p>Last updated: 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order. Each was checked against a live source (vendor docs, blogs, GitHub/PyPI) on 2026-12-10.</p>
+<h2 id="headline-themes">Headline themes</h2>
+<ol>
+<li><strong>Vendors now host the loop.</strong> Claude Managed Agents (self-hosted, Bedrock, multi-agent workflows), OpenAI Agents API (computer use, multi-agent), Foundry hosted agents and the Copilot harness, the AgentCore harness and Strands harness all shipped or expanded.</li>
+<li><strong>OpenAI and Microsoft pruned products.</strong> Agent Builder was shut down and AutoGen's repo archived. MAF and the OpenAI Agents SDK are the surviving code paths.</li>
+<li><strong>Durable execution became plug-in.</strong> Temporal shipped GA integrations for six frameworks, and Restate 1.8 added flow control.</li>
+<li><strong>A2A is mainstream inside enterprise suites.</strong> Copilot Studio has MCP and A2A channels, the Foundry A2A tool is GA, and Agentforce orchestrates A2A agents.</li>
+</ol>
+<hr />
+<h2 id="items">Items</h2>
+<ul>
+<li>
+<p><strong>2026-09-10 · Claude Managed Agents gets an <code>auto</code> permission policy.</strong></p>
+<ul>
+<li><em>What:</em> The server evaluates each agent or MCP tool call and runs, denies or pauses it.</li>
+<li><em>Why it matters:</em> Server-side guardrails for autonomous tool use, without hand-written approval code. A further <code>always_ask</code> / custom-tool policy option followed on 2026-12-09.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude API release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-21 · AWS launches Strands harness.</strong></p>
+<ul>
+<li><em>What:</em> An open-source, fully assembled general-purpose agent built on the Strands SDK. <code>strands-harness</code> 0.1.0 went to PyPI the same day. The SDK repo now lives at <code>strands-agents/harness-sdk</code>, and Rust previews followed on 2026-12-01.</li>
+<li><em>Why it matters:</em> AWS's answer to the Claude Agent SDK and Codex-style harnesses. It deploys anywhere, but is tuned for AgentCore.</li>
+<li><em>Sources:</em> <a href="https://siliconangle.com/2026/09/21/aws-debuts-strands-harness-an-open-source-ai-agent-that-can-be-deployed-in-any-environment/">SiliconANGLE</a> · <a href="https://strandsagents.com/changelog/">Strands changelog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-25 · LangChain Interrupt NYC: Managed Deep Agents and LangSmith Engine v2.</strong></p>
+<ul>
+<li><em>What:</em> Hosted Deep Agents runtime, plus Engine v2 (issue detection, red-teaming, trajectory evaluators) and LangSmith Fine-Tuning.</li>
+<li><em>Why it matters:</em> LangChain now also sells a managed harness, not just a graph library. LangSmith Deployment (formerly LangGraph Platform) is the hosting layer.</li>
+<li><em>Source:</em> <a href="https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories">LangChain blog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-28 · Salesforce Dreamforce 2026: long-horizon agents and multi-agent orchestration.</strong></p>
+<ul>
+<li><em>What:</em> Agents that pursue multi-day goals with memory, durable execution and approval checkpoints (pilot; GA Nov 2026). A Superagent orchestrates specialised agents, including A2A-compliant third-party agents. Agent Optimizer went GA in October. A hosted MCP server serves the Headless Experience Layer (beta).</li>
+<li><em>Why it matters:</em> CRM-native competition for custom-built CX orchestrators, and it now interoperates through A2A and MCP.</li>
+<li><em>Source:</em> <a href="https://www.salesforce.com/blog/dreamforce-2026-announcements/">Salesforce</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-29 · OpenAI DevDay 2026: the Agents API adds computer use and multi-agent capabilities.</strong></p>
+<ul>
+<li><em>What:</em> OpenAI's hosted Agents API, where OpenAI runs the infrastructure, gains computer use, multi-agent, tool search and compaction. "Dots" are always-on agents in ChatGPT. ChatGPT plugins support the proposed MCP Events spec.</li>
+<li><em>Why it matters:</em> OpenAI is consolidating on hosted agents plus the Agents SDK, a few weeks before shutting Agent Builder.</li>
+<li><em>Source:</em> <a href="https://openai.com/index/devday-2026-recap/">OpenAI DevDay recap</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10 (month) · Copilot Studio: Customer Conversation harness, plus MCP and A2A publication channels (previews).</strong></p>
+<ul>
+<li><em>What:</em> A new harness for customer-facing speech and chat, with specialist sub-agents and escalation to a human. You can expose any agent as a remote MCP server or an A2A agent, authenticated with Entra. Connected agents can be Foundry or M365 Agents SDK agents, and A2A agents (preview). Claude Opus 4.8 is GA as a model.</li>
+<li><em>Why it matters:</em> For a Microsoft 365 shop building CX, this is the first Microsoft low-code option shaped like an orchestrator plus specialists. Copilot Studio agents can now also be called <em>from</em> custom orchestrators.</li>
+<li><em>Source:</em> <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">Copilot Studio what's new</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-09 · Claude Managed Agents: dynamic multi-agent workflows (beta).</strong></p>
+<ul>
+<li><em>What:</em> A <code>multiagent_20261001</code> config with <code>workflows</code> enabled; runs emit <code>workflow_run.*</code> events.</li>
+<li><em>Why it matters:</em> Hosted orchestrator-to-specialist delegation for Claude, without your own orchestration code.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude API release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-14 · Restate v1.8.0.</strong></p>
+<ul>
+<li><em>What:</em> Virtual Queues (flow control: scopes, limit keys) on by default. The upgrade needs nodes on v1.7.3+ first, plus a per-partition migration.</li>
+<li><em>Why it matters:</em> Rate-limiting and concurrency control for agent tool calls, inside a lightweight durable runtime.</li>
+<li><em>Source:</em> <a href="https://github.com/restatedev/restate/releases/tag/v1.8.0">GitHub release</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-21 · Anthropic SDK majors and a new API version.</strong></p>
+<ul>
+<li><em>What:</em> Python SDK 2.0.0, TypeScript 1.0.0 and Go 2.0.0, with SDKs relicensed to Apache-2.0. API version <code>2026-10-21</code>.</li>
+<li><em>Why it matters:</em> Upgrade planning for anything built on the tool runner. Apache-2.0 eases enterprise legal review.</li>
+<li><em>Sources:</em> <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude API release notes</a> · <a href="https://pypi.org/project/anthropic/">PyPI anthropic</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-30 · Temporal: AI framework integrations GA.</strong></p>
+<ul>
+<li><em>What:</em> Google ADK (Py/Go/TS), OpenAI Agents SDK (TS now GA alongside Python), Strands (Py/TS), LangGraph (Py), LangSmith, Vercel AI SDK and Gemini SDK. Workflow Streams token streaming is in preview.</li>
+<li><em>Why it matters:</em> Durable, retryable, human-pausable agents across most frameworks with one infrastructure choice. The Claude Agent SDK is notably absent.</li>
+<li><em>Source:</em> <a href="https://temporal.io/blog/ai-framework-integrations">Temporal blog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-10 · DSPy 3.5.</strong></p>
+<ul>
+<li><em>What:</em> A lighter LM layer; RLM, Flex and GEPA graduate to core. It changes prompts and defaults, so optimized programs need re-evaluation.</li>
+<li><em>Why it matters:</em> The go-to optimizer for specialist sub-agents (classifiers, routers). The upgrade isn't drop-in.</li>
+<li><em>Source:</em> <a href="https://github.com/stanfordnlp/dspy/releases/tag/3.5.0">GitHub release</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-11 · MCP announces a more predictable release cycle.</strong></p>
+<ul>
+<li><em>What:</em> A release manager is appointed for the next spec cycle. 2026-07-28 stays the current spec, with its stateless core and extensions framework.</li>
+<li><em>Why it matters:</em> Framework MCP support can now be planned against scheduled spec revisions, not ad hoc drops.</li>
+<li><em>Source:</em> <a href="https://blog.modelcontextprotocol.io/">MCP blog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-12 · Self-hosted Claude Managed Agents.</strong></p>
+<ul>
+<li><em>What:</em> The whole Managed Agents service runs on your own infrastructure, by request. Later additions: pause (12-09) and workload authorization grants for OAuth-protected MCP servers (12-08/09).</li>
+<li><em>Why it matters:</em> This removes the main data-residency objection to Anthropic's hosted harness.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude API release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>By 2026-11-12 · AutoGen GitHub repository archived.</strong></p>
+<ul>
+<li><em>What:</em> <code>microsoft/autogen</code> is read-only (<code>archived: true</code>; last push 2026-11-12). Its docs say it is no longer actively maintained.</li>
+<li><em>Why it matters:</em> The end of the line. Remaining AutoGen code should move to Microsoft Agent Framework (or the AG2 fork).</li>
+<li><em>Sources:</em> <a href="https://github.com/microsoft/autogen">GitHub</a> · <a href="https://devblogs.microsoft.com/agent-framework/migrate-your-semantic-kernel-and-autogen-projects-to-microsoft-agent-framework-release-candidate/">MAF migration guide</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-16 · Google Agent Platform deferred tier GA for ADK agents.</strong></p>
+<ul>
+<li><em>What:</em> <code>ServiceTier.DEFERRED</code> for scheduled agents (google-adk ≥ 2.10.0) at a 50% inference discount. Memory Bank got a console page on 11-06, and Agent Gateway reached cross-cloud limited preview on 11-11.</li>
+<li><em>Why it matters:</em> Cheaper batch and background agents. Google is building a governance gateway for agents running outside GCP.</li>
+<li><em>Source:</em> <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes">Agent Platform release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-18 · Microsoft Ignite: Foundry Agent Service updates.</strong></p>
+<ul>
+<li><em>What:</em> Voice agents GA. The A2A tool is GA. Hosted agents get egress controls, shared subnet IPs and long-running resiliency (GA), plus memory snapshots (preview). The <strong>Microsoft Copilot harness</strong> is in public preview, and AKS deployment is in preview. Hosted agents get an Entra Agent ID, a mailbox and Teams presence.</li>
+<li><em>Why it matters:</em> Foundry is now a credible home for code-first agents (MAF, LangGraph and others) that need M365 identity and Teams reach.</li>
+<li><em>Source:</em> <a href="https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/">Foundry blog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-20 · OpenAI Agents SDK v1.0.0-alpha.1.</strong></p>
+<ul>
+<li><em>What:</em> A GitHub-only preview that embeds Codex Core as an opt-in model provider. Alpha.6 (12-09) adds per-agent providers, Classic (v0) import and server-managed history, and makes <code>max_turns</code> unlimited by default.</li>
+<li><em>Why it matters:</em> A major rewrite is coming. Pin <code>openai-agents&lt;1</code> (stable 0.27.0) for production and set <code>max_turns</code> explicitly.</li>
+<li><em>Source:</em> <a href="https://github.com/openai/openai-agents-python/releases">GitHub releases</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11 (month) · Copilot Studio: task agents and memory GA.</strong></p>
+<ul>
+<li><em>What:</em> Task agents on the Copilot harness. Memory GA on the Copilot harness. Teams Phone Agent integration for voice agents GA.</li>
+<li><em>Why it matters:</em> Native per-user memory and delegation in the M365 low-code tier.</li>
+<li><em>Source:</em> <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">Copilot Studio what's new</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-30 · OpenAI Agent Builder shut down.</strong></p>
+<ul>
+<li><em>What:</em> Notice was given 2026-06-03. The named replacements are the "Agents SDK or ChatGPT Workspace Agents". Hosted Evals and <code>/v1/prompts</code> shut the same day.</li>
+<li><em>Why it matters:</em> Visual agent builders from model labs proved short-lived. Prefer code-first or suite-native builders such as Copilot Studio.</li>
+<li><em>Source:</em> <a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecations</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-12-01 · AWS re:Invent: AgentCore updates, and Claude Managed Agents on Bedrock.</strong></p>
+<ul>
+<li><em>What:</em> Per-agent and per-session cost visibility (preview). Evaluations are 10x cheaper for built-in evaluators and 3x for custom ones. Third-party guardrails in AgentCore Policy are GA. AgentCore Payments launched, and AWS IAM for agents is in preview. Separately, Anthropic launched Managed Agents on Bedrock (beta, AWS-billed, IAM-controlled).</li>
+<li><em>Why it matters:</em> FinOps and governance for agent fleets. Claude-hosted agents can now sit inside AWS accounts.</li>
+<li><em>Sources:</em> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AWS What's New</a> · <a href="https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/">InfoQ</a> · <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-12-03 · Anthropic Terraform provider (beta).</strong></p>
+<ul>
+<li><em>What:</em> Manages workspaces and service accounts, plus Managed Agents agents, environments, vaults, skills, memory stores and memories.</li>
+<li><em>Why it matters:</em> Agents-as-infrastructure-code, with GitOps for Claude agent fleets.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude API release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-12-08 · LangGraph 1.3.0 and Microsoft Agent Framework 1.27 (Python) / 1.29 (.NET).</strong></p>
+<ul>
+<li><em>What:</em> LangGraph 1.3.0 drops Python 3.10 and optimises streaming. MAF 1.27 makes breaking changes to shell-tool paths and checkpoint IDs, and preserves MCP information-flow labels.</li>
+<li><em>Why it matters:</em> Both are "1.x but still breaking", so pin versions and read changelogs.</li>
+<li><em>Sources:</em> <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.0">LangGraph release</a> · <a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0">MAF release</a></li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="not-included-outside-the-window-or-unverified">Not included (outside the window or unverified)</h2>
+<ul>
+<li>Microsoft Agent Framework 1.0 GA (2026-04-02), Claude Managed Agents launch (2026-04-08), ADK 2.0 (May–Aug), Vercel AI SDK 7 (2026-06-25), Pydantic AI 2.0 (2026-06-23), Haystack 3.0 (2026-07-20), AG2 1.0 (2026-07-27), MCP spec 2026-07-28, Agno 3.0 (2026-08-24), and Daytona going closed-source (2026-06-11). These are all before the window; see <a href="../landscape.html">landscape</a>.</li>
+<li>Copilot Studio Ignite-specific announcements beyond the November "what's new" entries (unverified).</li>
+</ul></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

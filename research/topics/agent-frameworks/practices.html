@@ -1,0 +1,915 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent architecture playbook · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="on" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="agent-architecture-playbook">Agent architecture playbook</h1>
+<p>Last updated: 2026-12-10</p>
+<p>This playbook is for teams building <strong>conversational CX applications</strong> and <strong>B2B software</strong> where an <strong>orchestrating agent delegates to specialist agents and tools (including MCP servers)</strong>. It assumes Claude as the main model family and Microsoft 365 / Azure as the enterprise platform. Framework profiles are in <a href="landscape.html">landscape.md</a>. Protocols (MCP, A2A, AG-UI, OTel, identity) are in <a href="protocols-and-infra.html">protocols-and-infra.md</a>. Evaluation practice is in <a href="../eval-frameworks/practices.html">../eval-frameworks/practices.md</a>.</p>
+<p>Claims are dated and linked. <code>(unverified)</code> means the claim could not be checked against a primary source on 2026-12-10.</p>
+<hr />
+<h2 id="tldr-ten-rules">TL;DR (ten rules)</h2>
+<ol>
+<li><strong>Start with one agent and good tools.</strong> Move to a workflow when the steps are known, and to multi-agent only when evals show that a single context can't cope (Anthropic, OpenAI and Cognition all agree on this).</li>
+<li><strong>Default multi-agent shape: orchestrator + specialists as tools, with single-threaded writes.</strong> Specialists <em>read, research, review and propose</em>. One agent owns the user conversation and the side-effecting actions (Cognition 2026-04-22 follow-up).</li>
+<li><strong>Use handoffs (transferring the conversation) only when the specialist should <em>own</em> the dialogue</strong>, for example a CX transfer to a "billing agent" persona or to a human. Otherwise use agents-as-tools.</li>
+<li><strong>Context is the budget.</strong> Compact, isolate (sub-agents), retrieve just-in-time, and keep the always-loaded layer small. Use skills for procedures and memory files for facts.</li>
+<li><strong>Design fewer, richer tools.</strong> Past about 10 tools or about 10K tokens of definitions, use <strong>tool search</strong>. For many-step data work, use <strong>code execution over MCP</strong>.</li>
+<li><strong>Put hard boundaries in the environment</strong> (sandbox, egress, credentials, scopes, approvals) and soft steering in the model (prompts, classifiers).</li>
+<li><strong>Make long-running work durable</strong>: checkpoint per step, keep an append-only session log, make harnesses stateless, and make tools idempotent.</li>
+<li><strong>Give every agent an identity</strong> (Entra Agent ID), act on-behalf-of the user where a user exists, and route MCP, A2A and model traffic through a gateway.</li>
+<li><strong>Route models by step</strong>: a cheap model for routing, classification and extraction, and a frontier model for planning and hard judgement. Consider the "advisor" pattern. Cache aggressively.</li>
+<li><strong>Instrument with OTel GenAI spans from day one</strong> and build evals from production traces.</li>
+</ol>
+<hr />
+<h2 id="1-core-patterns">1. Core patterns</h2>
+<h3 id="11-the-spectrum-single-agent-workflow-multi-agent">1.1 The spectrum: single agent → workflow → multi-agent</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Shape</th>
+<th>Use when</th>
+<th>Avoid when</th>
+<th>Primary source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single LLM call + retrieval</strong></td>
+<td>One call</td>
+<td>The task is one-shot and well specified</td>
+<td>It needs tool loops</td>
+<td><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, Building effective agents (2024-12-19)</a></td>
+</tr>
+<tr>
+<td><strong>Workflow</strong> (prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimizer)</td>
+<td>Code-defined control flow; the LLM fills in steps</td>
+<td>Steps are predictable; you need auditability, SLAs and low variance</td>
+<td>Paths can't be enumerated</td>
+<td>Same post ("workflows vs agents")</td>
+</tr>
+<tr>
+<td><strong>Single agent + tools</strong></td>
+<td>One model in a loop that chooses tools</td>
+<td>Open-ended tasks with ≤ about 10–20 well-designed tools</td>
+<td>Tools overlap or the instructions branch heavily</td>
+<td><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building agents (Apr 2025)</a> ("maximize a single agent's capabilities first")</td>
+</tr>
+<tr>
+<td><strong>Multi-agent</strong></td>
+<td>Several model contexts that coordinate</td>
+<td>Breadth-first, parallelisable work (research, review); context too big for one window; clear organisational or ownership boundaries</td>
+<td>Tightly coupled tasks where all agents need the same context (most coding, most transactional CX)</td>
+<td><a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic multi-agent research system (2025-06-13)</a>; <a href="https://cognition.com/blog/dont-build-multi-agents">Cognition (2025-06-12)</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key numbers to remember</strong>
+- Anthropic's research system (Opus 4 lead + Sonnet 4 sub-agents) beat a single Opus 4 agent by <strong>90.2%</strong> on its internal research eval. But agents use about <strong>4×</strong> the tokens of chat, multi-agent systems about <strong>15×</strong>, and token usage alone explained <strong>80%</strong> of BrowseComp variance (<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic</a>). Multi-agent mostly buys <em>more tokens of parallel reasoning</em>, so only pay for it when the task value justifies it.
+- LangChain's comparison of four patterns (subagents, skills, handoffs, router) for a simple request: handoffs, skills and router each needed 3 model calls and subagents needed 4. On repeat requests, skills and handoffs saved about 40% of calls (<a href="https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture">LangChain, Choosing the right multi-agent architecture (~Jan 2026)</a>; <a href="https://docs.langchain.com/oss/python/langchain/multi-agent">docs</a>).</p>
+<h3 id="12-how-the-views-evolved-2024-2026">1.2 How the views evolved, 2024 → 2026</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Source</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-12-19</td>
+<td>Anthropic, <em>Building effective agents</em></td>
+<td>Prefer simple, composable workflows. Agents only when flexibility is needed. Invest in the agent-computer interface (ACI)</td>
+</tr>
+<tr>
+<td>2025-04</td>
+<td>OpenAI, <em>Practical guide</em></td>
+<td>Single agent first. Split when logic is complex or tools overlap. Two multi-agent shapes: <strong>manager</strong> (agents as tools) and <strong>decentralised</strong> (handoffs). Layered guardrails</td>
+</tr>
+<tr>
+<td>2025-06-12</td>
+<td>Cognition, <em>Don't build multi-agents</em></td>
+<td>Share full context and traces. Actions carry implicit decisions, so parallel writers make conflicting choices. Prefer single-threaded linear agents with compaction</td>
+</tr>
+<tr>
+<td>2025-06-13</td>
+<td>Anthropic, <em>Multi-agent research system</em></td>
+<td>Orchestrator-worker works well for breadth-first research. Gives prompting rules for delegation (objective, output format, tool guidance, boundaries) and effort scaling</td>
+</tr>
+<tr>
+<td>2025-09-29</td>
+<td>Anthropic, <em>Effective context engineering</em></td>
+<td>Context is finite ("context rot"). Compaction, structured notes and sub-agent isolation are the main tools (<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">post</a>)</td>
+</tr>
+<tr>
+<td>2025-11-26 / 2026-03-24</td>
+<td>Anthropic, <em>Effective harnesses for long-running agents</em> / <em>Harness design for long-running application development</em></td>
+<td>An initializer + incremental worker with progress files and git. Then a <strong>planner → generator → evaluator</strong> harness (GAN-inspired) with a separately calibrated evaluator (<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">2025</a>, <a href="https://www.anthropic.com/research/harness-design-long-running-apps">2026</a>)</td>
+</tr>
+<tr>
+<td>2026-02-05</td>
+<td>Anthropic, <em>Building a C compiler with a team of parallel Claudes</em></td>
+<td>Parallel agents can work on <em>decomposable</em> problems with strong tests as the coordination mechanism (<a href="https://www.anthropic.com/research/building-c-compiler">post</a>)</td>
+</tr>
+<tr>
+<td>2026-04-08</td>
+<td>Anthropic, <em>Scaling Managed Agents</em></td>
+<td>Decouple <strong>brain</strong> (stateless harness) from <strong>hands</strong> (disposable sandboxes and tools) and <strong>session</strong> (append-only log). Re-examine harness tricks as models improve (<a href="https://www.anthropic.com/research/managed-agents">post</a>)</td>
+</tr>
+<tr>
+<td>2026-04-15</td>
+<td>OpenAI, <em>Next evolution of the Agents SDK</em></td>
+<td>Harness/compute separation, native sandboxes, snapshot/rehydrate. Standard primitives: MCP, skills, AGENTS.md, shell, apply-patch. Subagents and code mode "coming" (<a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">post</a>)</td>
+</tr>
+<tr>
+<td><strong>2026-04-22</strong></td>
+<td><strong>Cognition, <em>Multi-Agents: What's Actually Working</em></strong></td>
+<td>A narrower class now works: <strong>"writes stay single-threaded and the additional agents contribute intelligence rather than actions."</strong> What works: a generator-verifier review loop (the reviewer does best with <em>no shared context</em>), a "smart friend" (a frontier model consults another frontier model), and manager→child delegation. Unstructured swarms are "mostly a distraction" (<a href="https://cognition.com/blog/multi-agents-working">post</a>)</td>
+</tr>
+<tr>
+<td>2026-05-06</td>
+<td>Claude Managed Agents</td>
+<td>Multi-agent orchestration enters public beta: a lead agent delegates to specialists, each with its own model, prompt and tools, on a shared filesystem, plus rubric-graded "outcomes" (<a href="https://claude.com/changelog/managed-agents-multiagent-outcomes">changelog</a>)</td>
+</tr>
+<tr>
+<td>2026-11-06</td>
+<td>Anthropic, <em>The components of agent memory</em></td>
+<td>Separate transcripts, notes, wikis and injected context. Wiki + search beat either alone. Tell the model <em>what</em> memory is for, not <em>how</em> (<a href="https://www.anthropic.com/research/components-of-agent-memory">post</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Net 2026 consensus.</strong> Multi-agent is legitimate when it means <strong>one writer plus many readers and reviewers</strong>, with explicit context hand-off. It is still an anti-pattern when it means <strong>many peers writing to shared state</strong>.</p>
+<h3 id="13-pattern-catalogue">1.3 Pattern catalogue</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How it works</th>
+<th>Strengths</th>
+<th>Risks</th>
+<th>Fits CX / B2B how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Router</strong></td>
+<td>A classifier (often a small model or rules) picks one specialist or workflow per turn</td>
+<td>Cheap, fast, testable</td>
+<td>Misroutes; brittle for multi-intent turns</td>
+<td>First hop in CX: intent → billing, tech support, sales, or human</td>
+</tr>
+<tr>
+<td><strong>Orchestrator–worker / supervisor</strong> (agents-as-tools)</td>
+<td>The orchestrator keeps the conversation and calls specialists as tools, which return structured results</td>
+<td>One voice to the user, central control, easy guardrails</td>
+<td>Orchestrator context bloat; an extra hop of latency</td>
+<td><strong>Default for the B2B orchestrator → specialists design</strong></td>
+</tr>
+<tr>
+<td><strong>Sub-agents with isolated context</strong></td>
+<td>The orchestrator spawns sub-agents with a fresh context and a brief. They return condensed findings</td>
+<td>Context isolation; parallel breadth</td>
+<td>15× tokens; lossy summaries; delegation prompts must be explicit</td>
+<td>Research, document analysis, account reviews</td>
+</tr>
+<tr>
+<td><strong>Handoff</strong> (decentralised)</td>
+<td>The active agent transfers control, with history, to a peer</td>
+<td>Natural "transfer to a specialist", and each agent has a simple prompt</td>
+<td>Lost global view; ping-pong loops; persona discontinuity</td>
+<td>CX escalation (including to a human), regulated flows needing a dedicated agent</td>
+</tr>
+<tr>
+<td><strong>Planner–executor</strong></td>
+<td>A planner writes a plan or todo list; executor(s) carry it out; the plan is revised on feedback</td>
+<td>Long tasks, visible progress, resumability</td>
+<td>Stale plans; over-planning simple tasks</td>
+<td>Multi-step B2B operations (onboarding, migrations)</td>
+</tr>
+<tr>
+<td><strong>Evaluator–optimizer / generator–verifier</strong></td>
+<td>A separate model or context grades and critiques output</td>
+<td>Catches errors; works best with <em>unshared</em> context</td>
+<td>Cost; evaluator leniency unless calibrated</td>
+<td>Pre-send QA of customer replies; code and config review</td>
+</tr>
+<tr>
+<td><strong>Parallel fan-out + aggregate (map-reduce)</strong></td>
+<td>N workers on independent slices, then a reducer</td>
+<td>Latency on wide tasks</td>
+<td>Reducer conflicts</td>
+<td>Bulk triage, multi-source lookups</td>
+</tr>
+<tr>
+<td><strong>Skills (single agent, dynamic personas)</strong></td>
+<td>One agent loads a SKILL.md procedure on demand</td>
+<td>Fewer calls than multi-agent; no context hand-off</td>
+<td>Skill sprawl; supply-chain risk</td>
+<td>Many procedures, one conversation, such as a CX agent with 50 policies</td>
+</tr>
+<tr>
+<td><strong>Group chat / swarm</strong></td>
+<td>Peers converse freely</td>
+<td>Exploration</td>
+<td>Unbounded cost; non-determinism</td>
+<td>Avoid in production</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agents-as-tools vs sub-agents vs handoffs: the practical rule.</strong>
+- <strong>Agents-as-tools</strong>: the specialist returns <em>data</em> to the orchestrator, which stays in charge. Use this by default.
+- <strong>Sub-agent</strong>: a tool call that also gets a <em>fresh context window</em> and possibly its own tools and model. Use it when the specialist must read a lot to return a little.
+- <strong>Handoff</strong>: the specialist <em>becomes</em> the agent talking to the user. Use it only when ownership of the conversation should change. OpenAI's docs frame this as "handoffs when a specialist should take over the conversation, agents as tools when a manager should stay in control" (<a href="https://developers.openai.com/api/docs/guides/agents/orchestration">OpenAI orchestration guide</a>).</p>
+<h3 id="14-reference-shape-cx-b2b-orchestrator">1.4 Reference shape: CX + B2B orchestrator</h3>
+<pre><code>User channel (web chat / Teams / Copilot / voice)
+   │  AG-UI or M365 Agents SDK activity protocol
+   ▼
+Orchestrator agent (Claude, owns dialogue + all side-effecting writes)
+   ├─ Router step (small model / rules) ─► intent, risk tier, language
+   ├─ Specialists as tools / sub-agents (read, research, draft, verify)
+   │     └─ each: own prompt, own tool subset, own Entra Agent ID
+   ├─ Tools via MCP servers ─► API gateway (APIM AI gateway / agentgateway)
+   ├─ Remote agents owned by other teams ─► A2A (Copilot Studio, Foundry, partners)
+   ├─ Approval gate (HITL) before irreversible actions
+   └─ Session log + checkpoints (durable store) ─► OTel traces ─► evals
+</code></pre>
+<hr />
+<h2 id="2-context-engineering-and-memory">2. Context engineering and memory</h2>
+<p><strong>Principle</strong>: find "the smallest possible set of high-signal tokens" that maximise the chance of the desired outcome (<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, 2025-09-29</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What</th>
+<th>Techniques</th>
+<th>Platform features (Claude)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Working context (short-term)</strong></td>
+<td>The current turn plus recent history</td>
+<td>Tool-result clearing, trimming old tool outputs, structured state objects instead of raw transcripts</td>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Context editing</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">server-side compaction</a>, prompt caching</td>
+</tr>
+<tr>
+<td><strong>Compaction</strong></td>
+<td>Summaries that replace older turns so work can continue in a fresh window</td>
+<td>Summarise decisions, open threads and IDs, not prose. Keep the <em>full</em> log outside the window so it can be re-fetched (Managed Agents' session log)</td>
+<td>Compaction API; Agent SDK auto-compaction</td>
+</tr>
+<tr>
+<td><strong>Sub-agent isolation</strong></td>
+<td>Separate windows for exploratory reading</td>
+<td>Brief carefully (objective, output schema, tool hints, stop conditions). Return condensed results</td>
+<td>Claude Agent SDK subagents; Managed Agents multi-agent</td>
+</tr>
+<tr>
+<td><strong>Long-term memory</strong></td>
+<td>Facts and preferences across sessions</td>
+<td>Anthropic (2026-11-06) splits memory into <strong>transcripts</strong> (searchable log), <strong>notes</strong> the agent writes, <strong>wikis/representations</strong>, and <strong>injected context</strong> (keep small). Wiki + search scored 61% vs search 53% vs wiki 48%, and saved about 20K tokens per question. Use offline "dreaming" passes to consolidate (<a href="https://www.anthropic.com/research/components-of-agent-memory">post</a>)</td>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a> (file-based); Managed Agents "dreaming"; LangSmith Managed Deep Agents also ships a "dreaming" pattern</td>
+</tr>
+<tr>
+<td><strong>Retrieval</strong></td>
+<td>Docs, KBs, tickets, CRM</td>
+<td><strong>Just-in-time</strong> retrieval through tools (search, grep, read) rather than stuffing. Hybrid search. Return IDs and snippets, then let the agent fetch full text</td>
+<td>MCP servers; Microsoft Graph / Copilot connectors for M365 content</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>Procedural knowledge (how to do X)</td>
+<td>SKILL.md + scripts + resources, loaded by progressive disclosure (name and description always present, body on demand). Now an AAIF standard with 70+ platforms (<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic, 2026-10-22</a>)</td>
+<td>Claude Agent SDK, Claude apps, OpenAI Agents SDK, MAF harness ("file memory, skills")</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CX-specific guidance</strong>
+- Keep <strong>customer state</strong> (identity-verified flag, account ID, open case, consent and PII flags) in a typed state object owned by the orchestrator, not in free-text history.
+- Memory that persists customer data falls under GDPR and records retention. Scope memory per tenant and per user, add TTLs, and make it deletable. Don't let models write unreviewed "facts" about customers into shared memory.
+- Use memory for <em>preferences and resolved-issue summaries</em>. Use systems of record (CRM, ticketing) through tools for <em>facts</em>.</p>
+<hr />
+<h2 id="3-tool-design">3. Tool design</h2>
+<p><strong>Sources</strong>: <a href="https://www.anthropic.com/research/writing-tools-for-agents">Writing effective tools for agents (2025-09-11)</a> · <a href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use (2025-11-24)</a> · <a href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP (2025-11-04)</a> · <a href="https://blog.cloudflare.com/code-mode/">Cloudflare Code Mode</a></p>
+<p><strong>Design rules</strong>
+- <strong>Consolidate.</strong> One <code>schedule_event</code> beats <code>list_users</code> + <code>list_events</code> + <code>create_event</code>. Build tools around <em>tasks</em>, not API endpoints.
+- <strong>Namespace</strong> (<code>crm_search_accounts</code>, <code>billing_get_invoice</code>) so many servers can coexist.
+- <strong>Return high-signal, token-efficient results</strong>: human-readable names alongside IDs, a <code>response_format</code> of concise or detailed, pagination, filtering and truncation with guidance.
+- <strong>Write descriptions like onboarding docs for a new hire.</strong> Add 1–5 <strong>tool-use examples</strong> for complex parameters (internal tests went from 72% to 90% accuracy).
+- <strong>Make errors actionable</strong> ("date must be ISO-8601; you sent 12/03"), and make side-effecting tools <strong>idempotent</strong> (client-supplied idempotency keys).
+- <strong>Mark risk</strong> with MCP tool annotations (read-only, destructive, idempotent, open-world), but enforce risk in policy, because annotations are hints (<a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/">MCP blog 2026-03-16</a>).
+- <strong>Evaluate tools with agents</strong>: run eval tasks, read transcripts, and let Claude propose tool-description fixes.</p>
+<p><strong>How many tools?</strong>
+- There is no hard limit. Accuracy degrades with <em>overlap and ambiguity</em> more than with raw count (OpenAI guide). Practical thresholds from Anthropic: <strong>use the Tool Search Tool when you have 10+ tools or more than about 10K tokens of definitions</strong>. It cut upfront context by about 85% (about 77K → 8.7K tokens) and raised MCP-eval accuracy (Opus 4.5: 79.5% → 88.1%) (<a href="https://www.anthropic.com/research/advanced-tool-use">post</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">docs</a>).
+- Give each specialist a <strong>tool subset</strong>. The orchestrator sees specialists, not every underlying tool.
+- MCP's roadmap has "progressive discovery for large tool catalogs" (2026-08-22), and 2026-07-28 requires deterministic tool ordering to help prompt caching.</p>
+<p><strong>Code execution with MCP ("code mode")</strong>
+- Present MCP servers as code APIs (files per tool). The agent writes code that calls them, filters and joins data in a sandbox, and returns only the result. Anthropic's example went from about 150K to 2K tokens (−98.7%). This is one illustrative case, not a benchmark. <strong>Programmatic tool calling</strong> on the Claude API reduced average tokens by 37% on complex research tasks.
+- <strong>Costs.</strong> You need a secure sandbox, resource limits and monitoring (see protocols-and-infra §6). It is worth it for data-heavy B2B agents. For latency-sensitive CX turns with 1–2 tool calls, direct tool calling is simpler.</p>
+<hr />
+<h2 id="4-human-in-the-loop-and-approvals">4. Human-in-the-loop and approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>When</th>
+<th>Implementation notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-action approval</strong></td>
+<td>Irreversible, financial, external-communication or privileged actions</td>
+<td>Tier tools by risk (read / write-reversible / write-irreversible). Pause the run, persist state, render an approval card (AG-UI interrupt, MCP elicitation/MRTR, an adaptive card in Teams), and resume on decision. Most frameworks support this natively: LangGraph <code>interrupt</code>, OpenAI Agents SDK tool approval, Claude Agent SDK permission callbacks, MAF tool approval</td>
+</tr>
+<tr>
+<td><strong>Draft-then-send</strong></td>
+<td>Customer-facing messages in regulated or high-value contexts</td>
+<td>The agent drafts and a human edits and sends. Edits become eval data</td>
+</tr>
+<tr>
+<td><strong>Escalation / handoff to human</strong></td>
+<td>Low confidence, repeated failure, user request, policy triggers</td>
+<td>OpenAI's guide recommends failure thresholds and high-risk triggers. In contact centres, hand off with a structured summary to the agent desktop (Dynamics 365 Contact Center / Copilot Service, Salesforce, Genesys)</td>
+</tr>
+<tr>
+<td><strong>Auto-approve with classifier</strong></td>
+<td>Reduce approval fatigue for low-risk actions</td>
+<td>Anthropic's Claude Code <strong>auto mode</strong> uses a classifier to skip permissions safely (<a href="https://www.anthropic.com/research/claude-code-auto-mode">2026-03-25</a>). The containment post says approval fatigue drove the change, and auto mode catches about 83% of overeager behaviours, so it is a <em>layer</em>, not a guarantee (<a href="https://www.anthropic.com/research/how-we-contain-claude">2026-05-25</a>)</td>
+</tr>
+<tr>
+<td><strong>Post-hoc review</strong></td>
+<td>High-volume, low-risk</td>
+<td>Sample traces for QA. Alert on anomalies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rules</strong>
+- Approval UIs must show <em>what will happen</em> (diff, amount, recipient), <em>why</em> (agent rationale), and <em>on whose authority</em> (user vs agent identity).
+- Approvals must survive restarts: store the pending action and checkpoint ID durably, and make the resume idempotent.
+- Match oversight to the user. Developers can review commands. CX end-users can't, so CX needs always-on boundaries (Anthropic containment principle).</p>
+<hr />
+<h2 id="5-durable-execution-long-running-agents-checkpoints-resumability">5. Durable execution: long-running agents, checkpoints, resumability</h2>
+<p><strong>Why.</strong> Agent runs last minutes to days, call flaky APIs, wait for humans, and must not double-charge a customer after a crash.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Examples</th>
+<th>Model</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Framework checkpointing</strong></td>
+<td>LangGraph checkpointers (Postgres, Redis), MAF workflows (checkpoint + HITL), Pydantic AI + Temporal/DBOS integrations, Mastra workflows</td>
+<td>Saves state at graph or step boundaries; resume by thread ID</td>
+<td>Most apps. Simplest if you already use the framework</td>
+</tr>
+<tr>
+<td><strong>Durable execution engines</strong></td>
+<td><strong>Temporal</strong> (OpenAI Agents SDK integration GA reported 2026-03-23 <code>(unverified date)</code>), <strong>Restate</strong>, <strong>DBOS</strong> (Postgres-backed library), <strong>Inngest</strong>, Dapr / Diagrid Catalyst, Azure Durable Functions / Durable Task</td>
+<td>Event-history replay or journaled steps. Exactly-once semantics for steps, timers and signals</td>
+<td>Business-critical, multi-day and multi-system processes. Payments. Anything audited</td>
+</tr>
+<tr>
+<td><strong>Managed agent runtimes</strong></td>
+<td>Claude Managed Agents, Gemini Managed Agents, LangSmith Managed Deep Agents, Foundry Hosted Agents, AWS AgentCore Runtime</td>
+<td>The vendor runs harness + sandbox + session log</td>
+<td>You want a long-running agent quickly and accept vendor coupling</td>
+</tr>
+<tr>
+<td><strong>Harness design</strong></td>
+<td>Anthropic Managed Agents: stateless harness, <code>wake(sessionId)</code>, append-only session log, lazy sandbox provisioning (p50 TTFT −60%, p95 −90%+)</td>
+<td>Architecture pattern</td>
+<td>Copy it even if you self-host</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checklist</strong>
+- Model calls and tool calls are <strong>steps</strong> with retries, timeouts and idempotency keys.
+- Persist the <strong>session log</strong> (inputs, tool calls and results, decisions) separately from any compacted context.
+- Use <strong>progress artefacts</strong> for long tasks: a plan or todo file, a feature list, git commits (Anthropic long-running harness pattern).
+- Use <strong>timers and signals</strong> for waits (approval, customer reply, SLA) instead of sleeping processes.
+- <strong>Version your agents.</strong> In-flight runs must finish on the prompt, tool and model versions they started on, or migrate explicitly. This is the classic Temporal determinism problem, applied to prompts.
+- <strong>Budget guards</strong>: maximum turns, tokens and spend per run. Kill switches.</p>
+<hr />
+<h2 id="6-agent-identity-permissions-and-guardrails">6. Agent identity, permissions and guardrails</h2>
+<p><strong>Identity and permissions</strong>
+- <strong>One identity per agent</strong>, not a shared service principal. In Entra use <strong>Agent ID</strong> (GA) with <em>blueprints</em> for fleets, <strong>OBO</strong> for user-delegated actions, autonomous flows only where no user exists, Conditional Access for agents, and sponsors and owners for lifecycle (<a href="https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id">Entra Agent ID</a>). Inventory and governance go in <strong>Agent 365</strong> (GA 2026-05-01).
+- <strong>Least privilege per specialist.</strong> A "billing reader" specialist gets read scopes only. Writes go through the orchestrator's approval gate.
+- <strong>MCP auth</strong>: OAuth 2.1 with resource indicators. Use <strong>CIMD</strong> instead of DCR. Use <strong>EMA</strong> (ID-JAG) for zero-touch enterprise provisioning where your IdP supports it. Never pass user tokens through to downstream APIs (the MCP token passthrough anti-pattern).
+- <strong>Credentials never enter the model's sandbox.</strong> Use a proxy or vault injection (Anthropic Managed Agents; OpenAI Agents SDK harness/compute split).</p>
+<p><strong>Guardrails (layered)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Examples</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Relevance and jailbreak classifiers, PII detection and redaction, rate limits</td>
+<td>OpenAI's SDK runs guardrails <strong>in parallel</strong> with the agent (optimistic execution) to protect latency</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Risk tiers, allow-lists, argument validation, spend limits, approval gates</td>
+<td>Deterministic and enforced outside the model</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Schema validation, policy and brand checks, grounding/citation checks, moderation</td>
+<td>For CX: tone, promises (refunds, legal), disclosure that the customer is talking to AI</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Sandbox, egress allow-list, filesystem modes, network isolation</td>
+<td>"Design for containment at the environment layer first" (<a href="https://www.anthropic.com/research/how-we-contain-claude">Anthropic</a>)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Azure AI Content Safety / Prompt Shields, APIM content safety for MCP/A2A, Purview DLP</td>
+<td>Microsoft-native options in an M365 shop</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Threat references</strong>: <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a> · <a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a> · prompt injection through tool results remains <em>unsolved</em>, so assume any tool output can be hostile.</p>
+<hr />
+<h2 id="7-cost-and-latency-control">7. Cost and latency control</h2>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>What to do</th>
+<th>Evidence / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model routing</strong></td>
+<td>A small fast model (Haiku-class) for routing, classification, extraction and summarisation. A mid model (Sonnet-class) for the orchestrator. A frontier model (Opus-class) on demand</td>
+<td>Most CX turns don't need the frontier model</td>
+</tr>
+<tr>
+<td><strong>Advisor / "smart friend"</strong></td>
+<td>A cheaper executor consults a stronger model only when stuck</td>
+<td>Claude API <strong>advisor tool</strong> (beta, launched 2026-04-09; executor tokens billed at executor rates) (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">docs</a>, <a href="https://claude.com/blog/the-advisor-strategy">article</a>). Not available on Microsoft Foundry per secondary sources <code>(unverified)</code>. Cognition reports the pattern works when <em>both</em> models are strong (<a href="https://cognition.com/blog/multi-agents-working">2026-04-22</a>)</td>
+</tr>
+<tr>
+<td><strong>Prompt caching</strong></td>
+<td>Stable system prompts and tool lists first, variable content last. Deterministic tool order (MCP 2026-07-28 now requires this)</td>
+<td>Large savings on multi-turn agents</td>
+</tr>
+<tr>
+<td><strong>Context hygiene</strong></td>
+<td>Tool search, code-mode MCP, tool-result clearing, compaction</td>
+<td>−85% upfront tool tokens (tool search). −37% tokens (programmatic tool calling)</td>
+</tr>
+<tr>
+<td><strong>Avoid gratuitous multi-agent</strong></td>
+<td>Each sub-agent multiplies tokens (about 15× for multi-agent vs chat)</td>
+<td>Use only when parallel breadth pays off</td>
+</tr>
+<tr>
+<td><strong>Parallelism</strong></td>
+<td>Parallel tool calls; fan-out for independent lookups</td>
+<td>Cuts wall-clock time, not tokens</td>
+</tr>
+<tr>
+<td><strong>Streaming + early UX</strong></td>
+<td>Stream tokens and status events (AG-UI). Show "checking your order…"</td>
+<td>Perceived latency matters most in CX</td>
+</tr>
+<tr>
+<td><strong>Batch / async</strong></td>
+<td>Offline jobs (summaries, QA scoring) through batch APIs</td>
+<td>Large discounts compared with real-time calls</td>
+</tr>
+<tr>
+<td><strong>Budgets</strong></td>
+<td>Maximum turns and tokens per run, per-tenant quotas at the gateway</td>
+<td>APIM token limits; LiteLLM budgets</td>
+</tr>
+<tr>
+<td><strong>Voice CX</strong></td>
+<td>Speech-to-speech or a cascaded pipeline with a strict latency budget. Keep the voice agent single-agent; call specialists asynchronously</td>
+<td>Multi-hop orchestration rarely fits a sub-second voice budget <code>(rule of thumb)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-testing-and-observability-hooks">8. Testing and observability hooks</h2>
+<ul>
+<li><strong>Trace everything with OTel GenAI conventions.</strong> Use the <code>invoke_agent</code> span per agent run, <code>chat</code> spans per model call, <code>execute_tool</code> spans per tool, MCP spans, and the <code>plan</code> span where supported. Propagate <code>traceparent</code> into MCP <code>_meta</code> (MCP 2026-07-28, SEP-414). Status: <strong>Development</strong>, so pin versions (<a href="https://github.com/open-telemetry/semantic-conventions-genai">semantic-conventions-genai</a>, v0.1.0 on 2026-11-21).</li>
+<li><strong>Back ends</strong>: Azure Monitor / Application Insights with Foundry observability (Microsoft-native), Langfuse, Arize Phoenix, Datadog LLM Observability, LangSmith, Logfire. Choose for OTel ingest, not proprietary SDKs. See <a href="../eval-frameworks/landscape.html">eval-frameworks/landscape.md</a>.</li>
+<li><strong>What to log per run</strong>: agent and prompt version, model, tool versions (MCP server version and tool-definition hash), the user and agent identities, approvals, token and cost totals, and outcome labels.</li>
+<li><strong>Test layers</strong><ol>
+<li><em>Unit</em>: tool functions and schemas, router classification sets.</li>
+<li><em>Component</em>: each specialist on golden tasks with mocked tools.</li>
+<li><em>Trajectory evals</em>: correct tool sequence and arguments, no forbidden actions.</li>
+<li><em>End-to-end with simulated users</em> (τ-bench style) for CX dialogues.</li>
+<li><em>Red-team</em>: prompt injection through tool results, poisoned MCP descriptions, PII exfiltration.</li>
+<li><em>Online</em>: sampled human review, rubric graders, regression gates on prompt and model changes.
+  See <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying evals for AI agents (2026-01-09)</a> and <a href="../eval-frameworks/practices.html">../eval-frameworks/practices.md</a>.</li>
+</ol>
+</li>
+<li><strong>Calibrate graders.</strong> Anthropic's harness work found agents overrate their own work, so use a <em>separate</em>, few-shot-calibrated evaluator (<a href="https://www.anthropic.com/research/harness-design-long-running-apps">2026-03-24</a>).</li>
+</ul>
+<hr />
+<h2 id="9-build-vs-buy-and-when-not-to-use-a-framework">9. Build vs buy, and when <em>not</em> to use a framework</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choose when</th>
+<th>Watch-outs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No framework</strong> (provider SDK + your own loop, about 200 lines)</td>
+<td>One agent, a handful of tools, strong engineers, and you want full control of prompts, caching and latency</td>
+<td>You'll rebuild checkpointing, tracing, HITL and MCP auth. Fine for CX bots with a narrow scope</td>
+</tr>
+<tr>
+<td><strong>Provider agent SDK</strong> (Claude Agent SDK, OpenAI Agents SDK, Google ADK)</td>
+<td>Mostly one model family. You want the vendor's harness (compaction, subagents, skills, sandbox hooks)</td>
+<td>Model lock-in varies: Claude Agent SDK is Claude-centric; OpenAI Agents SDK supports non-OpenAI models through adapters ("100+" per secondary sources <code>(unverified)</code>); ADK is Gemini-first but multi-model</td>
+</tr>
+<tr>
+<td><strong>Orchestration framework</strong> (LangGraph, Microsoft Agent Framework, Mastra, Pydantic AI, CrewAI, Strands, Agno…)</td>
+<td>Explicit graphs and workflows, multi-model, durable state, HITL, team conventions</td>
+<td>Abstraction churn; debugging through layers; check release cadence (see landscape.md)</td>
+</tr>
+<tr>
+<td><strong>Managed agent runtime</strong> (Claude Managed Agents, Foundry Hosted Agents, AgentCore, Gemini Managed Agents, LangSmith Managed Deep Agents)</td>
+<td>Long-running agents with sandboxes and sessions, without running infrastructure</td>
+<td>Data residency, vendor coupling, beta status (Claude Managed Agents is beta), cost transparency</td>
+</tr>
+<tr>
+<td><strong>Low-code platform</strong> (Copilot Studio, n8n, Power Automate)</td>
+<td>Business-owned agents in M365 or Teams; simple flows; citizen developers</td>
+<td>Limited control of prompts, evals and latency. Integrate with pro-code agents through <strong>A2A or MCP</strong> rather than rebuilding</td>
+</tr>
+<tr>
+<td><strong>Buy a vertical CX agent</strong> (contact-centre AI vendors)</td>
+<td>Commodity CX use cases (FAQ, order status) where differentiation is low</td>
+<td>Eval transparency, data ownership, integration with your orchestrator (does it speak A2A or MCP?)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Don't use a framework when</strong>: the problem is a single prompt or a fixed workflow better written as plain code; the framework hides prompts or caching you need to tune; or you can't explain what its abstractions do on failure. Anthropic's 2024 advice still holds: "start by using LLM APIs directly… many patterns can be implemented in a few lines of code."</p>
+<hr />
+<h2 id="10-decision-guide">10. Decision guide</h2>
+<h3 id="101-choose-x-when">10.1 "Choose X when…"</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Representative options (see landscape.md)</th>
+<th>Choose when…</th>
+<th>Don't choose when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Raw provider API + own loop</strong></td>
+<td>Claude Messages API (tool runner), OpenAI Responses API</td>
+<td>Narrow agent, latency-critical CX turn, maximum control</td>
+<td>You need durable multi-step workflows, multi-agent and HITL out of the box</td>
+</tr>
+<tr>
+<td><strong>Provider-native agent SDK</strong></td>
+<td><strong>Claude Agent SDK</strong>, OpenAI Agents SDK, Google ADK</td>
+<td>You standardise on one model family and want a production harness (subagents, hooks, permissions, skills, MCP)</td>
+<td>You need strict multi-model neutrality or graph-level control</td>
+</tr>
+<tr>
+<td><strong>Graph / state-machine orchestration</strong></td>
+<td><strong>LangGraph</strong>, MAF Workflows, Mastra workflows</td>
+<td>Explicit control flow, checkpointing, interrupts, branching and auditability</td>
+<td>A simple single agent would do</td>
+</tr>
+<tr>
+<td><strong>Enterprise / cloud-aligned frameworks</strong></td>
+<td><strong>Microsoft Agent Framework</strong> (.NET + Python; 1.0 GA 2026-04-03 (<a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/">MS</a>); harness and Claude Agent SDK connector reported stable at Build 2026 (<a href="https://www.infoq.com/news/2026/08/agent-framework-harness-ga/">InfoQ</a>)), Strands (AWS), ADK (GCP)</td>
+<td>You're aligned to that cloud: identity, hosting, observability and support contracts matter. <strong>.NET teams → MAF</strong></td>
+<td>Your team and runtime are elsewhere</td>
+</tr>
+<tr>
+<td><strong>Type-safe lightweight Python</strong></td>
+<td>Pydantic AI, smolagents</td>
+<td>Python teams wanting typed I/O, testability and few abstractions</td>
+<td>You need a large ecosystem of prebuilt multi-agent patterns</td>
+</tr>
+<tr>
+<td><strong>TypeScript app frameworks</strong></td>
+<td><strong>Mastra</strong>, Vercel AI SDK</td>
+<td>Web or product teams in TS/Next.js; streaming UI; edge deployment</td>
+<td>Back-end-heavy Python or .NET shops</td>
+</tr>
+<tr>
+<td><strong>Role/crew multi-agent</strong></td>
+<td>CrewAI, Agno</td>
+<td>Fast prototyping of role-based teams; business-process automation</td>
+<td>Latency-critical CX; you need fine-grained control</td>
+</tr>
+<tr>
+<td><strong>Data/RAG-centric</strong></td>
+<td>LlamaIndex (workflows, document agents)</td>
+<td>Document-heavy agents (contracts, KBs)</td>
+<td>General orchestration</td>
+</tr>
+<tr>
+<td><strong>Prompt/program optimisation</strong></td>
+<td>DSPy</td>
+<td>Optimise prompts and pipelines against metrics</td>
+<td>A runtime orchestrator is what you need (pair DSPy with one)</td>
+</tr>
+<tr>
+<td><strong>Stateful memory-first agents</strong></td>
+<td>Letta</td>
+<td>Long-lived personalised agents with managed memory</td>
+<td>Stateless transactional flows. Note: GitHub releases quiet since May 2026, so check activity</td>
+</tr>
+<tr>
+<td><strong>Durable execution</strong></td>
+<td><strong>Temporal</strong>, Restate, DBOS, Inngest</td>
+<td>Multi-day, exactly-once, auditable business processes around agents</td>
+<td>Short chat turns</td>
+</tr>
+<tr>
+<td><strong>Managed runtimes</strong></td>
+<td>Claude Managed Agents, Foundry Hosted Agents, AgentCore, Gemini / LangSmith managed agents</td>
+<td>Ship long-running agents with sandboxes fast</td>
+<td>Strict residency or portability requirements</td>
+</tr>
+<tr>
+<td><strong>Low-code</strong></td>
+<td>Copilot Studio</td>
+<td>Business-owned M365 agents; Teams distribution; quick wins</td>
+<td>Complex orchestration, rigorous evals</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-scoring-checklist">10.2 Scoring checklist</h3>
+<p>Score each candidate 0–3 per criterion, multiply by the weight, and sum. Weights are suggestions, so adjust them to your context.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterion</th>
+<th>Weight</th>
+<th>0 = … / 3 = …</th>
+<th>Questions to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Language and team skills</strong></td>
+<td>3</td>
+<td>No support / first-class in our main stack (Python, TS, .NET)</td>
+<td>Do our engineers already know it? Is there a hiring pool? Do docs and examples exist in our language?</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Model flexibility and lock-in</strong></td>
+<td>2</td>
+<td>Single vendor, proprietary / any model, portable code</td>
+<td>Can we run Claude via the Anthropic API, Bedrock, Vertex <em>and</em> Foundry? Can we swap models per step?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>MCP support</strong></td>
+<td>3</td>
+<td>None / client + server, remote Streamable HTTP, OAuth, 2026-07-28 spec, tool search</td>
+<td>Does it handle MCP auth (CIMD, EMA)? Tool filtering per agent?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A2A support</strong></td>
+<td>2</td>
+<td>None / A2A 1.0 client + server</td>
+<td>Can it call Copilot Studio and Foundry agents and expose ours?</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Durability</strong></td>
+<td>3</td>
+<td>In-memory only / checkpoints + resume + idempotent steps, or Temporal-class</td>
+<td>What happens on a pod crash mid-tool-call?</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Human-in-the-loop</strong></td>
+<td>3</td>
+<td>Manual / first-class interrupt, approve, resume, plus UI events</td>
+<td>Can approvals wait days and survive deploys?</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Observability</strong></td>
+<td>3</td>
+<td>Proprietary or none / native OTel GenAI spans, exportable</td>
+<td>Does it work with App Insights and Langfuse without a vendor SDK?</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Multi-agent patterns</strong></td>
+<td>2</td>
+<td>DIY / agents-as-tools, sub-agents, handoffs, router built in</td>
+<td>Can we enforce single-writer? Per-agent tool subsets?</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Context management</strong></td>
+<td>2</td>
+<td>None / compaction, memory, skills, caching-friendly</td>
+<td>Does it fight or help prompt caching?</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Security and identity</strong></td>
+<td>3</td>
+<td>Shared keys / per-agent identity, OBO, sandbox hooks, guardrails</td>
+<td>Does it integrate with Entra Agent ID and Key Vault?</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Deployment target</strong></td>
+<td>2</td>
+<td>Hard to host / runs on our targets (AKS, Container Apps, Functions, Foundry Hosted Agents, Teams via M365 Agents SDK)</td>
+<td>Serverless-friendly? Stateless workers?</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Streaming and UI</strong></td>
+<td>2</td>
+<td>None / token + event streaming, AG-UI, M365 activity protocol</td>
+<td>Can we show progress and approvals in web chat and Teams?</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Maturity and velocity</strong></td>
+<td>2</td>
+<td>Pre-1.0, breaking monthly / 1.x with semver, healthy release cadence</td>
+<td>Check the releases.atom cadence and deprecation policy</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Governance and licence</strong></td>
+<td>1</td>
+<td>Single-vendor, unclear / OSS licence, foundation-governed</td>
+<td>Who decides the roadmap?</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Cost transparency</strong></td>
+<td>1</td>
+<td>Opaque / per-step token accounting, budgets</td>
+<td>Can we attribute cost per tenant and per agent?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation</strong>: below 60% of the maximum, reject. 60–80%, viable with mitigations. Above 80%, shortlist. Any <strong>0 on a weight-3 criterion is a veto</strong> unless you have a plan to fill the gap.</p>
+<hr />
+<h2 id="11-anti-patterns">11. Anti-patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Why it hurts</th>
+<th>Do instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multi-agent by default</strong> ("an agent per department")</td>
+<td>15× tokens, lossy hand-offs, conflicting decisions</td>
+<td>Single agent + skills first. Add specialists as tools when evals demand it</td>
+</tr>
+<tr>
+<td><strong>Parallel writers / swarms</strong></td>
+<td>Implicit decisions conflict (Cognition)</td>
+<td>Single-threaded writes. Extra agents read, review or advise</td>
+</tr>
+<tr>
+<td><strong>Handoff ping-pong</strong></td>
+<td>Loops, lost context, the customer hears different "voices"</td>
+<td>Orchestrator keeps the dialogue. Handoffs only for real ownership changes, with loop limits</td>
+</tr>
+<tr>
+<td><strong>Thin context hand-offs to sub-agents</strong></td>
+<td>Sub-agents duplicate work or misread the task</td>
+<td>Explicit briefs: objective, constraints, output schema, budget</td>
+</tr>
+<tr>
+<td><strong>Dumping every tool into every agent</strong></td>
+<td>Tool confusion, context bloat, cache misses</td>
+<td>Per-agent tool subsets, tool search, consolidated tools</td>
+</tr>
+<tr>
+<td><strong>Mirroring REST APIs 1:1 as tools</strong></td>
+<td>Many low-level calls, huge payloads</td>
+<td>Task-shaped tools, concise responses, code mode for data work</td>
+</tr>
+<tr>
+<td><strong>Trusting tool output or MCP descriptions</strong></td>
+<td>Prompt injection, tool poisoning, rug pulls</td>
+<td>Treat as untrusted. Pin and hash definitions, allow-list servers, use a gateway</td>
+</tr>
+<tr>
+<td><strong>Credentials in the agent's sandbox or prompt</strong></td>
+<td>Exfiltration through injection</td>
+<td>Vault or proxy injection outside the sandbox. Short-lived scoped tokens</td>
+</tr>
+<tr>
+<td><strong>Shared service principal for all agents</strong></td>
+<td>No audit trail, over-privilege</td>
+<td>Per-agent identity (Entra Agent ID), OBO, least privilege</td>
+</tr>
+<tr>
+<td><strong>Approval prompts for everything</strong></td>
+<td>Approval fatigue, rubber-stamping</td>
+<td>Risk-tiered approvals. Classifier-assisted auto-approve for low risk. Hard gates for irreversible actions</td>
+</tr>
+<tr>
+<td><strong>Stateful in-process agents for long tasks</strong></td>
+<td>Crashes lose work; double side-effects on retry</td>
+<td>Durable steps, idempotency keys, session logs, checkpoints</td>
+</tr>
+<tr>
+<td><strong>Compaction as the only memory</strong></td>
+<td>Irreversible loss of details</td>
+<td>Keep the full session log outside the context, re-fetchable</td>
+</tr>
+<tr>
+<td><strong>Letting the model write "facts" about customers into shared memory</strong></td>
+<td>Hallucinated or stale facts, privacy breaches</td>
+<td>Systems of record via tools. Memory for preferences and summaries, with TTL and deletion</td>
+</tr>
+<tr>
+<td><strong>Framework lock-in through proprietary tracing</strong></td>
+<td>Can't switch back ends</td>
+<td>OTel GenAI spans</td>
+</tr>
+<tr>
+<td><strong>No eval harness before scaling</strong></td>
+<td>Regressions on every prompt or model change</td>
+<td>Golden sets plus trajectory evals plus online sampling from day one</td>
+</tr>
+<tr>
+<td><strong>Harness cargo-culting</strong></td>
+<td>Workarounds for older models waste tokens on newer ones (Anthropic dropped context resets after Opus 4.5)</td>
+<td>Re-test harness tricks at each model upgrade</td>
+</tr>
+<tr>
+<td><strong>Rebuilding Copilot Studio agents in code (or the reverse)</strong></td>
+<td>Duplicated logic, governance gaps</td>
+<td>Interoperate through A2A or MCP. Govern both in Agent 365</td>
+</tr>
+</tbody>
+</table></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

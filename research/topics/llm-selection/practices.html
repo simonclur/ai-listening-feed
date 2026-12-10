@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LLM selection playbook: which model for what · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="on" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="llm-selection-playbook-which-model-for-what">LLM selection playbook: which model for what</h1>
+<p>Last updated: 2026-12-10</p>
+<p>How to choose, test, route and monitor models for conversational CX (chat and voice) and B2B agent systems (orchestrator plus specialist sub-agents, LLM-as-judge evals, simulated personas). This file is methodology. Model-by-model scores live in <a href="landscape.html">landscape.md</a>; the monitoring watchlist is <a href="sources.html">sources.md</a>. Eval tooling is covered in <a href="../eval-frameworks/index.html">../eval-frameworks/README.md</a> and persona simulation in <a href="../agent-personas/index.html">../agent-personas/README.md</a>.</p>
+<p>Claude prices below are Anthropic list prices from the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a> (checked 2026-12-10); Claude on Microsoft Foundry is billed at the same rates through Azure Marketplace (<a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Claude tier</th>
+<th>Input / output $ per MTok</th>
+<th>Default effort</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5.2</td>
+<td>8 / 40</td>
+<td>start at <code>high</code></td>
+<td>Most capable. Requires 30-day retention: <strong>not ZDR-eligible</strong> unless Anthropic authorises it. On Foundry only as "Hosted on Anthropic"</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>4 / 20</td>
+<td><code>medium</code></td>
+<td>The default. Thinking can't be disabled; tune with <code>effort</code>. Fast mode $8/$40</td>
+</tr>
+<tr>
+<td>Sonnet 5.5</td>
+<td>2 / 10 (cache reads 0.10)</td>
+<td><code>high</code></td>
+<td>Everyday agent work; <code>between_tools</code> mode turns thinking off</td>
+</tr>
+<tr>
+<td>Haiku 5.5</td>
+<td>0.10 / 0.50 (≤100K prompt), 0.50 / 2.50 above</td>
+<td><code>medium</code></td>
+<td>Launched 2026-10-07 (<a href="https://thenewstack.io/anthropic-claude-haiku-5-5/">The New Stack</a>). First Haiku with <code>effort</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-selection-criteria">1. Selection criteria</h2>
+<p>Score each candidate on these, in roughly this order of weight for production CX/B2B work.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Criterion</th>
+<th>What to measure</th>
+<th>Watch-outs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Quality on your task</strong></td>
+<td>Pass rate on your own golden set (§2), per route</td>
+<td>Public leaderboards are a shortlist filter, not a decision</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Benchmark contamination and saturation</strong></td>
+<td>Is the benchmark still discriminating, and is it in training data?</td>
+<td>OpenAI stopped reporting SWE-bench Verified on 2026-02-23, citing contamination and flawed tests; it recommends SWE-bench Pro (<a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI</a>). Epoch rates Verified "Flawed" (<a href="https://epoch.ai/benchmarks/swe-bench-verified/review">Epoch</a>). Prefer fresh or private sets (LiveBench, SEAL, your own)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Cost per completed task</strong></td>
+<td>Total tokens (input, cached, output, thinking) × price, divided by tasks that <em>passed</em></td>
+<td>A cheaper model that needs more turns, retries or escalations is not cheaper. Anthropic's guidance is to judge per completed task, not per request</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Latency</strong></td>
+<td>TTFT p50/p95, output tokens/s, end-to-end turn time for agent loops</td>
+<td>Voice needs roughly sub-second TTFT. Thinking adds latency before the first token. Check provider-specific numbers on <a href="https://artificialanalysis.ai/leaderboards/providers">Artificial Analysis providers</a>: the same model differs by host</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Context and caching economics</strong></td>
+<td>Cache-hit rate, cached vs uncached cost, minimum cacheable prefix</td>
+<td>Caches are <strong>model-scoped</strong>: every extra model in a cascade is a separate cache namespace. A top-level effort change mid-conversation invalidates the message cache (per-message effort avoids this, in beta)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Tool-use reliability</strong></td>
+<td>Correct tool chosen, valid args, no hallucinated calls, recovery after tool errors</td>
+<td>Opus 5.5, Sonnet 5.5 and Fable 5.2 return 400 on forced <code>tool_choice</code> (<code>any</code>/<code>tool</code>); use <code>auto</code> + <code>strict: true</code>. Check <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a> and <a href="https://taubench.com/">τ-bench</a> as proxies</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Structured output</strong></td>
+<td>Schema-valid rate under your real schemas</td>
+<td>Claude supports <code>output_config.format</code> and strict tools on every platform. Exception: Fable/Mythos in a CMEK organisation</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Safety and refusal behaviour</strong></td>
+<td>False-refusal rate on legitimate traffic, <code>stop_reason: "refusal"</code> rate</td>
+<td>Claude 5.x models decline by category (<code>cyber</code>, <code>bio</code>, ...). Server-side <code>fallbacks</code> is Claude API only (not Foundry), so on Foundry use the client-side fallback middleware</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Data residency and retention</strong></td>
+<td>Where inference runs, where data rests, ZDR eligibility</td>
+<td>See §1a</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Platform availability</strong></td>
+<td>Is the model and feature on <em>your</em> cloud?</td>
+<td>See §1a. Feature gaps matter more than model gaps</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Rate limits and capacity</strong></td>
+<td>TPM/RPM at your tier, burst behaviour, 429 handling</td>
+<td>Foundry does <strong>not</strong> return Anthropic's <code>anthropic-ratelimit-*</code> headers, so monitor through Azure Monitor (<a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#rate-limiting">Foundry guide</a>). On Anthropic, US-only inference shares one rate limit with global</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Licence (open weights)</strong></td>
+<td>Commercial use, user caps, attribution, acceptable-use clauses</td>
+<td>Licences differ by model family and version (Apache-2.0, MIT, custom community licences). Read the model card; don't assume from the family</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Deprecation cadence and migration cost</strong></td>
+<td>Months until retirement; effort to re-tune prompts and evals</td>
+<td>See §1b</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1a-residency-retention-and-platform-matrix-claude">1a. Residency, retention and platform matrix (Claude)</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Claude API (1P)</th>
+<th>Microsoft Foundry</th>
+<th>Amazon Bedrock</th>
+<th>Vertex AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pin inference geography</td>
+<td><code>inference_geo: "us"</code> or <code>"global"</code> per request or workspace default; US is priced at 1.1× (<a href="https://platform.claude.com/docs/en/manage-claude/data-residency">data residency</a>)</td>
+<td>"Hosted on Azure": Global Standard or <strong>US Data Zone</strong> Standard (1.1×). "Hosted on Anthropic": Global Standard only</td>
+<td>Geographic inference profiles incl. <code>eu.</code> (Opus 5.5 and Sonnet 5.5 have EU geo profiles per AWS, <a href="https://aws.amazon.com/blogs/machine-learning/claude-opus-5-5-is-now-available-on-aws/">Opus 5.5 launch</a>)</td>
+<td><code>global</code>, multi-region <code>us</code>/<code>eu</code></td>
+</tr>
+<tr>
+<td>EU-only inference for Claude</td>
+<td><strong>Not available</strong> (only <code>us</code>/<code>global</code>)</td>
+<td><strong>Not available</strong> for Claude (no EU Data Zone listed)</td>
+<td>Yes, via <code>eu.</code> profiles</td>
+<td>Yes, via <code>eu</code> multi-region (verify per model)</td>
+</tr>
+<tr>
+<td>Data at rest</td>
+<td>Workspace geo: only <code>us</code> today</td>
+<td>Hosted on Azure: prompts/completions and retained content on Azure; operational metadata on Anthropic systems</td>
+<td>AWS</td>
+<td>Google</td>
+</tr>
+<tr>
+<td>ZDR</td>
+<td>Eligible for most features; <strong>not</strong> Fable 5.2, Managed Agents or message threads</td>
+<td>Anthropic acts as independent processor for Microsoft</td>
+<td>Partner terms</td>
+<td>Partner terms</td>
+</tr>
+<tr>
+<td>Advisor tool</td>
+<td>beta</td>
+<td><strong>No</strong></td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Message Batches (50% off)</td>
+<td>Yes</td>
+<td><strong>No</strong></td>
+<td>No (Bedrock has its own batch)</td>
+<td>No (Vertex has its own batch)</td>
+</tr>
+<tr>
+<td>Code execution, Files API, Agent Skills, programmatic tool calling</td>
+<td>Yes</td>
+<td>Only "Hosted on Anthropic" deployments; "Hosted on Azure" returns 400</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Fable 5.2</td>
+<td>Yes</td>
+<td>Hosted on Anthropic only</td>
+<td><code>bedrock-runtime</code> only</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a> (feature-gap lists and model table), <a href="https://platform.claude.com/docs/en/manage-claude/data-residency">data residency</a>, Anthropic platform availability reference (2026-11). <strong>Implication for an Azure shop:</strong> "Hosted on Azure" Claude keeps you inside Azure billing, networking and data boundaries, but without Batches, the advisor tool, code execution or Skills. If you need EU-pinned Claude inference, Foundry and the 1P API can't provide it today. Bedrock or Vertex can.</p>
+<h3 id="1b-deprecation-cadence">1b. Deprecation cadence</h3>
+<ul>
+<li>Anthropic gives <strong>≥60 days' notice</strong> before retiring a public model. Active models carry a "not sooner than" date, typically about a year after launch: Opus 5.5 ≥ 2027-09-22, Sonnet 5.5 ≥ 2027-09-28, Haiku 5.5 ≥ 2027-10-07 (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">deprecations</a>).</li>
+<li>Real-world lifetime example: Sonnet 4.5 was deprecated 2026-09-30 and retired 2026-11-30, two months later. Opus 4.5 retires 2027-01-22.</li>
+<li>Dates apply to the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. <strong>Bedrock and Google-managed Vertex set their own schedules.</strong></li>
+<li>Anthropic committed (2025-11-04) to preserving the weights of all publicly released models (<a href="https://www.anthropic.com/research/deprecation-commitments">commitments</a>). That does not keep them on the API.</li>
+<li>Azure's own models follow the <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">Foundry Models lifecycle policy</a>. Bedrock follows <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Model lifecycle</a>.</li>
+<li><strong>Migration cost is mostly re-eval and prompt tuning, not code.</strong> Recent Claude generations changed API behaviour too: no sampling params from API version <code>2026-10-21</code>, no prefill, forced <code>tool_choice</code> returns 400, and effort defaults changed. Budget a migration sprint for each model family you use, about once a year.</li>
+</ul>
+<hr />
+<h2 id="2-run-your-own-bake-off">2. Run your own bake-off</h2>
+<p>The only selection signal that counts is your traffic on your rubric. Tooling is covered in <a href="../eval-frameworks/index.html">../eval-frameworks/README.md</a>.</p>
+<h3 id="21-golden-sets">2.1 Golden sets</h3>
+<ol>
+<li><strong>One set per route</strong>, not per app. Examples: CX intent handling, refund policy Q&amp;A, voice turn-taking, orchestrator planning, sub-agent extraction, judge agreement.</li>
+<li><strong>Source from production:</strong> sampled transcripts, failures and escalations. Add adversarial and edge cases, plus synthetic coverage from the persona simulator.</li>
+<li><strong>Size:</strong> for pass/fail metrics, the 95% CI half-width is about ±5.5 pp at n=200 (p≈0.8) and ±3.5 pp at n=500. Use paired comparisons on the same items to detect smaller differences.</li>
+<li><strong>Freeze a held-out test split.</strong> Tune prompts on a dev split only, or you will overfit the bake-off.</li>
+<li><strong>Label with humans first.</strong> Calibrate any LLM judge against 100–200 human-labelled items before trusting it.</li>
+</ol>
+<h3 id="22-what-to-sweep">2.2 What to sweep</h3>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Shortlist from landscape.md (3–5)</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td><code>low</code>, <code>medium</code>, <code>high</code> (plus <code>xhigh</code> for agentic/coding routes). Recent Claude models re-calibrated their effort levels; Opus 5.5 defaults to <code>medium</code>, Sonnet 5.5 to <code>high</code></td>
+</tr>
+<tr>
+<td>Thinking display / mode</td>
+<td>Sonnet 5.5 <code>between_tools</code> vs adaptive, for latency-sensitive chat</td>
+</tr>
+<tr>
+<td>Advisor</td>
+<td>Executor alone vs executor + advisor (§3.3)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Same model on 1P vs Foundry: latency and feature availability differ</td>
+</tr>
+</tbody>
+</table>
+<p>Anthropic's advice is to <strong>measure the most capable model at lower effort before building a multi-model cascade</strong>. Lower effort on a newer model often matches an older or cheaper setup, and one model keeps one cache namespace.</p>
+<h3 id="23-llm-as-judge-pitfalls">2.3 LLM-as-judge pitfalls</h3>
+<ul>
+<li><strong>Self-preference and family bias:</strong> judges favour their own outputs and their own family's. This is measured in <a href="https://arxiv.org/abs/2410.21819">Wataoka et al. 2410.21819</a>, <a href="https://arxiv.org/abs/2508.06709">Spiliopoulou et al. 2508.06709</a> ("Play Favorites") and <a href="https://arxiv.org/abs/2604.06996">Pombal et al. 2604.06996</a>. <strong>Rule: when comparing Claude against other models, don't use only a Claude judge.</strong> Use a cross-family panel (e.g. a Claude, a GPT and a Gemini judge, available via Foundry or Vertex) and report agreement. When comparing Claude tiers against each other, self-preference matters less but still exists. Calibrate against human labels.</li>
+<li><strong>Position bias:</strong> swap A/B order and count a win only if it holds both ways.</li>
+<li><strong>Length and verbosity bias:</strong> use rubric-based, criterion-level grading rather than "which is better".</li>
+<li><strong>No temperature control:</strong> API version <code>2026-10-21</code> removed <code>temperature</code>/<code>top_p</code>/<code>top_k</code>, so judge outputs are inherently stochastic. Run each judgement 3× and use majority or mean.</li>
+<li><strong>Judge drift:</strong> pin judge model IDs and re-run the calibration set when a judge model changes.</li>
+<li><strong>Rubric before model:</strong> binary or low-cardinality criteria ("did it cite the policy?") are more reliable than 1–10 scores.</li>
+</ul>
+<h3 id="24-statistical-significance">2.4 Statistical significance</h3>
+<ul>
+<li>Pass/fail paired on the same items: <strong>McNemar's test</strong>. Scores: <strong>paired bootstrap</strong> (10k resamples) for a CI on the difference.</li>
+<li>Repeat stochastic runs (k=3–5) and report mean ± CI. For agent tasks, report pass@1 <em>and</em> pass^k (all k succeed), as τ-bench does. Reliability matters more than peak score in CX.</li>
+<li>Correct for many comparisons (Holm-Bonferroni) when sweeping models × efforts × routes.</li>
+<li>Decide on a <strong>minimum practical difference</strong> in advance (e.g. 3 pp, or 10% cost) so statistically real but trivial gaps don't drive migrations.</li>
+</ul>
+<h3 id="25-cost-and-latency-capture">2.5 Cost and latency capture</h3>
+<p>Log per item: input, cached-read, cache-write, output and thinking tokens; TTFT; total wall-clock; number of turns and tool calls; retries. Compute <strong>$ per passed item</strong> and <strong>p95 latency per passed item</strong>. Include judge cost in eval budgets.</p>
+<hr />
+<h2 id="3-routing-and-cascades">3. Routing and cascades</h2>
+<h3 id="31-options-status-verified-2026-12-10">3.1 Options (status verified 2026-12-10)</h3>
+<table>
+<thead>
+<tr>
+<th>Router</th>
+<th>What it is</th>
+<th>Status / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effort-level routing</strong> (same model)</td>
+<td>Vary <code>effort</code> per route or per message; per-message effort via mid-conversation system message (beta)</td>
+<td>Cheapest to run. Keeps one cache namespace. <strong>Try this first</strong></td>
+</tr>
+<tr>
+<td><strong>Azure Foundry model router</strong></td>
+<td>Deployable router (version <code>2025-11-18</code>) choosing among 45 models (OpenAI, Claude, DeepSeek, xAI, Fireworks-hosted, MAI) as of 2026-11-18</td>
+<td>Nov 2026 added: <code>model: "auto"</code> with no deployment (preview); Messages API (preview) routing among <em>your deployed</em> Claude models; per-request routing controls; adaptive session affinity that keeps a conversation on a model while its cache is warm; cost-vs-baseline Monitor tab (<a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/whats-new-model-router">what's new</a>). Claude models must be deployed in your resource first</td>
+</tr>
+<tr>
+<td><strong>OpenRouter Auto</strong> (<code>openrouter/auto</code>)</td>
+<td>Per-request model choice that also adjusts reasoning effort; billed at the chosen model's price</td>
+<td>Docs say it is powered by Not Diamond. <code>openrouter/auto-code</code> launched for coding; <code>openrouter/auto-beta</code> is task-aware (<a href="https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/">announcement</a>, <a href="https://openrouter.ai/openrouter/auto">model page</a>)</td>
+</tr>
+<tr>
+<td><strong>Not Diamond</strong></td>
+<td>Commercial learned router; base router or custom router trained on your eval data; sits behind your gateway</td>
+<td>Active (<a href="https://notdiamond.ai/">site</a>). Pricing claims vary by source (unverified). Learned routers need retraining to add a new model</td>
+</tr>
+<tr>
+<td><strong>Martian</strong></td>
+<td>Early model-router company; now offers router + gateway (200+ models)</td>
+<td>Homepage now presents Martian as an interpretability research lab (<a href="https://withmartian.com/">withmartian.com</a>). Router product status (unverified)</td>
+</tr>
+<tr>
+<td><strong>RouteLLM</strong> (LMSYS)</td>
+<td>Open-source framework, routers trained on preference data (strong/weak pair)</td>
+<td>Apache-2.0, paper <a href="https://arxiv.org/abs/2406.18665">2406.18665</a>. Repo low-activity (<a href="https://github.com/lm-sys/RouteLLM">GitHub</a>). Good for research baselines, not a product</td>
+</tr>
+<tr>
+<td><strong>Bedrock Intelligent Prompt Routing</strong></td>
+<td>Routes between two models of one family</td>
+<td>GA 2025-04; English-optimised; current model list not confirmed for 2026 (<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html">docs</a>)</td>
+</tr>
+<tr>
+<td><strong>RouterArena</strong></td>
+<td>Open benchmark for routers</td>
+<td><a href="https://github.com/RouteWorks/RouterArena">GitHub</a>. Use it to sanity-check vendor claims</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-effort-routing-vs-model-switching">3.2 Effort routing vs model switching</h3>
+<table>
+<thead>
+<tr>
+<th>Prefer <strong>effort routing</strong> when</th>
+<th>Prefer <strong>model switching</strong> when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long multi-turn conversations (cache reuse dominates cost)</td>
+<td>Stateless, single-shot calls (classification, extraction)</td>
+</tr>
+<tr>
+<td>Quality gap between tiers is small at low effort</td>
+<td>Order-of-magnitude price gap matters at volume (Haiku 5.5 is 40× cheaper than Opus 5.5 on input)</td>
+</tr>
+<tr>
+<td>You need one place to tune prompts</td>
+<td>Workload needs a capability one model lacks (realtime audio, embeddings)</td>
+</tr>
+<tr>
+<td>Thinking-block continuity matters (blocks are tied to model and conversation)</td>
+<td>Different trust boundary or residency for a sub-task</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cascade (try cheap model, escalate on low confidence):</strong> only worth it if (a) escalation is rare (&lt;20%), (b) you have a reliable confidence or verification signal, and (c) the escalation pays a fresh cache-write penalty only on a short prefix. Measure <em>cost per completed task including escalations</em> against "strong model at low effort".</p>
+<h3 id="33-advisor-executor-pattern">3.3 Advisor / executor pattern</h3>
+<ul>
+<li>Claude API tool <code>advisor_20260301</code> (beta header <code>advisor-tool-2026-03-01</code>). A cheaper <strong>executor</strong> (top-level <code>model</code>) runs the loop and consults a stronger <strong>advisor</strong> mid-generation. The advisor sees the full transcript, never calls tools and never writes user-facing output (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">docs</a>, <a href="https://claude.com/blog/the-advisor-strategy">blog, 2026-04-09</a>).</li>
+<li>Anthropic-reported results: Sonnet + Opus advisor scored +2.7 pp on SWE-bench Multilingual at −11.9% cost per task vs Sonnet alone. Haiku + Opus advisor scored 41.2% vs 19.7% solo on BrowseComp. These are vendor results; replicate them on your own set.</li>
+<li>Pairing rules: the advisor must be at least as capable as the executor. A Sonnet 5.5 executor accepts only certain advisors (not Opus 4.8/4.7 or Sonnet 5). A Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2.</li>
+<li><strong>Platform caveat:</strong> Claude API and Claude Platform on AWS only. <strong>Not on Foundry, Bedrock or Vertex.</strong> LiteLLM documents a client-side emulation (<a href="https://docs.litellm.ai/docs/completion/anthropic_advisor_tool">LiteLLM</a>).</li>
+<li>It's the inverse of orchestrator→workers: use it when the work is one coherent loop that only occasionally needs judgement, not when it decomposes cleanly.</li>
+</ul>
+<hr />
+<h2 id="4-gateways-for-multi-provider-access">4. Gateways for multi-provider access</h2>
+<table>
+<thead>
+<tr>
+<th>Gateway</th>
+<th>Type</th>
+<th>Strengths</th>
+<th>Cautions (verified 2026-12-10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Foundry</strong></td>
+<td>Cloud platform + model catalog + model router + AI Gateway (APIM)</td>
+<td>Entra ID, Private Link, Azure billing and quotas; OpenAI, Claude, DeepSeek, xAI, Mistral, Llama in one resource</td>
+<td>Claude "Hosted on Azure" feature gaps (§1a); preview features have no SLA</td>
+</tr>
+<tr>
+<td><strong>Amazon Bedrock</strong></td>
+<td>Cloud platform</td>
+<td>EU geo profiles, Guardrails, own batch</td>
+<td>Partner-set Claude deprecation dates; advisor and Anthropic Batches not available</td>
+</tr>
+<tr>
+<td><strong>LiteLLM</strong></td>
+<td>OSS proxy/SDK (self-host)</td>
+<td>Broadest provider coverage, budgets, keys, fallbacks; maintains a <a href="https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json">model price JSON</a></td>
+<td><strong>Two PyPI supply-chain compromises in 2026:</strong> 1.82.7/1.82.8 on 2026-03-24 (<a href="https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm">Snyk</a>) and 1.107.0 on 2026-10-21 (<a href="https://bleepingcomputer.com/news/security/litellm-release-pipeline-hacked-to-distribute-info-stealer-malware">BleepingComputer</a>). Pin hashes, mirror internally, prefer signed images</td>
+</tr>
+<tr>
+<td><strong>OpenRouter</strong></td>
+<td>Hosted marketplace/router</td>
+<td>1 key for hundreds of models, provider failover, Auto router, public usage rankings</td>
+<td>Third party in the data path; check provider-level data policies and ZDR routing options</td>
+</tr>
+<tr>
+<td><strong>Portkey</strong></td>
+<td>Gateway + MCP gateway</td>
+<td>Core gateway fully open-sourced 2026-03-24 (<a href="https://www.globenewswire.com/news-release/2026/03/24/3261574/0/en/Portkey-s-Gateway-is-Now-Fully-Open-Source-Processing-over-1-Trillion-Tokens-Every-Day.html">GlobeNewswire</a>)</td>
+<td>Acquired by Palo Alto Networks (closed 2026-05-29, reported); now branded Prisma AIRS AI Gateway (<a href="https://portkey.ai/docs/changelog">docs</a>). OSS roadmap after the acquisition unclear</td>
+</tr>
+<tr>
+<td><strong>Vercel AI Gateway</strong></td>
+<td>Hosted gateway</td>
+<td>Zero token markup including BYOK (<a href="https://vercel.com/docs/ai-gateway/pricing">pricing</a>)</td>
+<td>Fee for "BYOK without fallback"; budgets exclude BYOK spend</td>
+</tr>
+<tr>
+<td><strong>Cloudflare AI Gateway</strong></td>
+<td>Edge gateway</td>
+<td>Caching, rate limiting, logging, Dynamic Routing, Unified Billing (<a href="https://developers.cloudflare.com/ai-gateway/">docs</a>)</td>
+<td>5% fee on Unified Billing credit purchases (<a href="https://developers.cloudflare.com/ai-gateway/features/unified-billing/">Unified Billing</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb for this org:</strong> use Foundry as the governed default for Azure-native, residency-sensitive traffic. Use the Claude API directly (or Claude Platform on AWS) for routes that need advisor, Batches, Skills, code execution or server-side fallbacks. Put a thin internal abstraction (or a self-hosted gateway, version-pinned) in front so you can move a route between them without touching app code.</p>
+<hr />
+<h2 id="5-role-based-model-assignment-in-agent-systems">5. Role-based model assignment in agent systems</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What matters most</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orchestrator / planner</strong></td>
+<td>Planning, tool selection, long-horizon coherence, instruction-following</td>
+<td>Strongest model you can afford at <code>high</code>/<code>xhigh</code>. Few calls, high leverage</td>
+</tr>
+<tr>
+<td><strong>Sub-agent workers</strong></td>
+<td>Throughput, cost, narrow competence</td>
+<td>Cheaper tier, or the same model at <code>low</code> effort. Give the full task spec up front. Reading-heavy work → Haiku; judgement-heavy work → Sonnet</td>
+</tr>
+<tr>
+<td><strong>LLM judge</strong></td>
+<td>Agreement with humans, low bias, stability</td>
+<td>Cross-family panel for cross-vendor comparisons. Pinned IDs. Calibrated</td>
+</tr>
+<tr>
+<td><strong>Persona simulator</strong></td>
+<td>Realism, staying in character, <em>not</em> being overly cooperative</td>
+<td>Different family or tier from the agent under test, to avoid shared blind spots (see <a href="../agent-personas/index.html">../agent-personas/README.md</a>)</td>
+</tr>
+<tr>
+<td><strong>Summariser / compactor</strong></td>
+<td>Faithfulness, cost</td>
+<td>Haiku 5.5, or server-side compaction (beta <code>compact-2026-01-12</code>) on the working model</td>
+</tr>
+<tr>
+<td><strong>Classifier / guardrail</strong></td>
+<td>Latency, cost, recall on bad cases</td>
+<td>Haiku 5.5 at <code>low</code> effort with structured output, plus platform guardrails (Azure AI Content Safety, Bedrock Guardrails)</td>
+</tr>
+<tr>
+<td><strong>Embeddings / rerank</strong></td>
+<td>Retrieval quality on your corpus, price per M tokens</td>
+<td>Not Claude (Anthropic has no embeddings model). Options: Voyage, Cohere Embed/Rerank (on Foundry and Bedrock), Azure OpenAI embeddings, open models (Qwen3-Embedding etc.). Vendor MTEB numbers are patchy, so test on your own data</td>
+</tr>
+<tr>
+<td><strong>Voice: STT / TTS / realtime</strong></td>
+<td>TTFT, barge-in, naturalness, telephony integration</td>
+<td>No first-party Anthropic speech API found as of 2026-12-10; Claude voice mode in the apps uses a cascaded pipeline (unverified). Options: (a) <strong>cascaded</strong> STT → Claude (Haiku/Sonnet 5.5, low effort, streaming) → TTS, using Azure Speech; (b) <strong>speech-to-speech</strong> with OpenAI <code>gpt-realtime-2</code> (2026-05-07, <a href="https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/">OpenAI</a>) or Azure <strong>Voice Live</strong> API (GA; GPT-Realtime family plus BYO Foundry models, <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live">docs</a>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-open-weight-vs-api-when-self-hosting-pays-off">6. Open-weight vs API: when self-hosting pays off</h2>
+<p>Self-host (vLLM / SGLang / Ollama on Azure GPU or on-prem) when one or more of these holds:
+1. <strong>Hard data boundary:</strong> air-gapped, on-prem, or a sovereignty rule that no API region satisfies.
+2. <strong>Very high, steady volume on a narrow task</strong> (classification, extraction, embeddings) where a small fine-tuned or distilled model matches quality. GPU utilisation above ~50% around the clock is the usual break-even heuristic (unverified; model your own TCO).
+3. <strong>Latency or locality</strong> at the edge, or a need for deterministic version pinning beyond vendor deprecation windows.
+4. <strong>Customisation</strong> beyond what APIs allow (full fine-tunes, custom decoding, logit access).</p>
+<p>Stay on API when traffic is spiky, tasks are open-ended or agentic (frontier gap is largest there), or you lack MLOps capacity. Hidden self-hosting costs: GPU reservations, autoscaling, eval and red-teaming each new checkpoint, security patching (see LiteLLM above), and licence review. A middle path is open weights served by a managed host (Foundry "models sold by Azure", Bedrock, Fireworks, Together) with the cloud's data terms.</p>
+<hr />
+<h2 id="7-default-picks-by-role-claude-first">7. Default picks by role (Claude-first)</h2>
+<p>Starting defaults to <em>measure against</em>, not conclusions. Re-check monthly against <a href="landscape.html">landscape.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Default tier (effort)</th>
+<th>Why</th>
+<th>Reach for another provider when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2B orchestrator</td>
+<td><strong>Opus 5.5</strong> (<code>high</code>; <code>xhigh</code> for long-horizon)</td>
+<td>Default flagship, 20% cheaper than Opus 5, 1M context, available Hosted on Azure</td>
+<td>Fable 5.2 for the hardest long-horizon work, if 30-day retention is acceptable (not ZDR)</td>
+</tr>
+<tr>
+<td>Sub-agent worker (judgement)</td>
+<td><strong>Sonnet 5.5</strong> (<code>medium</code>) or Opus 5.5 at <code>low</code></td>
+<td>Measure both: one model at low effort keeps a single cache namespace</td>
+<td>Cost-optimised open model via Foundry for very high-volume narrow tasks</td>
+</tr>
+<tr>
+<td>Sub-agent worker (reading, extraction)</td>
+<td><strong>Haiku 5.5</strong> (<code>low</code>/<code>medium</code>)</td>
+<td>$0.10/$0.50; structured output</td>
+<td>Batch jobs not needing Azure → Claude API Batches (50% off; not on Foundry)</td>
+</tr>
+<tr>
+<td>Single-loop agent needing occasional depth</td>
+<td><strong>Sonnet 5.5 executor + Opus 5.5 advisor</strong></td>
+<td>Near-Opus quality at Sonnet-like cost (vendor-reported)</td>
+<td>Not available on Foundry: use plain Opus 5.5 at lower effort there</td>
+</tr>
+<tr>
+<td>CX chat agent (customer-facing)</td>
+<td><strong>Sonnet 5.5</strong> (<code>low</code>/<code>medium</code>) or Haiku 5.5 for simple FAQ flows</td>
+<td>TTFT and cost at volume; prompt caching on a long stable system prompt</td>
+<td>Measure the refusal false-positive rate on your domain</td>
+</tr>
+<tr>
+<td>Voice agent (realtime)</td>
+<td>Cascaded: Azure STT → <strong>Haiku 5.5 / Sonnet 5.5</strong> (<code>low</code>, streaming) → Azure TTS</td>
+<td>Keeps Claude policy logic and tools in one place</td>
+<td>Natural barge-in and lowest latency → <code>gpt-realtime-2</code> via Azure Voice Live / OpenAI Realtime</td>
+</tr>
+<tr>
+<td>LLM judge</td>
+<td><strong>Opus 5.5</strong> (<code>medium</code>) + one non-Claude judge (GPT or Gemini family)</td>
+<td>Cross-family panel limits self-preference</td>
+<td>Always when the comparison includes Claude vs others</td>
+</tr>
+<tr>
+<td>Persona simulator</td>
+<td><strong>Sonnet 5.5</strong>, or a non-Claude model when testing a Claude agent</td>
+<td>Diversity reduces shared blind spots</td>
+<td>Many cheap personas → Haiku 5.5 or an open model</td>
+</tr>
+<tr>
+<td>Summariser / compactor</td>
+<td><strong>Haiku 5.5</strong>, or server-side compaction</td>
+<td>Cheap and faithful enough; verify on long transcripts</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Classifier / guardrail</td>
+<td><strong>Haiku 5.5</strong> (<code>low</code>) + Azure AI Content Safety</td>
+<td>Latency and cost</td>
+<td>On-prem or ultra-high QPS → small fine-tuned open model</td>
+</tr>
+<tr>
+<td>Embeddings / rerank</td>
+<td><strong>Not Claude:</strong> Azure OpenAI embeddings or Cohere on Foundry; Voyage on 1P</td>
+<td>Azure-native data path</td>
+<td>Cheapest bulk → self-hosted open embedding model</td>
+</tr>
+<tr>
+<td>On-prem / sovereign</td>
+<td>Open weights (Qwen, DeepSeek, Mistral, Llama, gpt-oss families) on vLLM</td>
+<td>Only option inside the boundary</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-decision-checklist">8. Decision checklist</h2>
+<ul>
+<li>[ ] Route defined (input distribution, SLA, residency class, risk tier).</li>
+<li>[ ] Golden set ≥200 items for this route, human-labelled, with a frozen test split.</li>
+<li>[ ] Shortlist (≤5) from landscape.md, filtered by <strong>platform + feature availability</strong> (Foundry Hosted on Azure vs Anthropic, advisor, Batches) and <strong>residency/ZDR</strong>.</li>
+<li>[ ] Effort sweep run on the strongest candidate <em>before</em> building any cascade.</li>
+<li>[ ] Cost per <strong>passed</strong> item and p95 latency computed, including thinking tokens, cache writes and retries.</li>
+<li>[ ] Judge is cross-family or human-calibrated; position swap applied; 3 repeats.</li>
+<li>[ ] Significance: paired test, CI on the difference, minimum practical difference met.</li>
+<li>[ ] Refusal false-positive rate measured on real domain traffic; fallback path implemented (server-side or client-side).</li>
+<li>[ ] Rate limits confirmed at the target tier and platform; 429 strategy tested.</li>
+<li>[ ] Retirement date noted; calendar reminder 90 days before; eval re-run scheduled on every new model release.</li>
+<li>[ ] Gateway or abstraction lets you swap the model for this route by config.</li>
+</ul>
+<h2 id="9-anti-patterns">9. Anti-patterns</h2>
+<ol>
+<li><strong>Leaderboard shopping:</strong> picking the #1 Arena or SWE-bench Verified model without a task eval. Benchmarks saturate and leak.</li>
+<li><strong>Per-request cost thinking:</strong> choosing the cheapest $/MTok and ignoring extra turns, retries, escalations and lost cache hits.</li>
+<li><strong>Premature cascades:</strong> three-model cascades that forfeit caching and add failure modes, built before testing "one strong model at low effort".</li>
+<li><strong>Same-family judging:</strong> Claude judging Claude-vs-GPT comparisons, or a persona simulator from the same model as the agent under test.</li>
+<li><strong>Ignoring platform feature gaps:</strong> designing around advisor, Batches, Skills or code execution, then deploying to Foundry Hosted on Azure, where they return 400.</li>
+<li><strong>Assuming "Azure" means EU residency:</strong> Claude on Foundry offers Global and US Data Zone only.</li>
+<li><strong>Pinning forever:</strong> treating a model ID as permanent. Retirements come with about 60 days' notice, and partners set different dates.</li>
+<li><strong>Single-run evals:</strong> with no sampling controls, one run is noise.</li>
+<li><strong>Unpinned gateway dependencies:</strong> pulling <code>latest</code> LiteLLM or other proxies into the data path (two compromises in 2026).</li>
+<li><strong>Over-prescriptive legacy prompts:</strong> carrying old prompts onto new tiers. Recent Claude models do better with fewer rules; re-tune on migration.</li>
+</ol></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

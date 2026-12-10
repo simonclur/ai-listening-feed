@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent frameworks · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="agent-frameworks">Agent frameworks</h1>
+<p>Last updated: 2026-12-10</p>
+<p>These are the frameworks, SDKs, managed platforms and protocols used to build agentic LLM applications, and how to choose between them. </p>
+<h2 id="tldr">TL;DR</h2>
+<ol>
+<li><strong>The architecture consensus has settled.</strong> Start with one agent and good tools, then add a workflow, and use multi-agent only when evals show one agent's context can't cope. The default multi-agent shape is <strong>an orchestrator calling specialists as tools, with one agent doing all the writing</strong>. Specialists read, research and review; one agent owns the conversation and any actions with side effects (Anthropic, OpenAI and Cognition agree).</li>
+<li><strong>Vendor-made SDKs now lead.</strong> These are the Claude Agent SDK and Managed Agents, the OpenAI Agents SDK, Google ADK 2.x, Microsoft Agent Framework (MAF) and AWS Strands. Each is tuned for its own vendor's models and cloud.</li>
+<li><strong>Microsoft's stack:</strong><ul>
+<li>Microsoft Agent Framework has been GA since 2026-04 and replaces AutoGen (repo archived) and Semantic Kernel.</li>
+<li>It has a reported Claude Agent SDK connector and runs as Foundry hosted agents.</li>
+<li>It works with Entra Agent ID, Agent 365 and API Management, which can govern MCP and A2A traffic.</li>
+</ul>
+</li>
+<li><strong>Claude Managed Agents expanded fast between September and December:</strong><ul>
+<li>multi-agent workflows (Oct 9)</li>
+<li>a self-hosted option (Nov 12)</li>
+<li>availability on Bedrock (Dec 1)</li>
+<li>Terraform support (Dec 3)</li>
+<li>OAuth access to protected MCP servers (Dec 8)</li>
+</ul>
+</li>
+<li><strong>OpenAI shut down Agent Builder, hosted Evals and the Assistants API in 2026.</strong> The Agents SDK is now OpenAI's route, with a v1.0 rewrite in alpha.</li>
+<li><strong>Copilot Studio is now a real option for customer service.</strong><ul>
+<li>A Customer Conversation harness (preview, Oct).</li>
+<li>MCP and A2A connections.</li>
+<li>Memory, GA in Nov.
+   It's worth evaluating against a custom build for contact-centre CX.</li>
+</ul>
+</li>
+<li><strong>MCP spec 2026-07-28 removed server sessions</strong>, so remote MCP servers can sit behind ordinary load balancers. Enterprise auth is now stable (IdP-provisioned access and Client ID Metadata Documents). Spec releases now come every March and September.</li>
+<li><strong>MCP, A2A 1.0, Agent Skills and AGENTS.md are all governed by the Agentic AI Foundation (Linux Foundation).</strong> Standardise tools on MCP and agent-to-agent links on A2A.</li>
+<li><strong>Durable execution is becoming standard.</strong> Temporal's integrations went GA on 2026-10-30 for most SDKs, but <strong>not</strong> the Claude Agent SDK. LangGraph and MAF have built-in checkpoints. Use durable execution for flows that last days or wait for human approval.</li>
+<li><strong>The OpenTelemetry conventions for AI tracing (GenAI spans) are still marked "Development"</strong> (first standalone release v0.1.0, 2026-11-21). Use them anyway: instrument from day one and build evals from production traces.</li>
+</ol>
+<h2 id="mental-model">Mental model</h2>
+<p>There are four layers. Pick each one separately:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it decides</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Harness / framework</strong></td>
+<td>The agent loop, multi-agent shape, context management, human-in-the-loop hooks</td>
+<td>Claude Agent SDK, MAF, LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra</td>
+</tr>
+<tr>
+<td><strong>Runtime / hosting</strong></td>
+<td>Where the loop runs, sandboxes, scaling, identity</td>
+<td>Claude Managed Agents, Foundry Agent Service, Bedrock AgentCore, AKS/Container Apps</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Surviving crashes and waits of days, exactly-once side effects</td>
+<td>Temporal, framework checkpointers, Restate, DBOS</td>
+</tr>
+<tr>
+<td><strong>Protocols</strong></td>
+<td>Portability across all of the above</td>
+<td>MCP (tools), A2A (agent↔agent), AG-UI / M365 activity (UI), OTel (traces)</td>
+</tr>
+</tbody>
+</table>
+<p>Lock-in is mostly at the runtime and identity layers. Keeping tools on MCP, agent-to-agent links on A2A, and tracing on OTel keeps the harness replaceable.</p>
+<h2 id="what-id-pick-for-what">What I'd pick for what</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Pick</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude-native orchestrator + specialists</td>
+<td><strong>Claude Agent SDK</strong> (self-hosted) or <strong>Claude Managed Agents</strong> (hosted, long-running)</td>
+<td>Best harness for Claude: subagents, skills, hooks, permissions, compaction, MCP</td>
+</tr>
+<tr>
+<td>.NET services, Teams/M365 distribution, Entra-governed</td>
+<td><strong>Microsoft Agent Framework</strong> on Foundry hosted agents, with Claude via its connector</td>
+<td>Identity, hosting and governance come with the Azure contract</td>
+</tr>
+<tr>
+<td>Model-neutral graph with strong checkpoints and human-in-the-loop</td>
+<td><strong>LangGraph</strong></td>
+<td>Most mature interrupt/resume and checkpointing</td>
+</tr>
+<tr>
+<td>Business-owned M365 agents and contact-centre CX pilots</td>
+<td><strong>Copilot Studio</strong> (Customer Conversation harness)</td>
+<td>Fast, Teams-native, and connects to pro-code agents over A2A</td>
+</tr>
+<tr>
+<td>TypeScript web product</td>
+<td><strong>Mastra</strong> or Vercel AI SDK</td>
+<td>Streaming UI, workflows, edge deployment</td>
+</tr>
+<tr>
+<td>Typed Python, minimal abstractions</td>
+<td><strong>Pydantic AI</strong></td>
+<td>Typed I/O, testability, Temporal/DBOS integrations</td>
+</tr>
+<tr>
+<td>Flows that last days or need approvals, outside Managed Agents</td>
+<td><strong>Temporal</strong> (or MAF/LangGraph checkpoints)</td>
+<td>Exactly-once tools and waits that survive deploys</td>
+</tr>
+<tr>
+<td>Quick role-based prototypes</td>
+<td>CrewAI</td>
+<td>Speed, not production CX latency</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Claude Agent SDK vs MAF, with Claude through the connector: which gives the better mix of Entra identity, Teams presence and Claude-native features (skills, compaction, advisor)?</li>
+<li>When will Claude's SDKs support A2A natively? Until then, which adapter should connect to Copilot Studio and Foundry agents?</li>
+<li>Will Temporal add a Claude Agent SDK integration, or is Managed Agents' self-hosted option enough durability for Claude-based agents?</li>
+<li>Copilot Studio's Customer Conversation harness vs a custom build for CX: where does it stop being flexible enough?</li>
+<li>The MAF repo shows only 268 stars against 2.7k forks. Is that a data glitch or a migration? Check before relying on community size.</li>
+</ul>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="landscape.html">landscape.md</a></td>
+<td>About 30 tool profiles (vendor SDKs, open-source frameworks, managed platforms, durable infra and sandboxes), a comparison matrix, status changes in 2025–26, and notes for an M365 + Claude setup</td>
+</tr>
+<tr>
+<td><a href="practices.html">practices.md</a></td>
+<td>Architecture playbook: ten rules, core patterns, context and memory, tool design, human-in-the-loop, durability, identity, cost, observability, build vs buy, decision guide and scoring sheet, anti-patterns</td>
+</tr>
+<tr>
+<td><a href="protocols-and-infra.html">protocols-and-infra.md</a></td>
+<td>MCP, A2A, agent-to-UI protocols, agent payments, OTel GenAI, sandboxes, AI gateways, agent identity standards</td>
+</tr>
+<tr>
+<td><a href="sources.html">sources.md</a></td>
+<td>Monthly watchlist: release feeds for every major framework, blogs, podcasts, people, arXiv queries, communities, creative signals (star velocity, downloads, MCP registry growth)</td>
+</tr>
+<tr>
+<td><a href="updates/index.html">updates/</a></td>
+<td>Monthly "what's new" (<a href="updates/2026-12.html">2026-12</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Related: <a href="../llm-selection/index.html">llm-selection</a> (which model for each agent role), <a href="../eval-frameworks/index.html">eval-frameworks</a> (testing agents), <a href="../agent-personas/index.html">agent-personas</a> (simulated users for multi-turn tests).</p>
+<h2 id="latest">Latest</h2></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

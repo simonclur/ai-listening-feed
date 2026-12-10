@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agentic AI Personas: LLM agents that play a consistent actor · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="persona-design.html">Persona design</a></li><li><a class="" href="research.html">Research</a></li><li><a class="" href="simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="agentic-ai-personas-llm-agents-that-play-a-consistent-actor">Agentic AI Personas: LLM agents that play a consistent actor</h1>
+<p>Last updated: 2026-12-10</p>
+<p>Scope: how to design, generate, run, and validate LLM agents that play a specific, consistent profile of actor (customer type, caller, adversary) to drive interactions with conversational applications (chat and voice). It also covers persona design for the assistant side. Sibling topic: ../eval-frameworks/.</p>
+<h2 id="tldr-for-a-practitioner">TL;DR (for a practitioner)</h2>
+<ol>
+<li><strong>The simulated user is part of your measuring instrument.</strong> If you swap only the user simulator, mean task reward on a fixed agent moves by about 15 points (<a href="https://arxiv.org/abs/2609.38043">UserProxyBench, 2609.38043</a>). Version, pin, and validate the simulator the way you treat the agent.</li>
+<li><strong>Default LLM simulators are too easy on your agent.</strong> They are too cooperative, uniform, quick to volunteer information, and they never walk away. That inflates success above human baselines (<a href="https://arxiv.org/abs/2603.11245">Sim2Real gap, 2603.11245</a>; <a href="https://arxiv.org/abs/2606.20708">disengagement deficit, 2606.20708</a>).</li>
+<li><strong>Better assistants make worse users.</strong> Assistant post-training leaks helpfulness into the simulator. Counter this with explicit anti-helpfulness rules, hidden information, a walk-away option, or purpose-built user models such as <a href="https://huggingface.co/microsoft/UserLM-8b">UserLM-8b</a> (<a href="https://arxiv.org/abs/2510.06552">Flipping the Dialogue, 2510.06552</a>).</li>
+<li><strong>Personas need structure, not adjectives.</strong> Prompts like "angry customer" produce near-identical conversations. Use explicit trait dimensions with levels, measurable style rates, and hidden facts that are revealed only when asked (<a href="https://arxiv.org/abs/2609.08592">2609.08592</a>; <a href="https://arxiv.org/abs/2610.10988">2610.10988</a>).</li>
+<li><strong>Ground personas in real traffic.</strong> Build them from recurring call or chat patterns, not raw transcripts, with PII removed (<a href="https://hamming.ai/resources/voice-agent-test-personas-support-calls-template">Hamming template</a>). Calibrate them so that simulated success and failure rates match real users (<a href="https://arxiv.org/abs/2610.02460">CUE, 2610.02460</a>).</li>
+<li><strong>Keep the persona (who), scenario (what), fixtures (world state), and assertions (pass/fail) separate.</strong> Every serious framework now does this: Vapi, Coval, AgentCore, ADK, DeepEval, and LangWatch.</li>
+<li><strong>Personas drift over long conversations.</strong> Fidelity decays across 100+ turns, and the model reverts toward its default assistant behaviour (<a href="https://arxiv.org/abs/2512.12775">2512.12775</a>; <a href="https://arxiv.org/abs/2601.10387">Assistant Axis, 2601.10387</a>). Use per-turn reminders, short-horizon goals, and drift checks.</li>
+<li><strong>Voice adds its own dimensions.</strong> Accent, pace, barge-in, background noise, disfluencies, name-order conventions, and language packs all matter. τ-bench 2.0 (Oct 2026) ships localized caller personas in 6 languages, and some languages drop up to 14.7 points against English (<a href="https://arxiv.org/abs/2609.35820">τ-Multilingual, 2609.35820</a>).</li>
+<li><strong>Adversarial personas matter more than you expect.</strong> Optimized "non-cooperative but goal-preserving" users cut τ-bench pass^4 by up to 69% (<a href="https://arxiv.org/abs/2610.35426">StressSim, 2610.35426</a>). Behavioural trait steering (impatience, incoherence) degrades agents by 2–30% (<a href="https://arxiv.org/abs/2510.04491">TraitBasis, 2510.04491</a>).</li>
+<li><strong>Validate before you trust.</strong> Validate at three levels: population-level distributions, trace-level fidelity, and spec adherence (did the simulator follow its own persona?). Add a small human believability check (<a href="https://arxiv.org/abs/2611.24892">2611.24892</a>).</li>
+</ol>
+<h2 id="mental-model">Mental model</h2>
+<p>A persona is more than a role prompt. It is a small, testable spec with eight parts:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it pins down</th>
+<th>Failure if missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identity</strong></td>
+<td>Demographics, segment, account tier, locale, accessibility needs</td>
+<td>Generic "average user"</td>
+</tr>
+<tr>
+<td><strong>Goals</strong></td>
+<td>Primary task, secondary goals, acceptable outcomes, deal-breakers</td>
+<td>Wandering or instantly satisfied users</td>
+</tr>
+<tr>
+<td><strong>Knowledge state</strong></td>
+<td>What they know (order ID, policy awareness, tech literacy) and what they don't know</td>
+<td>Omniscient users who never get confused</td>
+</tr>
+<tr>
+<td><strong>Behavioural traits</strong></td>
+<td>Patience, cooperativeness, verbosity, persistence, tendency to change their mind, trust</td>
+<td>Uniformly polite, cooperative users</td>
+</tr>
+<tr>
+<td><strong>Linguistic style</strong></td>
+<td>Register, length, typos, slang, code-switching; for voice: disfluencies, pace, barge-in</td>
+<td>Assistant-like, well-formatted prose</td>
+</tr>
+<tr>
+<td><strong>Emotional state and arc</strong></td>
+<td>Starting emotion, triggers, how it escalates or de-escalates</td>
+<td>Static mood, no frustration</td>
+</tr>
+<tr>
+<td><strong>Constraints and hidden info</strong></td>
+<td>Facts revealed only when asked, things they refuse to share, true intent behind a stated intent</td>
+<td>Info dumping in turn 1, which inflates success</td>
+</tr>
+<tr>
+<td><strong>Stopping conditions</strong></td>
+<td>Success, give-up after N failures, escalation request, hang-up, turn cap</td>
+<td>Endless loops, or never walking away</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>scenario</strong> (task plus world fixtures) and <strong>assertions</strong> (what the agent must or must not do) sit alongside the persona. Keep them as separate objects so one persona can run against many scenarios, and one scenario against many personas.</p>
+<h2 id="main-use-cases">Main use cases</h2>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>What personas give you</th>
+<th>Key risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-release regression testing</strong> (chat and voice)</td>
+<td>Repeatable multi-turn tests in CI; persona × scenario matrix</td>
+<td>Simulator too easy; flaky results from non-determinism</td>
+</tr>
+<tr>
+<td><strong>Evaluation at scale and benchmarking</strong></td>
+<td>Comparing agent and model versions, as in τ-bench</td>
+<td>Comparisons are invalid if the simulator version changes</td>
+</tr>
+<tr>
+<td><strong>Synthetic conversation generation</strong> (training and finetuning data, intent classifier data, cold start)</td>
+<td>Volume and coverage of long-tail intents</td>
+<td>Homogeneous, unrealistic data; model collapse</td>
+</tr>
+<tr>
+<td><strong>Red-teaming with adversarial personas</strong></td>
+<td>Jailbreaks, social engineering, policy evasion, abusive callers</td>
+<td>Goal drift: the attacker forgets the real task</td>
+</tr>
+<tr>
+<td><strong>Production replay and monitoring</strong></td>
+<td>Turning failed production calls into new personas or scenarios</td>
+<td>PII leakage; overfitting to past failures</td>
+</tr>
+<tr>
+<td><strong>Assistant-side persona design</strong></td>
+<td>Brand voice, consistent character, resistance to drift</td>
+<td>Persona drift under emotional or meta conversations; sycophancy</td>
+</tr>
+<tr>
+<td><strong>Market and UX research</strong> (virtual focus groups)</td>
+<td>Quick directional reactions (TinyTroupe-style)</td>
+<td>Overstated fidelity; not a substitute for real users</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-id-do">What I'd do</h2>
+<ol>
+<li><strong>Start with what you already have.</strong> If you are on Vapi, Retell, or ElevenLabs, use their native simulations for smoke tests. For code-level CI, add one OSS harness: <a href="https://github.com/langwatch/scenario">LangWatch Scenario</a> (Python/TS/Go, pytest/vitest), <a href="https://deepeval.com/docs/conversation-simulator">DeepEval ConversationSimulator</a>, or <a href="https://github.com/langchain-ai/openevals">openevals</a> if you use LangSmith. See <a href="simulation-frameworks.html">simulation-frameworks.md</a>.</li>
+<li><strong>Write personas in YAML, versioned in git</strong>, using the schema in <a href="persona-design.html">persona-design.md</a>. Keep persona, scenario, fixtures, and assertions separate.</li>
+<li><strong>Mine 15–30 core personas from real transcripts.</strong> Cluster intents × behaviours, strip PII, and keep the behavioural pattern. Then sample combinatorially across trait levels for coverage. Mark a small "blocking" set for CI and a larger nightly set.</li>
+<li><strong>Harden the simulator against helpfulness.</strong> Use explicit rules: "never volunteer info not asked for", "you may give up and leave", "short messages, no lists". Keep hidden facts in a separate block. Use per-turn reminders and moderate temperature (about 0.7–1.0) on the user side, with a low temperature on the judge.</li>
+<li><strong>Pin the simulator model</strong> and treat changes to it as breaking changes. Re-baseline the scores when it changes.</li>
+<li><strong>Calibrate quarterly.</strong> Compare simulated against real distributions: turn count, message length, escalation and abandonment rate, and success rate per intent. Have 2 people rate 30–50 sampled transcripts for believability. Track the simulator's own spec violations, such as premature disclosure.</li>
+<li><strong>Add an adversarial tier.</strong> Run <a href="https://github.com/microsoft/PyRIT">PyRIT</a> or promptfoo red-team strategies for jailbreaks. Add goal-preserving "difficult customer" personas (non-cooperative, mind-changing, partial info) for robustness, since these break agents far more than jailbreaks do in CX.</li>
+<li><strong>For voice, test the audio layer separately.</strong> Run the text simulation first (cheap), then voice runs with accent, noise, barge-in, and pace variants (Cekura, Coval, Hamming, Vapi voice mode, ADK <code>llm_audio</code>).</li>
+<li><strong>On the assistant side</strong>, write the assistant persona as a spec as well (voice, values, boundaries). Test it with drift-inducing personas: emotional disclosure, meta-questions about itself, role-play requests, long sessions.</li>
+</ol>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>How much fidelity is "enough"? The cost-fidelity frontier (<a href="https://arxiv.org/abs/2609.38043">2609.38043</a>) suggests choosing the cheapest simulator that meets a fidelity target, but there is no standard target yet.</li>
+<li>Should simulators be trained (UserLM, RL-tuned ProfileSim, PPol) or prompted? Trained simulators are more realistic but harder to steer to a specific persona.</li>
+<li>Outcome calibration: can simulated failure modes be made to match real users per task (<a href="https://arxiv.org/abs/2610.02460">CUE</a>)? This needs real labelled outcomes, which many teams lack.</li>
+<li>Voice realism: TTS personas still sound "too clean". Disfluency, overlapping speech, and line-quality modelling are immature.</li>
+<li>Multilingual personas: localization goes beyond translation (name order, honorifics, gendered self-reference), and per-language gaps are large.</li>
+<li>Regulatory and ethical limits on cloning real customers ("1:1 replicas") from production data.</li>
+<li>Whether activation-level steering (persona vectors, TraitBasis) will reach hosted APIs, or stay limited to open-weights models.</li>
+</ul>
+<h2 id="files-in-this-topic">Files in this topic</h2>
+<ul>
+<li><a href="persona-design.html">persona-design.md</a>: craft guide, YAML schema, prompting, population generation, validation, worked examples</li>
+<li><a href="simulation-frameworks.html">simulation-frameworks.md</a>: tools and frameworks, with a comparison table</li>
+<li><a href="research.html">research.md</a>: key academic findings and practical implications</li>
+<li><a href="sources.html">sources.md</a>: monthly monitoring watchlist (feeds, people, queries, creative signals)</li>
+<li><a href="updates/2026-12.html">updates/2026-12.md</a>: baseline "what's new", Sep–Dec 2026</li>
+</ul>
+<h2 id="latest">Latest</h2>
+<ul>
+<li><strong>Dec 2026</strong> — baseline covering Sep–Dec 2026: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
+</ul></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

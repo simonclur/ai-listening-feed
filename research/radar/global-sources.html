@@ -1,0 +1,872 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Global Sources Radar — cross-topic news for agentic LLM research · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Agentic AI Radar</a>
+<nav><a href="../index.html">Latest</a><a href="../index.html#topics">Topics</a><a href="../index.html#archive">Archive</a>
+<a href="../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../index.html">Latest</a> › Sources</div><article><h1 id="global-sources-radar-cross-topic-news-for-agentic-llm-research">Global Sources Radar — cross-topic news for agentic LLM research</h1>
+<p>Last updated: 2026-12-10</p>
+<p>Priority: ★★★ = check every monthly run · ★★ = check if time permits / skim headlines · ★ = occasional / backup.
+Verification: every URL marked ✅ returned HTTP 200 on 2026-12-10. For feeds, ✅ also means the response parsed as RSS/Atom (or JSON for APIs) with items dated Nov–Dec 2026, unless a note says otherwise. ⚠️ = the page is live but blocks automated fetches or is stale. The machine-readable subset is in <code>feeds.yaml</code>.</p>
+<p>Scanner tips:
+- Use a browser-like <code>User-Agent</code>. Several sites return 403 to bare curl.
+- Many docs hosts now redirect: <code>docs.claude.com</code> → <code>platform.claude.com/docs</code>, <code>platform.openai.com/docs</code> → <code>developers.openai.com/api/docs</code>, <code>ai.google.dev/gemini-api/docs</code> → <code>aistudio.google.com/docs</code>, <code>docs.x.ai</code> → <code>docs.grok.com</code>, <code>lmarena.ai</code> → <code>arena.ai</code>, <code>paperswithcode.com</code> → <code>huggingface.co/papers/trending</code>, <code>vellum.ai/llm-leaderboard</code> → <code>llmleaderboard.com</code>. Follow redirects.</p>
+<hr />
+<h2 id="1-llm-provider-announcements">1. LLM provider announcements</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Provider</th>
+<th>Best page(s)</th>
+<th>Feed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>Anthropic: news</strong></td>
+<td>https://www.anthropic.com/news ✅</td>
+<td>No official feed (<code>/rss.xml</code> returns 404). Community mirror, refreshed by a GitHub Action: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml ✅ (unofficial; may lag)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Anthropic: engineering blog</td>
+<td>https://www.anthropic.com/engineering ✅</td>
+<td>Unofficial mirror: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Anthropic: API/platform release notes</td>
+<td>https://platform.claude.com/docs/en/release-notes/overview ✅ (entries to Dec 9, 2026)</td>
+<td>No feed. Scrape the page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Anthropic: model deprecations</td>
+<td>https://platform.claude.com/docs/en/about-claude/model-deprecations ✅</td>
+<td>No feed. Diff the page monthly</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Anthropic: Claude Code releases</td>
+<td>https://github.com/anthropics/claude-code/releases</td>
+<td>https://github.com/anthropics/claude-code/releases.atom ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Anthropic: SDK releases</td>
+<td>—</td>
+<td>https://github.com/anthropics/anthropic-sdk-python/releases.atom ✅</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Anthropic: status/incidents</td>
+<td>https://status.claude.com</td>
+<td>https://status.claude.com/history.rss ✅ (status.anthropic.com redirects here)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Anthropic: research</td>
+<td>https://www.anthropic.com/research ✅</td>
+<td>No feed. Scrape the page</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>OpenAI: news/blog</strong></td>
+<td>https://openai.com/news/ ✅</td>
+<td>https://openai.com/news/rss.xml ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>OpenAI: API changelog</td>
+<td>https://developers.openai.com/api/docs/changelog ✅</td>
+<td>No feed. Scrape the page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OpenAI: deprecations</td>
+<td>https://developers.openai.com/api/docs/deprecations ✅</td>
+<td>No feed. Diff the page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>OpenAI: developer community announcements</td>
+<td>https://community.openai.com/c/announcements/6</td>
+<td>https://community.openai.com/c/announcements/6.rss ✅</td>
+</tr>
+<tr>
+<td>★</td>
+<td>OpenAI: SDK releases / status</td>
+<td>—</td>
+<td>https://github.com/openai/openai-python/releases.atom ✅ · https://status.openai.com/history.rss ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Google DeepMind blog</strong></td>
+<td>https://deepmind.google/blog/</td>
+<td>https://deepmind.google/blog/rss.xml ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Gemini API changelog</td>
+<td>https://ai.google.dev/gemini-api/docs/changelog → redirects to https://aistudio.google.com/docs/changelog ✅ (entries to Dec 8, 2026)</td>
+<td>No feed. Scrape the page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Gemini API deprecations</td>
+<td>https://ai.google.dev/gemini-api/docs/deprecations ✅</td>
+<td>No feed. Diff the page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google AI / DeepMind on The Keyword</td>
+<td>—</td>
+<td>https://blog.google/technology/ai/rss/ ✅ · https://blog.google/technology/google-deepmind/rss/ ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Google Developers blog</td>
+<td>https://developers.googleblog.com</td>
+<td>https://developers.googleblog.com/rss/ ✅</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Google Research blog</td>
+<td>https://research.google/blog/</td>
+<td>https://research.google/blog/rss/ ✅</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Gemini Enterprise release notes</td>
+<td>—</td>
+<td>https://cloud.google.com/feeds/gemini-enterprise-release-notes.xml ✅ (Atom). The Vertex AI release-notes feed is live, but its newest entry is Mar 2026, so it was left out</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Meta AI</strong></td>
+<td>https://ai.meta.com/blog/ ✅ via browser fetch (bare curl gets 400; latest post Jul 2026)</td>
+<td>No feed on ai.meta.com. Use the Meta Newsroom AI tag: https://about.fb.com/news/tag/ai/feed/ ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Mistral</strong></td>
+<td>https://mistral.ai/news ✅ · docs release notes https://docs.mistral.ai/resources/release-notes ✅</td>
+<td>https://mistral.ai/news/rss ✅ (<code>/rss.xml</code> redirects here)</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>Cohere</strong></td>
+<td>https://cohere.com/blog ✅ · https://docs.cohere.com/v2/changelog ✅</td>
+<td>No feed. Scrape the pages</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>xAI</strong></td>
+<td>https://x.ai/news ⚠️ (403 to all automated fetches) · API release notes https://docs.grok.com/developers/release-notes ✅ (docs.x.ai redirects here)</td>
+<td>No feed. Scrape the docs release notes</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>DeepSeek</strong></td>
+<td>https://api-docs.deepseek.com/updates/ ✅ (entries to 2026-11-13)</td>
+<td>No feed. Also watch https://huggingface.co/deepseek-ai and the GitHub org feed https://github.com/deepseek-ai.atom ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Qwen / Alibaba</strong></td>
+<td>https://qwen.ai/research ✅ (JS app) · https://github.com/QwenLM ✅</td>
+<td>The old https://qwenlm.github.io/blog/index.xml still resolves, but its newest item is Sep 2025, so it is <strong>stale</strong>. Use the HF API instead: <code>huggingface.co/api/models?author=Qwen&amp;sort=createdAt&amp;direction=-1</code> ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Moonshot / Kimi</strong></td>
+<td>https://www.kimi.com/blog/ ✅ (lists Kimi K3.1 Pro, 2026-10-24) · https://github.com/MoonshotAI ✅</td>
+<td>No feed. Use the HF API <code>author=moonshotai</code> ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Zhipu / Z.ai (GLM)</strong></td>
+<td>https://docs.z.ai/release-notes/new-released ✅ (last modified 2026-10-10) · https://github.com/zai-org ✅</td>
+<td>No feed. Use the HF API <code>author=zai-org</code> ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>Microsoft Foundry</strong></td>
+<td>What's new: https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry ✅</td>
+<td>Foundry dev blog: https://devblogs.microsoft.com/foundry/feed/ ✅ · Azure blog: https://azure.microsoft.com/en-us/blog/feed/ ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Microsoft Copilot Studio</td>
+<td>What's new: https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new ✅</td>
+<td>https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/feed/ ✅ (latest Oct 2026)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Microsoft AI news / Research</td>
+<td>—</td>
+<td>https://news.microsoft.com/source/topics/ai/feed/ ✅ · https://www.microsoft.com/en-us/research/feed/ ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td><strong>AWS Bedrock</strong></td>
+<td>Bedrock doc history: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html ✅</td>
+<td>All-AWS What's New: https://aws.amazon.com/about-aws/whats-new/recent/feed/ ✅ (high volume, so filter titles for "Bedrock|AgentCore|Nova") · ML blog: https://aws.amazon.com/blogs/machine-learning/feed/ ✅</td>
+</tr>
+<tr>
+<td>★</td>
+<td><strong>NVIDIA</strong></td>
+<td>—</td>
+<td>https://blogs.nvidia.com/feed/ ✅ · developer blog (Atom): https://developer.nvidia.com/blog/feed ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open-weights release tracker (cross-provider)</strong>: use the Hugging Face models API sorted by <code>createdAt</code> for each lab, for example <code>https://huggingface.co/api/models?author=deepseek-ai&amp;sort=createdAt&amp;direction=-1&amp;limit=10</code>. The authors <code>deepseek-ai</code>, <code>Qwen</code>, <code>moonshotai</code>, <code>zai-org</code>, <code>meta-llama</code> and <code>mistralai</code> were all ✅. For a global view use <code>https://huggingface.co/api/models?sort=trendingScore&amp;limit=20</code> ✅.</p>
+<h2 id="2-model-leaderboards-comparison-which-llm-for-what">2. Model leaderboards &amp; comparison ("which LLM for what")</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Source</th>
+<th>URL</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td><strong>Arena (formerly LMArena)</strong></td>
+<td>https://arena.ai/leaderboard ⚠️ (403 to curl; readable via WebFetch)</td>
+<td>Now Arena Intelligence. Has Text, WebDev, Vision, Search, Document and an <strong>Agent arena / Alignment Index</strong>. The blog (https://arena.ai/blog) has no working RSS. HF mirror: https://huggingface.co/spaces/lmarena-ai/arena-leaderboard ✅</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Artificial Analysis</strong></td>
+<td>https://artificialanalysis.ai/leaderboards/models ✅</td>
+<td>Intelligence index, price, speed and latency per provider. Best for cost/perf trade-offs. The old free <code>/api/v2/data/llms/models</code> returns 410 Gone</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>OpenRouter rankings</strong></td>
+<td>https://openrouter.ai/rankings ✅ · API https://openrouter.ai/api/v1/models ✅</td>
+<td>Real usage share by model and app, so it shows what practitioners actually pick. The models API (JSON) gives new model IDs, prices and context sizes; diff it monthly</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Scale SEAL leaderboards</td>
+<td>https://labs.scale.com/leaderboard ✅</td>
+<td>Expert-built private evals, including agentic ones. scale.com/leaderboard redirects here</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LLM Leaderboard (ex-Vellum)</td>
+<td>https://llmleaderboard.com/ ✅ (vellum.ai/llm-leaderboard redirects here; "Updated Nov 19, 2026")</td>
+<td>Who runs it now is unclear</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Epoch AI</strong></td>
+<td>https://epoch.ai/benchmarks ✅</td>
+<td>Benchmark hub plus analysis. Feed (Atom): https://epoch.ai/atom.xml ✅</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LiveBench</td>
+<td>https://livebench.ai/ ✅ (JS app; "LiveBench 2.0") · https://github.com/LiveBench/LiveBench ✅</td>
+<td>Contamination-resistant. The page shows no update date</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>SWE-bench</strong></td>
+<td>https://www.swebench.com/ ✅</td>
+<td>Coding agents</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Terminal-Bench</td>
+<td>https://www.tbench.ai/ ✅</td>
+<td>Terminal and agentic coding</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>τ-bench / tau²</td>
+<td>https://taubench.com/ ✅</td>
+<td>Tool-agent-user simulation benchmark. Relevant to agent-personas</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Berkeley Function Calling (BFCL)</td>
+<td>https://gorilla.cs.berkeley.edu/leaderboard.html ✅</td>
+<td>Tool calling</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>HAL (Holistic Agent Leaderboard)</td>
+<td>https://hal.cs.princeton.edu/ ✅</td>
+<td>Cost-aware agent evals</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>METR</td>
+<td>https://metr.org/blog ✅ · feed https://metr.org/feed.xml ✅</td>
+<td>Time-horizon measurements of agent capability</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>ARC Prize</td>
+<td>https://arcprize.org/leaderboard ✅ · feed (Atom) https://arcprize.org/feed.xml ✅</td>
+<td>Reasoning efficiency</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Humanity's Last Exam</td>
+<td>https://lastexam.ai/ ✅</td>
+<td></td>
+</tr>
+<tr>
+<td>★</td>
+<td>Aider polyglot leaderboard</td>
+<td>https://aider.chat/docs/leaderboards/ ✅</td>
+<td>Code editing</td>
+</tr>
+<tr>
+<td>★</td>
+<td>HF Open LLM Leaderboard</td>
+<td>https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard ✅ (page loads)</td>
+<td><strong>Status:</strong> it was retired by Hugging Face in 2025 and is kept as an archive. Don't use it for current model choice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-aggregators-newsletters">3. Aggregators &amp; newsletters</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Source</th>
+<th>Page</th>
+<th>Feed (✅ verified)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Simon Willison's Weblog</td>
+<td>https://simonwillison.net</td>
+<td>https://simonwillison.net/atom/everything/ (Atom)</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Latent Space (newsletter + <strong>AINews</strong>)</td>
+<td>https://www.latent.space</td>
+<td>https://www.latent.space/feed. <strong>AINews (smol.ai) issues now appear in this feed</strong> as "[AINews] …" posts</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>AINews standalone</td>
+<td>https://news.smol.ai ✅ (site current)</td>
+<td>https://news.smol.ai/rss.xml is <strong>stale</strong>: its newest item is 2026-09-09. Use the Latent Space feed. The old <code>buttondown.com/ainews/rss</code> is dead (Apr 2025)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>The Batch (DeepLearning.AI)</td>
+<td>https://www.deeplearning.ai/the-batch/ ✅</td>
+<td>No feed (<code>/feed/</code> returns 404). Scrape the page</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Import AI</td>
+<td>https://jack-clark.net</td>
+<td>https://importai.substack.com/feed or https://jack-clark.net/feed/</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Interconnects</td>
+<td>https://www.interconnects.ai</td>
+<td>https://www.interconnects.ai/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Ahead of AI</td>
+<td>https://magazine.sebastianraschka.com</td>
+<td>https://magazine.sebastianraschka.com/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>The Rundown AI</td>
+<td>https://www.therundown.ai</td>
+<td>https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml (title confirmed "The Rundown AI")</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Ben's Bites</td>
+<td>https://www.bensbites.com</td>
+<td>https://www.bensbites.com/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Last Week in AI</td>
+<td>https://lastweekin.ai</td>
+<td>https://lastweekin.ai/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>TLDR AI</td>
+<td>https://tldr.tech/ai</td>
+<td>https://tldr.tech/api/rss/ai</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>Hugging Face blog</td>
+<td>https://huggingface.co/blog</td>
+<td>https://huggingface.co/blog/feed.xml</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td>HF Daily Papers (also the <strong>Papers with Code successor</strong>)</td>
+<td>https://huggingface.co/papers · trending https://huggingface.co/papers/trending · monthly https://huggingface.co/papers/month/2026-11</td>
+<td>API (JSON): https://huggingface.co/api/daily_papers?date=YYYY-MM-DD. paperswithcode.com now redirects to HF trending papers</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>alphaXiv</td>
+<td>https://www.alphaxiv.org/ ✅ (JS app)</td>
+<td>No feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>The Sequence</td>
+<td>—</td>
+<td>https://thesequence.substack.com/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>One Useful Thing</td>
+<td>—</td>
+<td>https://www.oneusefulthing.org/feed</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Hamel Husain (evals)</td>
+<td>https://hamel.dev</td>
+<td>https://hamel.dev/index.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Eugene Yan</td>
+<td>https://eugeneyan.com</td>
+<td>https://eugeneyan.com/rss/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Phil Schmid (agents, context engineering)</td>
+<td>https://www.philschmid.de</td>
+<td>https://www.philschmid.de/rss</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Drew Breunig (context engineering, DSPy)</td>
+<td>https://www.dbreunig.com</td>
+<td>https://www.dbreunig.com/feed.xml</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Lilian Weng</td>
+<td>https://lilianweng.github.io</td>
+<td>https://lilianweng.github.io/index.xml (infrequent; last Jul 2026)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Karpathy blog</td>
+<td>https://karpathy.bearblog.dev</td>
+<td>https://karpathy.bearblog.dev/feed/</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Don't Worry About the Vase (Zvi)</td>
+<td>—</td>
+<td>https://thezvi.substack.com/feed (very high volume)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Understanding AI</td>
+<td>—</td>
+<td>https://www.understandingai.org/feed</td>
+</tr>
+<tr>
+<td>★</td>
+<td>AI as Normal Technology (ex-AI Snake Oil)</td>
+<td>—</td>
+<td>https://www.normaltech.ai/feed (aisnakeoil.com redirects here)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>LangChain blog (agent-framework signal)</td>
+<td>https://www.langchain.com/blog</td>
+<td>https://www.langchain.com/blog/rss.xml (old blog.langchain.dev feed redirects to HTML)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Arize blog (observability/evals)</td>
+<td>—</td>
+<td>https://arize.com/blog/feed/</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Pragmatic Engineer (AI-in-eng-orgs)</td>
+<td>—</td>
+<td>https://newsletter.pragmaticengineer.com/feed</td>
+</tr>
+<tr>
+<td>★</td>
+<td>MarkTechPost · The Decoder · The Verge AI · TechCrunch AI</td>
+<td>—</td>
+<td>https://www.marktechpost.com/feed/ · https://the-decoder.com/feed/ · https://www.theverge.com/rss/ai-artificial-intelligence/index.xml · https://techcrunch.com/category/artificial-intelligence/feed/</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Alignment Forum / LessWrong curated</td>
+<td>—</td>
+<td>https://www.alignmentforum.org/feed.xml · https://www.lesswrong.com/feed.xml?view=curated-rss</td>
+</tr>
+</tbody>
+</table>
+<p>Left out because they are dormant or dead: The Gradient (last post Feb 2026), Chip Huyen's blog (last post Jan 2025, though it is still good for reference), and the LlamaIndex blog RSS (404).</p>
+<h2 id="4-podcasts-rss-verified-episodes-novdec-2026-unless-noted">4. Podcasts (RSS ✅ verified, episodes Nov–Dec 2026 unless noted)</h2>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Podcast</th>
+<th>Feed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Latent Space: The AI Engineer Podcast</td>
+<td>https://podcast.latent.space/feed.xml</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Practical AI</td>
+<td>https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>The Cognitive Revolution</td>
+<td>https://feeds.megaphone.fm/RINTP3108857801</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>No Priors</td>
+<td>https://feeds.megaphone.fm/nopriors (note: <code>rss.art19.com/no-priors-ai</code> is now a different show, "Frontier AI")</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Gradient Dissent (W&amp;B)</td>
+<td>https://feeds.captivate.fm/gradient-dissent/ (last episode Aug 2026, so possibly paused)</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>TWIML AI Podcast</td>
+<td>https://feeds.megaphone.fm/MLN2155636147</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Dwarkesh Podcast</td>
+<td>https://api.substack.com/feed/podcast/69345.rss</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Agentic Conversations (formerly MLOps Community podcast)</strong></td>
+<td>https://anchor.fm/s/174cb1b8/podcast/rss</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Lex Fridman (filter for AI episodes)</td>
+<td>https://lexfridman.com/feed/podcast/</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Training Data (Sequoia)</td>
+<td>https://feeds.megaphone.fm/trainingdata</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Machine Learning Street Talk</td>
+<td>https://anchor.fm/s/1e4a0eac/podcast/rss</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Vanishing Gradients</strong> (evals, LLM engineering)</td>
+<td>https://api.substack.com/feed/podcast/2632531.rss</td>
+</tr>
+<tr>
+<td>★★★</td>
+<td><strong>Chain of Thought — AI Agents, Infrastructure &amp; Engineering</strong> (newer, agent-focused)</td>
+<td>https://feeds.transistor.fm/chain-of-thought</td>
+</tr>
+<tr>
+<td>✗</td>
+<td>~~The AI Engineer Podcast~~ (2026-12-10: not the AI Engineer conference; promotional AI-news/side-hustle show, dropped)</td>
+<td>https://rss.art19.com/the-ai-engineer-podcast</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Unsupervised Learning (Redpoint)</td>
+<td>https://feeds.simplecast.com/dOSE_bdP</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>The AI Daily Brief (daily, so skim titles only)</td>
+<td>https://anchor.fm/s/f7cac464/podcast/rss</td>
+</tr>
+<tr>
+<td>★</td>
+<td>The MAD Podcast (Matt Turck)</td>
+<td>https://anchor.fm/s/f2ee4948/podcast/rss</td>
+</tr>
+<tr>
+<td>★</td>
+<td>High Agency (Humanloop)</td>
+<td>https://anchor.fm/s/f7d7fc60/podcast/rss (last episode Jul 2026, likely ended)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-linkedin-social-people-to-follow">5. LinkedIn &amp; social — people to follow</h2>
+<p><strong>Verification caveat:</strong> X/Twitter and LinkedIn profiles can't be fetched automatically, so those handles come from public knowledge as of mid-2026. Confirm each one by hand once. Bluesky and blog feeds marked ✅ were fetched successfully.</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Where</th>
+<th>Why follow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simon Willison</td>
+<td>X @simonw · Bluesky simonwillison.net (RSS https://bsky.app/profile/simonwillison.net/rss ✅) · blog</td>
+<td>Fastest hands-on notes on every model and tool release</td>
+</tr>
+<tr>
+<td>Hamel Husain</td>
+<td>X @HamelHusain · Bluesky hamel.bsky.social ✅ · hamel.dev</td>
+<td>LLM evals practice, error analysis</td>
+</tr>
+<tr>
+<td>Shreya Shankar</td>
+<td>X @sh_reya</td>
+<td>Eval research (who validates the validators), co-teaches evals</td>
+</tr>
+<tr>
+<td>Eugene Yan</td>
+<td>X @eugeneyan · eugeneyan.com</td>
+<td>Evals, LLM product patterns</td>
+</tr>
+<tr>
+<td>Jason Liu</td>
+<td>X @jxnlco</td>
+<td>RAG/agent practice, structured outputs</td>
+</tr>
+<tr>
+<td>swyx (Shawn Wang)</td>
+<td>X @swyx · swyx.io/rss.xml ✅</td>
+<td>AI Engineer community, Latent Space</td>
+</tr>
+<tr>
+<td>Nathan Lambert</td>
+<td>X @natolambert · Bluesky natolambert.bsky.social ✅</td>
+<td>Post-training, open models, eval critique</td>
+</tr>
+<tr>
+<td>Ethan Mollick</td>
+<td>LinkedIn (very active) · X @emollick · Bluesky emollick.bsky.social ✅</td>
+<td>Model-for-task comparisons from a user's view</td>
+</tr>
+<tr>
+<td>Philipp Schmid</td>
+<td>LinkedIn (very active) · X @_philschmid · philschmid.de ✅</td>
+<td>Agents, context engineering, Gemini/HF practice</td>
+</tr>
+<tr>
+<td>Andrej Karpathy</td>
+<td>X @karpathy · karpathy.bearblog.dev ✅</td>
+<td>Agentic coding, LLM fundamentals</td>
+</tr>
+<tr>
+<td>Sebastian Raschka</td>
+<td>X @rasbt · LinkedIn · Bluesky rasbt.bsky.social ✅</td>
+<td>Model architecture and reasoning-model reviews</td>
+</tr>
+<tr>
+<td>Harrison Chase</td>
+<td>X @hwchase17 · LinkedIn</td>
+<td>LangChain/LangGraph, agent framework direction</td>
+</tr>
+<tr>
+<td>Jerry Liu</td>
+<td>X @jerryjliu0 · LinkedIn</td>
+<td>LlamaIndex, document agents</td>
+</tr>
+<tr>
+<td>Omar Khattab</td>
+<td>X @lateinteraction</td>
+<td>DSPy, programmatic prompt/agent optimization</td>
+</tr>
+<tr>
+<td>Shunyu Yao</td>
+<td>X @ShunyuYao12</td>
+<td>ReAct, τ-bench (agent + user simulation)</td>
+</tr>
+<tr>
+<td>Ofir Press</td>
+<td>X @OfirPress</td>
+<td>SWE-bench and agent benchmarks</td>
+</tr>
+<tr>
+<td>Clémentine Fourrier</td>
+<td>X @clefourrier · LinkedIn</td>
+<td>Hugging Face evaluation, leaderboards</td>
+</tr>
+<tr>
+<td>Jeremy Howard</td>
+<td>X @jeremyphoward</td>
+<td>Practical LLM use, Answer.AI</td>
+</tr>
+<tr>
+<td>Andrew Ng</td>
+<td>LinkedIn · X @AndrewYNg</td>
+<td>The Batch, agentic workflow patterns</td>
+</tr>
+<tr>
+<td>Logan Kilpatrick</td>
+<td>X @OfficialLoganK</td>
+<td>Gemini API / AI Studio launches</td>
+</tr>
+<tr>
+<td>Alex Albert</td>
+<td>X @alexalbert__</td>
+<td>Claude developer launches</td>
+</tr>
+<tr>
+<td>Lilian Weng</td>
+<td>X @lilianweng</td>
+<td>Deep surveys (agents, reward hacking)</td>
+</tr>
+<tr>
+<td>Jim Fan</td>
+<td>X @DrJimFan</td>
+<td>Embodied/agentic foundation models</td>
+</tr>
+<tr>
+<td>Aparna Dhinakaran</td>
+<td>X @aparnadhinak · LinkedIn</td>
+<td>Agent observability and evals (Arize)</td>
+</tr>
+<tr>
+<td>Ankur Goyal</td>
+<td>X @ankrgyl</td>
+<td>Eval tooling (Braintrust)</td>
+</tr>
+<tr>
+<td>Maxime Labonne</td>
+<td>LinkedIn · X @maximelabonne</td>
+<td>Open-model fine-tuning, model merging, small models</td>
+</tr>
+<tr>
+<td>Zvi Mowshowitz</td>
+<td>Bluesky thezvi.bsky.social ✅ · Substack</td>
+<td>Exhaustive weekly model-release digests</td>
+</tr>
+<tr>
+<td>Jack Clark</td>
+<td>X @jackclarkSF · Import AI</td>
+<td>Policy and frontier research digest</td>
+</tr>
+<tr>
+<td>Dwarkesh Patel</td>
+<td>X @dwarkesh_sp</td>
+<td>Long-form lab interviews</td>
+</tr>
+</tbody>
+</table>
+<p><strong>LinkedIn has no public feed or API for personal posts.</strong> Practical workarounds:
+1. <strong>LinkedIn newsletters</strong>: subscribe to people's LinkedIn newsletters (Subscribe button on their newsletter page) and choose email delivery. Then filter that mail into a folder or label that you can export or read.
+2. <strong>Follow hashtags</strong> (#AIAgents, #LLMEvaluation, #GenerativeAI, #AgenticAI) and set the feed to "Most recent". The signal is noisy, so do this by hand only.
+3. <strong>Weekly 15-minute manual skim</strong>: open each followed profile's <em>Activity → Posts</em> tab (<code>linkedin.com/in/&lt;slug&gt;/recent-activity/all/</code>). Paste notable posts as links into a <code>radar/inbox.md</code> file so the monthly run can pick them up.
+4. <strong>Prefer mirrors</strong>: most high-signal LinkedIn posters also publish on a blog, Substack, X or Bluesky, which have feeds. Use the ✅ feeds above where possible.
+5. <strong>Profile-to-RSS tools</strong> (rss.app, RSS.app-like scrapers, PhantomBuster): these exist, but scraping LinkedIn <strong>breaches LinkedIn's User Agreement</strong> (section 8.2 prohibits scraping and automated access), and they break often. The same applies to X. Don't put them in an automated pipeline.
+6. <strong>Bluesky gives every profile a native RSS feed</strong> at <code>https://bsky.app/profile/&lt;handle&gt;/rss</code> (verified). This is the easiest social feed to automate.</p>
+<h2 id="6-creative-discovery-channels">6. Creative discovery channels</h2>
+<p>Use <code>{since_date}</code> (YYYY-MM-DD) and <code>{since_unix}</code> (Unix seconds) as the start of the previous scan window. Every URL pattern below was tested ✅ with concrete values.</p>
+<p><strong>Hacker News (Algolia API, JSON, no auth)</strong>: shows what practitioners find important, and points/comment counts give a cheap quality filter.
+- <code>https://hn.algolia.com/api/v1/search?query=agent&amp;tags=story&amp;numericFilters=created_at_i&gt;{since_unix},points&gt;100&amp;hitsPerPage=50</code>. Use <code>search</code> (sorted by relevance) together with a time filter. <code>search_by_date</code> is newest-first.
+- <code>https://hn.algolia.com/api/v1/search?query=evals&amp;tags=story&amp;numericFilters=created_at_i&gt;{since_unix},points&gt;30&amp;hitsPerPage=50</code>
+- <code>https://hn.algolia.com/api/v1/search?query=Show%20HN%20agent&amp;tags=show_hn&amp;numericFilters=created_at_i&gt;{since_unix},points&gt;20</code>: new tools from their builders.
+- Feed alternatives: <code>https://hnrss.org/newest?q=agents&amp;points=50</code>, <code>https://hnrss.org/show?q=agent&amp;points=30</code>, <code>https://hnrss.org/best</code> ✅.
+- Job signal: <code>https://hn.algolia.com/api/v1/search_by_date?query=%22who%20is%20hiring%22&amp;tags=story,author_whoishiring</code> ✅ gives the monthly hiring threads. Grep their comments for framework names (LangGraph, Mastra, PydanticAI…) to see which tools companies adopt.</p>
+<p><strong>GitHub search API (JSON; 10 searches/min unauthenticated, so set a <code>GITHUB_TOKEN</code>)</strong>: new repos gaining stars fast reveal new frameworks and eval tools before they appear in newsletters.
+- New agent frameworks: <code>https://api.github.com/search/repositories?q=topic:agent-framework+created:&gt;{since_date}&amp;sort=stars&amp;order=desc&amp;per_page=30</code>
+- Also <code>topic:ai-agents</code>, <code>topic:llm-evaluation+pushed:&gt;{since_date}</code> and <code>topic:mcp+created:&gt;{since_date}</code>
+- Eval tools: <code>q=llm+evaluation+created:&gt;{since_date}+stars:&gt;50</code>
+- User simulation / personas: <code>q=%22user+simulation%22+OR+%22user+simulator%22+llm+pushed:&gt;{since_date}</code>
+- Trending pages (HTML): https://github.com/trending?since=monthly, https://github.com/trending/python?since=monthly, and topic pages such as https://github.com/topics/llm-evaluation ✅
+- Releases of tracked frameworks: <code>https://github.com/&lt;org&gt;/&lt;repo&gt;/releases.atom</code> (pattern ✅).</p>
+<p><strong>Package registries</strong>: new packages appear when vendors and OSS teams ship SDKs.
+- npm (JSON): <code>https://registry.npmjs.org/-/v1/search?text=keywords:ai-agent&amp;size=20</code> ✅ and <code>text=llm%20eval</code> ✅
+- PyPI: there is no search API. <code>https://pypi.org/rss/packages.xml</code> (newest packages) ✅ and <code>https://pypi.org/rss/updates.xml</code> ✅ are firehoses, so filter titles for agent/eval/llm. The search page is HTML only and bot-guarded.</p>
+<p><strong>arXiv</strong>: first signal of new methods and benchmarks. Cross-reference with HF Daily Papers upvotes to filter.
+- API (Atom): <code>http://export.arxiv.org/api/query?search_query=abs:%22user%20simulation%22%20AND%20abs:LLM&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=50</code> ✅. Other queries: <code>abs:persona AND abs:agent AND cat:cs.CL</code>, <code>abs:benchmark AND abs:"LLM agents"</code>. Wait at least 3 s between calls.
+- Category RSS: https://rss.arxiv.org/rss/cs.CL, /cs.AI, /cs.MA (multi-agent), /cs.SE ✅</p>
+<p><strong>Hugging Face APIs (JSON)</strong>: daily papers <code>https://huggingface.co/api/daily_papers?date={date}</code> · trending models, datasets and spaces: <code>/api/models?sort=trendingScore</code>, <code>/api/datasets?sort=trendingScore</code>, <code>/api/spaces?sort=trendingScore</code> ✅. Trending datasets often show new eval benchmarks.</p>
+<p><strong>Reddit (r/LocalLLaMA, r/MachineLearning, r/AI_Agents)</strong> ⚠️: <code>.json</code> and <code>.rss</code> endpoints such as <code>https://www.reddit.com/r/LocalLLaMA/top/.rss?t=month</code> returned <strong>403/429 from this environment</strong>, and old.reddit redirects to login. Reddit now blocks unauthenticated scripted access, so use the official OAuth API with a registered app, or read by hand. These subs are excellent for open-weights releases and real-world model comparisons. They are not in <code>feeds.yaml</code>.</p>
+<p><strong>Product Hunt</strong>: shows commercial agent/eval launches. AI category Atom feed: <code>https://www.producthunt.com/feed?category=artificial-intelligence</code> ✅ and <code>?category=developer-tools</code> ✅ (topic HTML pages return 403).</p>
+<p><strong>YC</strong>: https://www.ycombinator.com/launches ✅ returns JSON (newest launches). Company directory filtered by batch: <code>https://www.ycombinator.com/companies?batch=Fall%202026</code> ✅. Clusters of startups in one niche (e.g. agent QA or simulation) signal a hot sub-market.</p>
+<p><strong>Funding</strong>: https://news.crunchbase.com/sections/ai/feed/ ✅ and TechCrunch AI feed ✅. Funding rounds flag which eval and agent-infra vendors will be pushing new products.</p>
+<p><strong>Conferences</strong> (proceedings and workshops reveal new benchmarks and frameworks):
+- NeurIPS 2026: just concluded; best-paper awards announced Dec 8, 2026 (https://neurips.cc/Conferences/2026 ✅; blog feed https://blog.neurips.cc/feed/ ✅). Papers on https://openreview.net/group?id=NeurIPS.cc/2026/Conference ✅
+- ICLR 2027: Apr 26–30, 2027, San Francisco (https://iclr.cc/Conferences/2027 ✅; submissions under review at https://openreview.net/group?id=ICLR.cc/2027/Conference ✅; blog feed https://blog.iclr.cc/feed/ ✅)
+- ICML 2027: Jul 31–Aug 6, 2027, Rio de Janeiro (https://icml.cc/Conferences/2027 ✅)
+- ACL 2027: Aug 17–22, 2027, Kyoto (https://2027.aclweb.org/ ✅); papers in https://aclanthology.org/ ✅
+- Deadlines tracker: https://aideadlin.es/ ✅</p>
+<p><strong>Job-posting signals</strong>: besides HN "Who is hiring", lab careers pages are worth watching because titles like "agent evals" or "user simulation" hint at unreleased products. HiringCafe (hiringcafe.com) blocks bots (403), so check it by hand only.</p>
+<p><strong>Google Trends</strong>: the daily trending RSS <code>https://trends.google.com/trending/rss?geo=US</code> ✅ is generic. Explore pages such as "AI agents" vs "LLM evals" (<code>/trends/explore?...</code>) are rate-limited (429), so check them by hand.</p>
+<p><strong>Discord communities</strong> (manual): LocalLLaMA (https://discord.com/invite/localllama ✅ invite resolves), and the Latent Space, Hugging Face, LangChain and DSPy Discords. Useful for early sightings and support pain points. No feeds.</p>
+<p><strong>Other community feeds</strong>: Lobsters AI tag <code>https://lobste.rs/t/ai.rss</code> ✅.</p></article></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

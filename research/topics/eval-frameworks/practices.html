@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practices: how to establish an eval framework · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
+<nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
+<a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="benchmarks.html">Benchmarks</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="on" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="practices-how-to-establish-an-eval-framework">Practices: how to establish an eval framework</h1>
+<p>Last updated: 2026-12-10</p>
+<p>Core sources (all checked live 2026-12-10):
+- <strong>[A1]</strong> Anthropic, <em>Demystifying evals for AI agents</em> (2026-01-09): https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+- <strong>[A2]</strong> Anthropic docs, <em>Define success criteria</em> / <em>Develop tests</em>: https://platform.claude.com/docs/en/test-and-evaluate/define-success · https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+- <strong>[A3]</strong> Anthropic, <em>Automating eval design and hillclimbing with Claude</em> (2026-09-28): https://claude.dev/blog/automating-eval-design-and-hillclimbing/
+- <strong>[O1]</strong> OpenAI, <em>Evaluation best practices</em>: https://developers.openai.com/api/docs/guides/evaluation-best-practices (the hosted Evals product it describes was shut down 2026-11-30, but the guidance still applies)
+- <strong>[H1]</strong> Hamel Husain &amp; Shreya Shankar, <em>AI Evals: Everything You Need to Know</em> (living FAQ, updated 2026-09-18): https://hamel.dev/blog/posts/evals-faq/
+- <strong>[H2]</strong> Hamel Husain, <em>Using LLM-as-a-Judge</em> (critique shadowing): https://hamel.dev/blog/posts/llm-judge/ · <em>A Field Guide to Rapidly Improving AI Products</em>: https://hamel.dev/blog/posts/field-guide/
+- <strong>[H3]</strong> Hamel Husain, <em>How To Use Decision Models for Evals</em> (2026-10-20): https://hamel.dev/blog/posts/decision-model-evals/ · <em>Claude's new auto eval tool</em> (2026-09-30): https://hamel.dev/blog/posts/claude-auto-evals/ · <em>"It's Hard to Eval" Is a Product Smell</em> (2026-06-29): https://hamel.dev/blog/posts/eval-smell/
+- <strong>[S1]</strong> Shankar et al., <em>Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences</em> (UIST 2024): https://arxiv.org/abs/2404.12272
+- <strong>[S2]</strong> Shankar &amp; Husain, <em>Evals for AI Engineers</em> (O'Reilly, listed Oct 2026, early release): https://www.oreilly.com/library/view/evals-for-ai/9798341660717/
+- <strong>[E1]</strong> Eugene Yan, <em>Evaluating the Effectiveness of LLM-Evaluators</em>: https://eugeneyan.com/writing/llm-evaluators/ · <em>Task-specific LLM evals that do &amp; don't work</em>: https://eugeneyan.com/writing/evals/
+- <strong>[T1]</strong> Yao et al., <em>τ-bench</em> (introduced pass^k): https://arxiv.org/abs/2406.12045 · τ-bench 2.0 release notes (2026-10-19): https://github.com/sierra-research/tau2-bench/releases</p>
+<hr />
+<h2 id="step-by-step-playbook">Step-by-step playbook</h2>
+<h3 id="0-instrument-first">0. Instrument first</h3>
+<p>Trace every LLM call, tool call, retrieval and turn with <strong>OpenTelemetry / OpenInference</strong> semantics, so that any vendor (Langfuse, Phoenix, Braintrust, LangSmith, MLflow, Datadog) can read the data. Store <code>session_id</code> / <code>conversation_id</code>, user and channel metadata, model and prompt version, and tool I/O. Without traces you cannot do error analysis.</p>
+<h3 id="1-define-success-criteria-product-not-metric">1. Define success criteria (product, not metric)</h3>
+<ul>
+<li>Write down what "good" means per use case: task outcome (refund issued correctly), policy adherence, tone, latency, cost per resolved contact, escalation correctness. Make them <strong>specific, measurable and achievable</strong> [A2].</li>
+<li>Separate <strong>hard constraints</strong> (never disclose PII; never refund above the limit), which should be code-checkable and near 100%, from <strong>quality goals</strong> (helpfulness, empathy), which are judge- or human-scored and tracked as trends.</li>
+<li>If a quality is "hard to eval", treat it as a product smell: the spec is probably unclear [H3].</li>
+</ul>
+<h3 id="2-error-analysis-before-metrics">2. Error analysis before metrics</h3>
+<ul>
+<li>Read <strong>50–100+ real or dogfood transcripts</strong>. Write free-text notes per trace (open coding). Cluster the notes into a failure taxonomy (axial coding). Count the frequency of each category [H1][H2].</li>
+<li>Only build automated evaluators for failure modes that are <strong>frequent or high-severity</strong>. Generic off-the-shelf metrics (BERTScore, "helpfulness 1–10") rarely map to your failures [H1][E1].</li>
+<li>Repeat after every major change; the taxonomy drifts. This is the step Hamel says auto-eval tools (e.g., Claude's <code>build-eval</code>) currently skip [H3].</li>
+</ul>
+<h3 id="3-build-golden-datasets">3. Build golden datasets</h3>
+<ul>
+<li><strong>Start small:</strong> 20–50 tasks drawn from real failures and from your manual pre-release checks [A1]. Grow to a few hundred per surface.</li>
+<li>Mix <strong>real traces</strong> (sanitized) with <strong>synthetic cases</strong> generated along explicit dimensions (persona × intent × complexity × channel), rather than "generate 100 test questions" [H1].</li>
+<li>Include <strong>negative cases</strong> (when the agent should <em>not</em> act, refund or escalate) so it doesn't over-trigger [A1].</li>
+<li>Every task needs an unambiguous expected outcome or reference solution. Two experts should agree on pass/fail [A1].</li>
+<li>Version the datasets in git (JSONL/YAML) or in your platform with immutable versions. Tag each row with its source (prod trace ID, synthetic, red-team).</li>
+</ul>
+<h3 id="4-choose-graders-code-first-models-second-humans-to-calibrate">4. Choose graders: code first, models second, humans to calibrate</h3>
+<table>
+<thead>
+<tr>
+<th>Grader</th>
+<th>Use for</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Code-based</strong> (exact or regex match, JSON schema, DB/CRM state diff, tool-call allow/deny lists, ordering constraints, latency/cost budgets)</td>
+<td>Hard constraints, tool arguments, final state</td>
+<td>Fast, cheap, deterministic, CI-friendly; brittle to valid variations, so grade <em>outcomes</em> rather than exact paths [A1]</td>
+</tr>
+<tr>
+<td><strong>LLM-as-judge</strong> (generative)</td>
+<td>Tone, policy nuance, groundedness, resolution quality</td>
+<td><strong>Binary pass/fail per dimension</strong>; one judge per failure mode; include an "unknown" option; give the judge a critique field; use a different model family from the agent where possible [A1][A3][H2]</td>
+</tr>
+<tr>
+<td><strong>Decision models</strong> (Jev, OpenAI Decisions, Microsoft-Decision-1.1)</td>
+<td>High-volume classification-style checks (intent resolved? escalation warranted? PII present?)</td>
+<td>Much cheaper and faster, with calibrated scores; <strong>tune the threshold on labeled data</strong>, don't use the 0.5 default; check calibration [H3]</td>
+</tr>
+<tr>
+<td><strong>Human review</strong></td>
+<td>Gold labels, judge calibration, new-failure discovery</td>
+<td>A single "benevolent dictator" domain expert often beats committees for consistency [H1]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-calibrate-judges-against-human-labels">5. Calibrate judges against human labels</h3>
+<ul>
+<li>Label 100–200 traces as pass/fail with a domain expert. Split them into <strong>train</strong> (few-shot examples for the judge prompt), <strong>dev</strong> (iterate) and <strong>test</strong> (final, untouched) [S2][H2].</li>
+<li>Report the judge's <strong>TPR and TNR</strong> (or precision/recall per class), not just "agreement %", because class imbalance hides failures [H1].</li>
+<li>Expect <strong>criteria drift</strong>: humans refine their criteria while grading, so re-label periodically [S1].</li>
+<li>Re-validate judges when you change the judge model, the prompt, or the input distribution. Optionally correct aggregate pass rates for known judge error rates [H1].</li>
+</ul>
+<h3 id="6-agent-specific-metrics-passk-vs-passk">6. Agent-specific metrics: pass@k vs pass^k</h3>
+<ul>
+<li><strong>pass@k</strong> is the probability that at least one of k attempts succeeds. Use it for tools where a human picks the best attempt.</li>
+<li><strong>pass^k</strong> is the probability that <strong>all</strong> k attempts succeed. This measures <strong>consistency</strong>, which matters for customer-facing agents. Example: 75% per-trial success gives about 42% pass^3 [A1][T1].</li>
+<li>Run <strong>≥3–5 trials per task</strong> for agents. Report means with confidence intervals; Anthropic's <code>build-eval</code> reports CIs and refuses to recommend changes that fall within noise [A3].</li>
+<li><strong>Isolate every trial</strong> (fresh DB/sandbox state). Shared state causes correlated failures and inflated scores [A1].</li>
+</ul>
+<h3 id="7-capability-suite-vs-regression-suite">7. Capability suite vs regression suite</h3>
+<ul>
+<li><strong>Capability evals</strong> start at low pass rates and give you a hill to climb (new intents, harder policies).</li>
+<li><strong>Regression evals</strong> should sit near 100% and run continuously. When a capability eval saturates, <strong>graduate</strong> it into regression and add harder tasks [A1].</li>
+<li>When hill-climbing (manually or with <code>hillclimb</code>-style agents), hold out a <strong>test split</strong> and accept a change only if both train and test improve [A3].</li>
+</ul>
+<h3 id="8-regression-gates-in-ci">8. Regression gates in CI</h3>
+<ul>
+<li>On every PR that touches prompts, tools, model config or retrieval:<ul>
+<li>Run the <strong>fast regression suite</strong>: code graders plus a small judge set, under 10 minutes.</li>
+<li><strong>Block the merge</strong> if any hard-constraint test fails, or if the quality score drops beyond a threshold relative to the main-branch baseline (use paired comparison and CIs, not a raw delta).</li>
+</ul>
+</li>
+<li>Nightly or pre-release, run the <strong>full suite with simulation</strong> (multi-trial, pass^k), red-team scans and a cost/latency report.</li>
+<li>Tools: promptfoo GitHub Action, <code>deepeval test run</code>, <code>braintrust eval</code>, LangSmith pytest/Vitest, Inspect eval-sets, Foundry CI checks (GitHub Actions / Azure DevOps) [landscape.md].</li>
+<li>Pin judge model versions. A judge-model upgrade is itself a change that needs re-calibration.</li>
+</ul>
+<h3 id="9-production-monitoring-the-trace-to-dataset-loop">9. Production monitoring &amp; the trace-to-dataset loop</h3>
+<ul>
+<li><strong>Online evals:</strong> sample production traces (e.g., 5–20%, plus 100% of escalations, low-CSAT contacts and errors) and score them with cheap code checks and decision-model or judge evaluators. Alert on drift.</li>
+<li><strong>Implicit signals:</strong> escalation to human, repeat contact within 24 hours, user rephrasing or frustration, abandoned flows, thumbs-down.</li>
+<li><strong>Loop:</strong> flagged trace → human triage in an annotation queue → assign a failure-taxonomy label → add it to the golden dataset (with expected outcome) → fix → regression test. Langfuse, Phoenix/AX, Braintrust, LangSmith, MLflow 3.18 (Automatic Issue Detection), Foundry (annotations → datasets, preview) and AgentCore (online eval) all support parts of this.</li>
+<li>Re-run error analysis on fresh production samples <strong>monthly</strong>; the user distribution shifts.</li>
+</ul>
+<h3 id="10-cost-control">10. Cost control</h3>
+<ul>
+<li>Prefer <strong>code graders</strong>. Use <strong>decision models</strong> for classification judges (roughly 10–100× cheaper per call than generative judges, per vendor claims). Reserve large judges for nuanced dimensions.</li>
+<li><strong>Tier the suites:</strong> PR = small and fast; nightly = full; release = full + simulation + red-team.</li>
+<li><strong>Cache</strong> agent outputs and judge results keyed on (input, prompt version, model).</li>
+<li><strong>Sample</strong> online evals; stratify toward risky segments.</li>
+<li>Track <strong>eval spend per release</strong> next to agent cost per task. Braintrust and Anthropic's hillclimb both frame optimization as "same quality at lower cost" (e.g., Anthropic's example: 4.6¢ → 1¢ per support ticket with held-out accuracy up) [A3].</li>
+</ul>
+<hr />
+<h2 id="multi-turn-conversational-agents-cx">Multi-turn conversational agents (CX)</h2>
+<ol>
+<li><strong>Evaluate at two levels.</strong> Score each <strong>turn</strong> (was this response correct, grounded and policy-compliant?) and the <strong>conversation</strong> (was the goal achieved, was the user's frustration handled, was escalation correct, were there wasted turns?). Microsoft Foundry's multi-turn eval (preview, Nov 2026) and MLflow <code>session_level</code> scorers support both.</li>
+<li><strong>Simulate users</strong> instead of replaying static scripts. Static replays break as soon as your agent says something different.<ul>
+<li>Persona cards: goal, knowledge, patience, language, channel, hidden constraints such as "will only accept a refund, not a voucher".</li>
+<li>Scenario cards: intent, account state, policy edge case.</li>
+<li>Simulator instructions: when to end the conversation, how to react, what never to reveal up front.</li>
+<li>This is the τ-bench pattern [T1]. Hallucinating simulated users are a known issue; τ-bench 1.0 added detection that re-runs affected tasks.</li>
+</ul>
+</li>
+<li><strong>Grade the final state, not just the text.</strong> Did the CRM/DB end up correct (ticket created, refund amount, address changed)? Add NL assertions for communication requirements ("told customer the 5–7 day timeline").</li>
+<li><strong>Voice adds its own failure modes.</strong> Barge-in and interruptions, latency, entity capture (spelling of names and numbers, DTMF), background noise and telephony compression, transcription errors. τ-bench 2.0 (2026-10-19) has <code>voice-v2</code>, <code>voice-v2-entity</code> and six-language packs. DeepEval 4.2–4.3 adds audio-glitch, transcription-accuracy and DTMF support. Coval, Cekura, Hamming and Bluejay specialize here.</li>
+<li><strong>Run multiple trials per scenario</strong> and report pass^k. Conversational agents vary in tone and order from run to run.</li>
+<li><strong>Multilingual:</strong> don't assume English results transfer. τ-bench 2.0 explicitly makes scores non-comparable across language packs.</li>
+<li><strong>Handoff/escalation</strong> deserves its own binary evaluator (escalated when required / not escalated when not required). Hamel flagged a Claude-built evaluator that bundled four failure checks into one; split them [H3].</li>
+</ol>
+<h2 id="tool-using-agents">Tool-using agents</h2>
+<ul>
+<li><strong>Tool selection:</strong> Was the right tool called when needed, and <em>not</em> called when it shouldn't be? Use allowlists and denylists (DeepEval ToolPermissionMetric; AgentCore "tool selection accuracy").</li>
+<li><strong>Arguments:</strong> Schema-validate arguments, then value-check them against the ground truth (normalize types: τ-bench 1.0.1 fixed <code>25</code> vs <code>25.0</code> hash mismatches).</li>
+<li><strong>Trajectory:</strong> Use <strong>constraints</strong> (must call <code>verify_identity</code> before <code>issue_refund</code>; no more than N calls; no loops) rather than exact sequence matching. Don't penalize prudent extra read calls: τ-bench 1.0.1 had to fix exactly that grading bug, which had been zeroing correct-but-cautious behavior.</li>
+<li><strong>Outcome:</strong> Compare the environment state hash or diff against the gold state.</li>
+<li><strong>Robustness:</strong> Inject tool errors, timeouts and malformed responses; check recovery.</li>
+<li><strong>Security:</strong> Indirect prompt injection via tool outputs, data exfiltration, and over-permissioned tools. Run promptfoo redteam, garak or PyRIT before launch and on a schedule.</li>
+<li><strong>MCP servers:</strong> Evaluate tool descriptions as part of the prompt surface. Anthropic's hillclimb includes tool descriptions as an editable surface [A3].</li>
+</ul>
+<hr />
+<h2 id="common-anti-patterns">Common anti-patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Why it hurts</th>
+<th>Instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting with a vendor's 30 built-in metrics</td>
+<td>Measures generic things, not your failures; creates a dashboard nobody acts on</td>
+<td>Do error analysis first, then build a few targeted evaluators [H1]</td>
+</tr>
+<tr>
+<td>1–10 Likert judge scores</td>
+<td>Uncalibrated, noisy, not actionable</td>
+<td>Binary pass/fail per failure mode, with a critique [H2]</td>
+</tr>
+<tr>
+<td>Trusting an LLM judge without measuring it</td>
+<td>Judge may agree with you 60% of the time</td>
+<td>TPR/TNR on a held-out human-labeled test set [S1][S2]</td>
+</tr>
+<tr>
+<td>Exact-path trajectory matching</td>
+<td>Penalizes valid alternative solutions</td>
+<td>Grade outcomes plus constraints [A1]</td>
+</tr>
+<tr>
+<td>Single-trial agent scores</td>
+<td>Hides inconsistency</td>
+<td>Multiple trials; pass^k [A1][T1]</td>
+</tr>
+<tr>
+<td>Eval set only contains the happy path</td>
+<td>Agent over-triggers actions</td>
+<td>Balanced positive and negative cases [A1]</td>
+</tr>
+<tr>
+<td>Never reading transcripts</td>
+<td>Grader bugs look like agent bugs, or vice versa</td>
+<td>Read samples every run [A1]</td>
+</tr>
+<tr>
+<td>Saturated eval still used as the "progress" metric</td>
+<td>No signal</td>
+<td>Graduate it to regression; add harder tasks [A1]</td>
+</tr>
+<tr>
+<td>Using public benchmark rank to choose your model</td>
+<td>Benchmarks ≠ your users, tools or policies</td>
+<td>Run your own suite on candidate models (<a href="benchmarks.html">benchmarks.md</a>)</td>
+</tr>
+<tr>
+<td>Optimizing against the eval with no held-out split</td>
+<td>Overfits to the eval</td>
+<td>Train/test split; accept a change only if both improve [A3]</td>
+</tr>
+<tr>
+<td>Datasets and graders living only in a SaaS UI</td>
+<td>Vendor risk (OpenAI Evals shutdown, Humanloop sunset)</td>
+<td>Keep them in git; export regularly; use OTel tracing</td>
+</tr>
+<tr>
+<td>Changing the judge model silently</td>
+<td>Scores shift with no product change</td>
+<td>Pin and version judges; re-calibrate on upgrade</td>
+</tr>
+<tr>
+<td>Letting an auto-eval agent design evals before anyone has looked at data</td>
+<td>Evaluators don't match real failures</td>
+<td>Do human error analysis first; review generated graders as code [H3]</td>
+</tr>
+</tbody>
+</table></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

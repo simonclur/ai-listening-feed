@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What&#x27;s new: LLM selection, baseline Sep–Dec 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
+<nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
+<a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="whats-new-llm-selection-baseline-sepdec-2026">What's new: LLM selection, baseline Sep–Dec 2026</h1>
+<p>Last updated: 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order. Each was checked against a live source on 2026-12-10. Full model details are in <a href="../landscape.html">landscape.md</a>.</p>
+<h2 id="headline-themes">Headline themes</h2>
+<ol>
+<li><strong>A new generation from every major lab in one quarter.</strong> Claude 5.5 and Fable 5.2, GPT-6 (Astra / Sol / Terra / Luna) and Gemini 4 (Carbon / Neon / Hydrogen / Live).</li>
+<li><strong>Big price cuts at both ends.</strong><ul>
+<li>Frontier models are now $8/$40 (Fable 5.2, GPT-6.2 Astra).</li>
+<li>Small models are now $0.10/$0.50 (Haiku 5.5, GPT-6 Luna).</li>
+</ul>
+</li>
+<li><strong>Many retirements land between Dec 2026 and Feb 2027.</strong> This affects OpenAI 4o/4.1/o3 and older voice models, Gemini 2.5, Claude Sonnet 4.5 and Opus 4.5, and Kimi K2.</li>
+<li><strong>Older benchmarks are saturated.</strong> SWE-bench Verified, τ²-bench, ARC-AGI-2 and GPQA no longer separate the frontier. Attention has moved to Terminal-Bench 4.x, ARC-AGI-3, SWE Atlas and MCP Atlas.</li>
+</ol>
+<hr />
+<h2 id="items">Items</h2>
+<ul>
+<li>
+<p><strong>2026-09-02 · Google: Gemini 3.8 Flash GA ($0.75 / $3.75).</strong></p>
+<ul>
+<li><em>Why it matters:</em> A strong fast tier. <strong>The price doubles to $1.50 / $7.50 on 2027-01-01</strong>, so budget for it now.</li>
+<li><em>Source:</em> <a href="https://aistudio.google.com/docs/pricing">Gemini pricing</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-03 · OpenAI: GPT-6 Astra released ($10 / $50); GA on Bedrock 2026-09-08.</strong></p>
+<ul>
+<li><em>Why it matters:</em> The first GPT-6 model, and it reached AWS within days. OpenAI models are no longer an Azure-only option.</li>
+<li><em>Sources:</em> <a href="https://developers.openai.com/api/docs/changelog">OpenAI changelog</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/">AWS</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-10 · OpenAI: <code>gpt-live-1</code> (full-duplex voice) GA, at $0.05 per active minute.</strong></p>
+<ul>
+<li><em>Why it matters:</em> A new voice-to-voice option for conversational customer experience. It is on Azure; the 1.1 version (2026-11-19) is not yet.</li>
+<li><em>Source:</em> <a href="https://developers.openai.com/api/docs/changelog">OpenAI changelog</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-22 · Anthropic: Claude Opus 5.5 ($4 / $20, down from $5 / $25).</strong></p>
+<ul>
+<li><em>What:</em> Thinking can't be disabled (default effort <code>medium</code>). Forced <code>tool_choice</code> is removed. Fast mode costs $8 / $40.</li>
+<li><em>Why it matters:</em> Anthropic's recommended default, and it is Azure-hosted on Foundry. Vendor claim: Fable 5.1-level quality at about 40% lower cost than Opus 5. Independently it ties for #1 on Arena WebDev (1817) and is #2 on Terminal-Bench 4.1.</li>
+<li><em>Sources:</em> <a href="https://www.anthropic.com/claude-opus-5-5">Anthropic</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-22 · OpenAI: GPT-6 Sol and GPT-6 Luna released. Luna costs $0.10 / $0.50, with reasoning effort from <code>none</code> up.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Luna replaces the "nano" role at very low cost. It is also the recommended replacement for GPT-4o and 4.1.</li>
+<li><em>Source:</em> <a href="https://developers.openai.com/api/docs/pricing">OpenAI pricing</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-28 · Anthropic: Claude Sonnet 5.5 ($2 / $10; cache reads halved to $0.10).</strong></p>
+<ul>
+<li><em>What:</em> Vendor scores: Terminal-Bench 4.0 70.6%, ahead of Opus 5.5. More than 30% faster than Sonnet 5. A new <code>between_tools</code> mode replaces "thinking disabled".</li>
+<li><em>Why it matters:</em> The default specialist sub-agent tier. It is strongest at low/medium effort; at max effort it can cost more per task than Opus.</li>
+<li><em>Sources:</em> <a href="https://www.anthropic.com/claude-sonnet-5-5">Anthropic</a> · <a href="https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/">The Batch</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-30 · Anthropic deprecates Claude Sonnet 4.5. It was retired 2026-11-30.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Any code still pinned to <code>claude-sonnet-4-5</code> now fails on the Claude API and Foundry. It remains on Bedrock <code>bedrock-runtime</code> only.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Deprecations</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-09-30 · Cohere Embed 5 Pro / Fast GA ($0.12 / $0.08 per 1M text tokens, 128K context, on Microsoft Foundry).</strong></p>
+<ul>
+<li><em>Why it matters:</em> A current multimodal embedding model available on Azure, for retrieval in RAG and customer-experience apps.</li>
+<li><em>Source:</em> <a href="https://cohere.com/blog/embed-5">Cohere</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-06 · Mistral Large 4 public preview (1.05T total / 52B active, 1M context, $0.70 / $2.10).</strong></p>
+<ul>
+<li><em>Why it matters:</em> A low-cost, EU-vendor, open-weight frontier option with tool calling, in preview on Azure. On 2026-10-31 Mistral also deprecated Large 3 and Medium 3.5, which retire 2027-04-30.</li>
+<li><em>Sources:</em> <a href="https://docs.mistral.ai/models/mistral-large-4-0">Mistral docs</a> · <a href="https://docs.mistral.ai/resources/release-notes">release notes</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-07 · Anthropic: Claude Haiku 5.5 ($0.10 / $0.50 up to 100K tokens; 1M context; effort control).</strong></p>
+<ul>
+<li><em>What:</em> Vendor scores: OSWorld 2.1 72.4%, Terminal-Bench 4.0 39.2% (Haiku 4.5: 0%). Pitched for sub-agents and live support.</li>
+<li><em>Why it matters:</em> About 90% cheaper than Haiku 4.5 below 100K tokens. It changes the economics of routing, classification and compaction sub-agents. It is Azure-hosted on Foundry.</li>
+<li><em>Source:</em> <a href="https://www.anthropic.com/claude-haiku-5-5">Anthropic</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-14 · OpenAI announces shutdown of GPT-4o, 4o-mini, 4.1 and 4.1-mini on 2027-01-14. On Azure: 2027-04-14.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Migration deadline for many production chat and customer-experience bots. The recommended replacement is <code>gpt-6-luna</code>.</li>
+<li><em>Sources:</em> <a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecations</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure retirements</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-15 · Meta releases Muse Spark Open (816B total / 42B active, 1M context) on Hugging Face, Microsoft Foundry, SageMaker and Model Garden.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Meta's main open-weight model is now Muse, not Llama. It uses a custom "Muse Model License", so it needs legal review.</li>
+<li><em>Source:</em> <a href="https://research.meta.ai/blog/muse-spark-open">Meta</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-23 · OpenAI shuts down <code>o1</code>, <code>o1-pro</code>, <code>o3-mini</code> and <code>o4-mini</code>. <code>o3</code>, <code>o3-pro</code> and the <code>gpt-5</code> / mini / nano / pro models follow on 2026-12-11.</strong></p>
+<ul>
+<li><em>Why it matters:</em> The o-series has been folded into GPT-6 effort levels, with no successor of its own.</li>
+<li><em>Source:</em> <a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecations</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-26 · OpenAI: GPT-6.1 Terra ($1 / $5; reasoning can be turned off).</strong></p>
+<ul>
+<li><em>Why it matters:</em> A mid-tier model that can skip reasoning, which suits low-latency chat turns. It is on Azure Data Zone.</li>
+<li><em>Source:</em> <a href="https://developers.openai.com/api/docs/pricing">OpenAI pricing</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-27 · Grok 4.7 GA on Vertex. It is also GA on Azure Foundry and on Bedrock.</strong></p>
+<ul>
+<li><em>Why it matters:</em> The only non-Anthropic frontier-adjacent model on all three clouds. Priced at $2 / $6.</li>
+<li><em>Sources:</em> <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes">Vertex release notes</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure retirements</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-10-31 · Moonshot closes Kimi K2 to new users; all K2 models retire by the end of Dec 2026.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Azure Foundry still sells only K2.5, K2.6 and K2.7-Code. Kimi K3.1 Pro (the open-weights leader, AA Index 47) is on Bedrock but not yet sold by Azure.</li>
+<li><em>Sources:</em> <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro on Hugging Face</a> · <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability">Azure models</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-09 · Anthropic: Claude Fable 5.2 and Mythos 5.2 ($8 / $40, 20% below Fable 5.1).</strong></p>
+<ul>
+<li><em>What:</em> Fable 5.2 now tops the AA Intelligence Index (65), ARC-AGI-3 Standard (81.2%), HLE (74.3%), Arena WebDev (1817) and Arena Agent Index (1432).</li>
+<li><em>Why it matters:</em> It is the strongest independently measured model. On Foundry it is hosted on Anthropic only, and on Bedrock it is <code>bedrock-runtime</code> only.</li>
+<li><em>Sources:</em> <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Anthropic</a> · <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> · <a href="https://arcprize.org/leaderboard">ARC Prize</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-10 · Google: Gemini 4 Carbon GA. The introductory price of $2 / $10 ran to 11-30; it has been $4 / $20 since 12-01.</strong></p>
+<ul>
+<li><em>Why it matters:</em> #1 on Arena Text (1527) and Scale MultiChallenge. Still not available on Azure or Bedrock. Gemini 4 Argon requests will route to Carbon from 2026-12-15.</li>
+<li><em>Sources:</em> <a href="https://aistudio.google.com/docs/changelog">Gemini changelog</a> · <a href="https://arena.ai/leaderboard/chat/text">arena.ai</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-12 / 11-18 · Google: Gemini 4 Hydrogen ($1.50 / $7.50) and Gemini 4 Neon ($3 / $15) GA, also on Vertex.</strong></p>
+<ul>
+<li><em>Why it matters:</em> This completes Google's tiering. Neon reaches AA Index 62 at xhigh effort for less than Carbon.</li>
+<li><em>Source:</em> <a href="https://aistudio.google.com/docs/pricing">Gemini pricing</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-16 · Alibaba: Qwen4-Max (2.4T total / 71B active, 1M context, $1.50 / $4.50). On about 12-08 the open Qwen4-35B-A3B followed (Apache 2.0).</strong></p>
+<ul>
+<li><em>Why it matters:</em> Qwen4-35B-A3B is a permissively licensed, 3B-active model with a reasoning off-switch. That makes it a good self-hosted sub-agent.</li>
+<li><em>Sources:</em> <a href="https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max">Alibaba Cloud</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-17 · OpenAI: GPT-6.2 Astra ($8 / $40) and GPT-6.2 Sol ($2 / $10). Background processing at 30–40% off replaces Flex.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Same list prices as Fable 5.2 and Sonnet 5.5, and available on Azure Foundry. Astra holds #1 on ARC-AGI-2 (95.8%). Tool calling on these models requires the Responses API.</li>
+<li><em>Sources:</em> <a href="https://developers.openai.com/api/docs/changelog">OpenAI changelog</a> · <a href="https://arcprize.org/leaderboard">ARC Prize</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-17 · Terminal-Bench 4.1: a GitHub Copilot "Copilot Fusion" harness takes #1 (71.2%), ahead of Claude Code with Opus 5.5 or Fable 5.2 (65.8%).</strong></p>
+<ul>
+<li><em>Why it matters:</em> Scores depend on the agent harness as much as on the model. Compare model plus harness, not model alone.</li>
+<li><em>Source:</em> <a href="https://www.tbench.ai/leaderboard">tbench.ai</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-17 · Microsoft Ignite: MAI Code 2 / Code 2 Flash, MAI Cyber 2 Flash and MAI Realtime 1 (speech-to-speech from $0.01/min).</strong></p>
+<ul>
+<li><em>Why it matters:</em> More first-party Azure options, though still no general-purpose MAI chat model beyond MAI-Thinking-1 (preview).</li>
+<li><em>Source:</em> <a href="https://news.microsoft.com/source/asia/features/microsoft-ignite-2026/?lang=ja">Microsoft</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-11-23 · Anthropic deprecates Claude Opus 4.5; it retires 2027-01-22.</strong></p>
+<ul>
+<li><em>Why it matters:</em> The recommended replacement is <code>claude-opus-5-5</code>, which is cheaper ($4 vs $5 input).</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Deprecations</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-12-01 · Amazon: Ergo-1.0 on Bedrock (1.1T total / 55B active, 1M context, $1 / $3, always reasons, open weights under a custom licence). Google: Gemini 2.5 Pro and 2.5 Flash requests reroute to newer models.</strong></p>
+<ul>
+<li><em>Why it matters:</em> Ergo replaces Nova as Amazon's flagship. Teams on Gemini 2.5 have been moved to new models without opting in.</li>
+<li><em>Sources:</em> <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Bedrock Ergo card</a> · <a href="https://aistudio.google.com/docs/models">Gemini models</a></li>
+</ul>
+</li>
+<li>
+<p><strong>2026-12-02 · Google: Gemini 4 Live and Live Translate (preview). About $0.023 per minute, 0.39 s to first audio.</strong></p>
+<ul>
+<li><em>Why it matters:</em> The fastest top-scoring voice-to-voice model on AA Big Bench Audio (98.3%), at about a third of competitors' price. It is Google-only.</li>
+<li><em>Sources:</em> <a href="https://artificialanalysis.ai/speech-to-speech">Artificial Analysis</a> · <a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">VentureBeat</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="coming-up-dated">Coming up (dated)</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026-12-11</strong></td>
+<td>OpenAI <code>gpt-5*</code>, <code>o3</code> and <code>o3-pro</code> shut down</td>
+</tr>
+<tr>
+<td><strong>2026-12-15</strong></td>
+<td>Gemini 4 Argon routes to Carbon; OpenAI self-serve fine-tuning job creation ends</td>
+</tr>
+<tr>
+<td><strong>2026-12-31</strong></td>
+<td>Codestral 25.08 retires; Kimi K2 models retire (end of December)</td>
+</tr>
+<tr>
+<td><strong>2027-01-01</strong></td>
+<td>Gemini 3.8 Flash price doubles</td>
+</tr>
+<tr>
+<td><strong>2027-01-06</strong></td>
+<td>OpenAI <code>tts-1</code> and <code>gpt-4o-mini-tts</code> shut down</td>
+</tr>
+<tr>
+<td><strong>2027-01-14</strong></td>
+<td>OpenAI GPT-4o and GPT-4.1 shut down (on Azure: 2027-04-14)</td>
+</tr>
+<tr>
+<td><strong>2027-01-20</strong></td>
+<td>OpenAI old <code>gpt-realtime</code> models shut down</td>
+</tr>
+<tr>
+<td><strong>2027-01-22</strong></td>
+<td>Claude Opus 4.5 retires</td>
+</tr>
+<tr>
+<td><strong>2027-02-26</strong></td>
+<td>OpenAI Whisper and <code>gpt-4o-transcribe</code> shut down</td>
+</tr>
+</tbody>
+</table></article></div></div></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>

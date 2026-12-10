@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agentic AI monthly: December 2026 (baseline edition) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../feed.xml">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a0a0a6;--card:#1e1e20;--line:#333;--accent:#f08a4b;--chip:#2a2a2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;padding:.9em 1.2em}
+header.site .brand{font-weight:700;font-size:1.15em;color:var(--fg)}header.site nav a{margin-right:1em;font-size:.95em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.2em}main.wrap{padding-top:1.5em;padding-bottom:3em}
+.tagline{color:var(--muted);margin:.2em 0 1.5em}
+h1{font-size:1.9em;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:1.8em}
+.edition-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top ol{padding-left:1.3em}.top li{margin:.55em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;display:flex;flex-direction:column}
+.card h3{margin:.1em 0 .5em;font-size:1.1em}.card ul{padding-left:1.1em;margin:.2em 0 .8em}.card li{margin:.35em 0;font-size:.95em}
+.card .more{margin-top:auto;font-size:.9em;display:flex;gap:1.2em;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.05em .7em;font-size:.82em;color:var(--muted);margin:0 .3em .3em 0}
+.archive li{margin:.3em 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2em 1.6em}
+article table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9em;margin:1em 0}
+article th,article td{border:1px solid var(--line);padding:.35em .6em;vertical-align:top}article th{background:var(--chip);text-align:left}
+article code{background:var(--chip);padding:.05em .3em;border-radius:4px;font-size:.9em}article pre{background:var(--chip);padding:.8em;overflow-x:auto;border-radius:8px}
+article pre code{background:none;padding:0}
+.crumbs{font-size:.9em;color:var(--muted);margin-bottom:1em}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5em}@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside.side{font-size:.92em}aside.side ul{list-style:none;padding:0;margin:0 0 1.2em}aside.side li{margin:.3em 0}aside.side .on{font-weight:700;color:var(--fg)}
+footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);padding:1.2em 0;margin-top:2em}
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html">Agentic AI Radar</a>
+<nav><a href="../index.html">Latest</a><a href="../index.html#topics">Topics</a><a href="../index.html#archive">Archive</a>
+<a href="../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../index.html">Latest</a> › <a href="../index.html#archive">Archive</a> › December 2026</div><article><h1 id="agentic-ai-monthly-december-2026-baseline-edition">Agentic AI monthly: December 2026 (baseline edition)</h1>
+<p><em>Coverage 2026-09-01 → 2026-12-10 · Generated 2026-12-10 · First edition: a ~3-month baseline. From January, each edition covers one month.</em></p>
+<h2 id="the-month-in-5-bullets">The month in 5 bullets</h2>
+<ol>
+<li><strong>OpenAI left hosted evals.</strong> OpenAI Evals went read-only on 31 Oct and shut down on 30 Nov 2026, along with Agent Builder. OpenAI points users to promptfoo, which it agreed to buy in March. Keep datasets and graders in your own repo. (<a href="../topics/eval-frameworks/updates/2026-12.html">eval update</a>)</li>
+<li><strong>"Decision models" are a new, cheap kind of judge.</strong> These AI models return a fixed answer with a confidence score instead of free text: TypeSafe Jev (Sep), OpenAI Decisions API (generally available Oct) and Microsoft-Decision-1.1. MLflow, DeepEval, Phoenix and Braintrust supported them within weeks. They cost roughly 100× less than generative judges for yes/no checks, but you have to tune the thresholds yourself.</li>
+<li><strong>Simulated users are too easy, and the field has started measuring it.</strong> A run of papers (UserProxyBench, CUE, StressSim, a new method for evaluating simulators) shows default AI-played users inflate agent scores. Swapping only the simulator moved results by about 15 points, and optimised uncooperative users cut τ-bench consistency (pass^4) by up to 69%. (<a href="../topics/agent-personas/updates/2026-12.html">personas update</a>)</li>
+<li><strong>τ-bench 2.0 (19–20 Oct) brought voice and six languages to the reference customer-service benchmark.</strong> Korean scored 14.7 points and Mandarin 8.4 points below English. Scores can't be compared with 1.x because the default voice simulator changed.</li>
+<li><strong>Auto-eval agents shipped everywhere, and practitioners pushed back.</strong> Examples: Anthropic's <code>build-eval</code>/<code>hillclimb</code>, LangSmith Engine v2, Foundry's optimizer and Arize's Eval Health. Hamel Husain's review: they skip error analysis, so "I wouldn't use it yet."</li>
+</ol>
+<h2 id="by-topic">By topic</h2>
+<h3 id="eval-test-frameworks-full-update">EVAL test frameworks → <a href="../topics/eval-frameworks/updates/2026-12.html">full update</a></h3>
+<ul>
+<li><strong>Funding and acquisitions:</strong> LangChain raised a $300M Series C (Nov) and rebuilt LangSmith around a persistent "agent record". Haize Labs was reportedly acquired (unverified). Ragas resumed releases under a new GitHub organisation.</li>
+<li><strong>Multi-turn evaluation is now in the big platforms:</strong> Microsoft Foundry multi-turn evaluation went into public preview (Ignite, 20 Nov), and DeepEval added phone/SIP voice connectors. At AWS re:Invent, Amazon Connect gained per-agent evaluation scoring (no AWS primary source found yet).</li>
+<li><strong>Releases to note:</strong> Terminal-Bench 4.1 (9 Nov), MLflow 3.18 (4 Nov), Phoenix 22 / phoenix-evals 4.0 (has breaking changes), promptfoo 0.127 (2 Dec), garak 0.18 (4 Dec), and Braintrust Trace Lake, Patterns and Loop-in-Slack.</li>
+</ul>
+<h3 id="agent-personas-user-simulation-full-update">Agent personas &amp; user simulation → <a href="../topics/agent-personas/updates/2026-12.html">full update</a></h3>
+<ul>
+<li><strong>Personas defined by data, not adjectives:</strong> a 23-dimension persona vector, personas defined by measurable style rates, and personas calibrated from embeddings of real sessions (CUE) all beat "angry customer"-style prompts.</li>
+<li><strong>Tooling:</strong> LangWatch Scenario 2.0 (7 Dec, has breaking changes), PyRIT 1.2.x, Google ADK 2.16 (simulates users on voice calls), and DeepEval persona and noise settings for voice. Just before the window: Vapi Simulations (Aug) and Coval's $28M Series A (Jun).</li>
+<li><strong>Coming up:</strong> the NeurIPS workshop on grounded user simulation (12 Dec, Paris) should bring a wave of papers and code.</li>
+</ul>
+<h3 id="agent-frameworks-sdks-platforms-full-update">Agent frameworks, SDKs &amp; platforms → <a href="../topics/agent-frameworks/updates/2026-12.html">full update</a></h3>
+<ul>
+<li><strong>Vendors now host the agent loop:</strong> Claude Managed Agents added multi-agent workflows, a self-hosted option and Bedrock availability (Oct–Dec). Foundry hosted agents, AWS's AgentCore and Strands harnesses, and OpenAI's Agents API all expanded too.</li>
+<li><strong>Products closed:</strong> OpenAI shut down Agent Builder on 30 Nov, and Microsoft archived AutoGen's repo. Microsoft Agent Framework (GA since April) and the OpenAI Agents SDK are the routes that remain.</li>
+<li><strong>Durable execution and standards:</strong> Temporal's integrations with six agent frameworks went GA (30 Oct), but there's none for the Claude Agent SDK. A2A 1.0 now sits beside MCP in the Linux Foundation's Agentic AI Foundation. Copilot Studio added MCP/A2A channels and a Customer Conversation mode for contact centres (preview).</li>
+</ul>
+<h3 id="which-llm-for-what-full-update">Which LLM for what → <a href="../topics/llm-selection/updates/2026-12.html">full update</a></h3>
+<ul>
+<li><strong>A new generation from every major lab in one quarter:</strong> Claude Fable 5.2 and the 5.5 family, OpenAI GPT-6.x (Astra/Sol/Terra/Luna), Google Gemini 4. Fable 5.2 leads the independent indexes (Artificial Analysis 65, ARC-AGI-3 81.2%).</li>
+<li><strong>Prices fell at both ends:</strong> frontier models now cost $8/$40 per million tokens (Fable 5.2, GPT-6.2 Astra) and Opus 5.5 $4/$20. Small models are down to $0.10/$0.50 (Haiku 5.5, GPT-6 Luna).</li>
+<li><strong>Plan migrations now:</strong> o3 retires 11 Dec; GPT-4o/4.1 on 14 Jan (14 Apr on Azure); Opus 4.5 on 22 Jan. Gemini 3.8 Flash doubles in price on 1 Jan. SWE-bench Verified, τ²-bench and ARC-AGI-2 are saturated, so weight Terminal-Bench 4.x, ARC-AGI-3 and your own evals.</li>
+</ul>
+<h2 id="try-this-month">Try this month</h2>
+<ol>
+<li><strong>Measure how hard your own simulated users are.</strong> Run a few existing test conversations with two different simulator models. If pass rates differ by more than about 5 points, pin the simulator and add a check that it sticks to its persona (<a href="../topics/agent-personas/persona-design.html">persona-design.md</a>).</li>
+<li><strong>Add a "difficult but legitimate customer" persona pack:</strong> impatient, holds back information, changes their mind, threatens to walk away. Report pass^3 alongside pass@1.</li>
+<li><strong>Trial a decision model as a judge</strong> on one yes/no criterion (e.g. "was the escalation policy followed?"). Calibrate it against about 50 human labels before you trust it.</li>
+</ol>
+<h2 id="listen">Listen</h2>
+<p>Your new <strong>AI Listening</strong> feed (<a href="https://simonclur.github.io/ai-listening-feed/library.html">setup</a>). Top picks from <a href="https://simonclur.github.io/ai-listening-feed/library.html">week 50</a>:
+- <strong>Agentic Conversations: Testing and Designing Voice Agents for Production</strong> (32 min): simulated-caller testing in practice.
+- <strong>Vanishing Gradients: Verification-Driven Development</strong> (81 min): how you know your agent got it right.
+- <strong>The Interface (BBC): Cryptography is cracking</strong> (27 min): the month's biggest AI story, clearly explained.</p>
+<h2 id="watchlist-changes">Watchlist changes</h2>
+<ul>
+<li><strong>New:</strong> the radar (<code>radar/feeds.yaml</code>, now 348 checked feeds) and per-topic watchlists were created, including the two new topics, agent frameworks and which LLM for what.</li>
+<li><strong>Stale or dead:</strong> the Qwen blog feed (last post Sep 2025) and the Gradient Dissent podcast (Aug 2026). smol.ai's own feed stopped in Sep 2026, but AI News still comes through the Latent Space feed.</li>
+<li><strong>Blocked:</strong> Reddit (403/429) and xAI's site block automated reads.</li>
+<li><strong>Check by hand:</strong> the X and LinkedIn handles in the "People to follow" sections are from memory.</li>
+</ul></article></main>
+<footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
+</body></html>
