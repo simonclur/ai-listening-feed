@@ -1,0 +1,610 @@
+{
+ "episodes": [
+  {
+   "guid": "2d465eda-30a9-4953-af2a-484d98da9253",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "Multi-Cloud LLM Routing and Context-Aware Coding Agents",
+   "published": "2026-11-16",
+   "duration_min": 29,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/Multi-Cloud-LLM-Routing-and-Context-Aware-Coding-Agents-e3sfhmn",
+   "source": "show notes",
+   "summary": "Engineers from Cloudflare and Miro on building AI 'software factories': AI gateways that route the same model across regions, clouds and providers while respecting rate limits and data-residency rules, agent stacks, AI code review, and feeding merge/reject signals back into agents.",
+   "key_points": [
+    "A model call is no longer simple: one routing layer pools rate limits and data-residency rules (e.g. EU-only models for German customers).",
+    "Cloudflare's agent stack: AI Gateway, Agents SDK, Flue, Cloudflare OS.",
+    "AI code review powered by an internal engineering codex written only for agents.",
+    "Miro's overnight bot opens fix PRs from production logs. About half get merged, and that signal teaches the system what people care about.",
+    "Agent experience as a new discipline."
+   ],
+   "products": [
+    "Cloudflare AI Gateway",
+    "Cloudflare Agents SDK",
+    "Flue",
+    "Cloudflare OS",
+    "Miro Sidekicks"
+   ],
+   "models": [],
+   "technologies": [
+    "LLM routing",
+    "AI gateway",
+    "data residency",
+    "AI code review",
+    "feedback loops"
+   ],
+   "themes": [
+    "model routing and multi-provider",
+    "AI gateways",
+    "coding agents",
+    "learning from user feedback"
+   ],
+   "people": [
+    "Matt Carey (Cloudflare)",
+    "Scott Crooks (Miro)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Architects designing a multi-provider LLM layer or an AI gateway."
+  },
+  {
+   "guid": "substack:post:219474705",
+   "show_id": "lennys-podcast",
+   "show": "Lenny's Podcast",
+   "title": "Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)",
+   "published": "2026-11-08",
+   "duration_min": 59,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/lennys-podcast-product-career-growth/id1627920305",
+   "link": "https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier",
+   "source": "show notes",
+   "summary": "Google's head of product for Gemini and other frontier models on how models are really built, Google's full-stack AI strategy, what PMs do inside a frontier lab, a 60-20-20 framework for balancing what works now and what's almost working, and how to write your first eval.",
+   "key_points": [
+    "Model development is part engineering, part 'potions class'.",
+    "60-20-20: balance shipping what works now with bets on what's almost working.",
+    "How to write your first eval, from a PM's perspective.",
+    "Why great PMs are becoming more valuable in AI product teams."
+   ],
+   "products": [
+    "Google Gemini",
+    "Nano Banana",
+    "Genie",
+    "Veo",
+    "Lyria"
+   ],
+   "models": [
+    "Gemini"
+   ],
+   "technologies": [
+    "evals",
+    "multimodal models",
+    "AI product management"
+   ],
+   "themes": [
+    "evals for product teams",
+    "AI product strategy",
+    "AI product management"
+   ],
+   "people": [
+    "Tulsee Doshi (Google)",
+    "Lenny Rachitsky (host)"
+   ],
+   "good_for": "Product managers and leads starting to own evals for AI features."
+  },
+  {
+   "guid": "eed8f8c6-d88e-11f1-8b73-637e085f73d5",
+   "show_id": "training-data",
+   "show": "Training Data (Sequoia)",
+   "title": "A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning",
+   "published": "2026-11-05",
+   "duration_min": 32,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/training-data/id1750736528",
+   "link": "https://podcasts.apple.com/gb/podcast/training-data/id1750736528",
+   "source": "show notes",
+   "summary": "Trajectory's co-founder on moving beyond 'pseudo continual learning' (offline batch updates) to models that learn continuously from real-world use, and on making it practical for any company to train its own model on its own data.",
+   "key_points": [
+    "Today's agents update in offline batches, like a paper map you can't reroute mid-trip.",
+    "A GRPO variant that learns from single real-world rollouts instead of simulated replays.",
+    "A meta-grader that improved data efficiency 100×.",
+    "Case study: Harvey trained a model 6× cheaper than frontier, improving an open baseline 4× on its own legal benchmark.",
+    "Continual learning vs recursive self-improvement; builders as 'gardeners'."
+   ],
+   "products": [
+    "Trajectory",
+    "Harvey",
+    "Windsurf SWE-1"
+   ],
+   "models": [],
+   "technologies": [
+    "continual learning",
+    "reinforcement learning (GRPO)",
+    "graders and reward models",
+    "custom model training"
+   ],
+   "themes": [
+    "learning from real-world feedback",
+    "data flywheel",
+    "training your own model",
+    "evals as graders"
+   ],
+   "people": [
+    "Ronak Malde (Trajectory)",
+    "Pat Grady",
+    "Lauren Reeder (Sequoia)"
+   ],
+   "good_for": "Teams designing feedback loops so a product learns from expert and user corrections."
+  },
+  {
+   "guid": "77a318c9-eccb-4e7e-a50a-ee340b7a2e23",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "Cut One AI Cost and Two More Grow Back",
+   "published": "2026-11-05",
+   "duration_min": 42,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/Cut-One-AI-Cost-and-Two-More-Grow-Back-e3rqqra",
+   "source": "show notes",
+   "summary": "Prosus's Director of AI on what AI really costs once thousands of employees use agents: moving off pure cloud APIs at scale, greedy harnesses and sandboxes, context control and basic model routing as the cheapest wins, fine-tuning small models for repetitive work, and the risk of committing to a single vendor.",
+   "key_points": [
+    "Cloud-API-only breaks down at large-company scale.",
+    "Cheapest wins: control context and run a basic model router.",
+    "Fine-tuning small models pays off for repetitive tasks such as data analytics; eval suites come as a by-product.",
+    "Committing to a single vendor or open-source project is a bigger bet than it looks.",
+    "Even if models froze today there's about two years of value left to extract."
+   ],
+   "products": [
+    "Prosus"
+   ],
+   "models": [],
+   "technologies": [
+    "model routing",
+    "fine-tuning small models",
+    "agent harnesses",
+    "sandboxes",
+    "context management"
+   ],
+   "themes": [
+    "AI unit economics",
+    "LLM vendor lock-in",
+    "model routing",
+    "evals"
+   ],
+   "people": [
+    "Ioannis Zempekakis (Prosus)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Leaders weighing AI cost, model routing and single-vendor dependency."
+  },
+  {
+   "guid": "9f1fa152-3cec-4fb9-b6ee-b5ff2d0ce3a3",
+   "show_id": "chain-of-thought",
+   "show": "Chain of Thought: AI Agents, Infrastructure & Engineering",
+   "title": "How Cisco Secures Personal AI Assistants for 90,000 Employees | DJ Sampath",
+   "published": "2026-10-29",
+   "duration_min": 44,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/chain-of-thought-ai-agents-infrastructure-engineering/id1776879655",
+   "link": "https://chainofthought.show/podcast/80-how-cisco-secures-personal-ai-assistants-for-90-000-employees-dj-sampath/",
+   "source": "show notes",
+   "summary": "Cisco's SVP of AI software on what had to be in place before giving 90,000 employees a personal AI agent: scanning every prompt, sandboxing each agent, multi-tenancy, scanning the skills and tools people bring in, and deciding which identities an agent may act as.",
+   "key_points": [
+    "Pre-rollout requirements for enterprise-wide personal agents (MyAgent).",
+    "Prompt injection by email: the first integration everyone builds is the riskiest.",
+    "Cisco's AI security taxonomy, DefenseClaw, and Project Quarry (an open-source language for describing agent behaviour and policy).",
+    "Per-engineer PR bots reviewing agent-written code; skills files reworked with each model generation.",
+    "Defenders now need to move at agent speed when exploits appear minutes after a CVE."
+   ],
+   "products": [
+    "Cisco MyAgent",
+    "DefenseClaw",
+    "Project Quarry",
+    "OpenAI Codex"
+   ],
+   "models": [],
+   "technologies": [
+    "agent sandboxing",
+    "prompt scanning",
+    "agent identity",
+    "skills and tool scanning",
+    "PR review bots"
+   ],
+   "themes": [
+    "agent security",
+    "agent permissions and identity",
+    "prompt injection",
+    "enterprise agent rollout"
+   ],
+   "people": [
+    "DJ Sampath (Cisco)",
+    "Conor Bronsdon (host)"
+   ],
+   "good_for": "Security and platform leads planning agent permissions, identity and guardrails."
+  },
+  {
+   "guid": "b180c746-48fb-4ab7-9518-005ef95d2cfa",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "Bridging the Gap Between AI Builders and Domain Experts",
+   "published": "2026-10-12",
+   "duration_min": 23,
+   "week": "2026-W50 (catch-up)",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/Bridging-the-Gap-Between-AI-Builders-and-Domain-Experts-e3qcjqm",
+   "source": "show notes",
+   "summary": "Standard Agents' co-founder argues for thousands of tiny, tightly scoped domain-specific agents rather than one do-everything agent, with standards pinned to agents as metadata. Also: agent cost surprises, the agent-marketplace debate, and getting domain experts and AI builders to meet in the middle.",
+   "key_points": [
+    "Small, scoped agents as a forcing function: a microservices mindset for agent design.",
+    "Standards as metadata that travels with an agent into its harness.",
+    "Agents as tools vs a big-brain router; how to keep track of a thousand agents.",
+    "Watch for runaway costs from agents polling every few minutes.",
+    "Domain experts and AI builders still need to meet in the middle."
+   ],
+   "products": [
+    "Standard Agents"
+   ],
+   "models": [],
+   "technologies": [
+    "domain-specific agents",
+    "agent skills",
+    "agent orchestration"
+   ],
+   "themes": [
+    "capturing domain expertise in agents",
+    "multi-agent architecture",
+    "agent marketplaces"
+   ],
+   "people": [
+    "Justin Schroeder (Standard Agents)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Teams deciding between one orchestrator agent and many specialist agents."
+  },
+  {
+   "guid": "urn:bbc:podcast:m0036dml",
+   "show_id": "bbc-the-interface",
+   "show": "The Interface (BBC)",
+   "title": "Cryptography is cracking: is your data safe?",
+   "published": "2026-12-09",
+   "duration_min": 27,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/the-interface/id1870822992",
+   "link": "http://www.bbc.co.uk/programmes/m0036dml",
+   "source": "show notes",
+   "summary": "After Anthropic and OpenAI announced AI-found weaknesses in widely used cryptography, Alex Stamos explains in plain English what is actually at risk, what the US push to post-quantum cryptography means, and why AI finding old software bugs at scale is the bigger problem.",
+   "key_points": [
+    "What the cryptography announcements do and don't mean for everyday security.",
+    "The government's warning to move to post-quantum systems.",
+    "Bigger risk: AI finding decades-old bugs and helping attackers exploit them at scale.",
+    "Practical advice: password managers, passkeys, protecting relatives from AI-powered scams."
+   ],
+   "products": [],
+   "models": [],
+   "technologies": [
+    "cryptography",
+    "post-quantum cryptography",
+    "AI vulnerability discovery",
+    "passkeys"
+   ],
+   "themes": [
+    "AI security",
+    "AI and cybersecurity",
+    "frontier lab disclosures"
+   ],
+   "people": [
+    "Alex Stamos",
+    "Thomas Germain",
+    "Jessica Maddox"
+   ],
+   "good_for": "A briefing for anyone asked \"should we be worried?\" about the AI-and-cryptography news."
+  },
+  {
+   "guid": "28bff298-a54b-4695-b4dc-ed5b98ac74c3",
+   "show_id": "chain-of-thought",
+   "show": "Chain of Thought: AI Agents, Infrastructure & Engineering",
+   "title": "Your AI Agent Is a Drunk Teenager With the Car Keys",
+   "published": "2026-12-09",
+   "duration_min": 51,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/chain-of-thought-ai-agents-infrastructure-engineering/id1776879655",
+   "link": "https://share.transistor.fm/s/8b42e186",
+   "source": "show notes",
+   "summary": "Broadcom's chief technologist for VMware Cloud Foundation on governing enterprise agents like interns: give each agent an identity, a mission and a list of permitted tools, check intent at the AI gateway before tool calls reach backends, and keep audit trails. Also covers why many agentic projects get cancelled.",
+   "key_points": [
+    "Gartner forecasts that over 40% of agentic AI projects will be cancelled by the end of 2027, often because they start before the data and infrastructure are ready.",
+    "Per-agent identity, mission and permitted tools; runtime intent checks at the gateway and network; audit trails.",
+    "Controlling agents that spawn sub-agents; grouping agent fleets by intent.",
+    "Who owns what: business owner, security and platform teams. Data residency vs sovereignty. On-prem token costs.",
+    "Governing coding agents inside the organisation; human in the loop."
+   ],
+   "products": [
+    "VMware Cloud Foundation",
+    "Broadcom"
+   ],
+   "models": [],
+   "technologies": [
+    "AI gateway",
+    "agent identity and access management",
+    "audit trails",
+    "private AI infrastructure"
+   ],
+   "themes": [
+    "agent permissions and identity",
+    "AI governance",
+    "agent security",
+    "private and sovereign AI"
+   ],
+   "people": [
+    "Sabina Anja (Broadcom)",
+    "Conor Bronsdon (host)"
+   ],
+   "good_for": "Architects and security leads designing permissions and guardrails for agents."
+  },
+  {
+   "guid": "6be597fc-eefb-11f1-b75c-6701395b201d",
+   "show_id": "cognitive-revolution",
+   "show": "The Cognitive Revolution",
+   "title": "Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$",
+   "published": "2026-12-06",
+   "duration_min": 157,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/the-cognitive-revolution/id1669813431",
+   "link": "https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/",
+   "source": "show notes",
+   "summary": "TypeSafe AI's CEO on Jev, a non-text \"System 1\" decision model trained with Reinforcement Learning for Calibrated Decisions (RLCD). It takes structured program state and returns calibrated, typed decisions, treating models like reliable databases rather than chat coworkers. A crosspost from Latent Space.",
+   "key_points": [
+    "Decision models: typed, calibrated outputs for classification, routing and scoring, at much lower cost than generative models.",
+    "RLCD training; why RLHF causes mode-dropping; determinism vs robustness.",
+    "Jev API primitives, structuring programmatic decisions, calibration and fine-tuning.",
+    "Rethinking coding agents and function calling."
+   ],
+   "products": [
+    "TypeSafe Jev"
+   ],
+   "models": [
+    "Jev"
+   ],
+   "technologies": [
+    "decision models",
+    "calibrated classification",
+    "RLCD",
+    "function calling",
+    "LLM-as-judge alternatives"
+   ],
+   "themes": [
+    "cheap calibrated judges for evals",
+    "model routing",
+    "deterministic vs probabilistic AI"
+   ],
+   "people": [
+    "Diogo Almeida (TypeSafe AI)",
+    "swyx"
+   ],
+   "good_for": "Eval and platform engineers considering decision models as judges or routers. Long; skim the chapters."
+  },
+  {
+   "guid": "urn:bbc:podcast:w3ct8m9t",
+   "show_id": "bbc-global-story",
+   "show": "The Global Story (BBC World Service)",
+   "title": "Can an AI agent fix Tristan's life?",
+   "published": "2026-12-04",
+   "duration_min": 28,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/the-global-story/id1715473158",
+   "link": "http://www.bbc.co.uk/programmes/w3ct8m9t",
+   "source": "show notes",
+   "summary": "A BBC host gives an AI agent access to his phone, calendar and personal information for a month to tackle persistent everyday problems. The results surprised him. Discussed with the BBC's technology columnist.",
+   "key_points": [
+    "A real-world consumer test of delegating tasks to an agent with broad access to personal data.",
+    "Where agents saved effort and where they added stress.",
+    "Raises whether some everyday friction is worth keeping."
+   ],
+   "products": [],
+   "models": [],
+   "technologies": [
+    "consumer AI agents",
+    "personal assistants",
+    "calendar and phone integration"
+   ],
+   "themes": [
+    "agents in everyday life",
+    "agent permissions and access",
+    "user trust"
+   ],
+   "people": [
+    "Tristan Redman",
+    "Asma Khalid",
+    "Thomas Germain (BBC)"
+   ],
+   "good_for": "Non-technical colleagues; a grounded user's-eye view of what agents are like to live with."
+  },
+  {
+   "guid": "01a2423f-00a7-79b0-bbe7-94b86bb3c8ae",
+   "show_id": "latent-space",
+   "show": "Latent Space: The AI Engineer Podcast",
+   "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+   "published": "2026-12-04",
+   "duration_min": 124,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/latent-space-the-ai-engineer-podcast/id1674008350",
+   "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt",
+   "source": "transcript",
+   "summary": "The Artificial Analysis co-founders on rebuilding their Intelligence Index (v5): which supplementary numbers matter, the AA Briefcase eval for agentic knowledge work, Personality Bench (40+ personality traits per model), their reference agent harness Stirrup, the Optima custom-eval tool, and a planned gateway/router.",
+   "key_points": [
+    "Intelligence Index v5: look beyond the headline. Use AA Briefcase for agentic knowledge work, broken down into rubric and presentation-quality scores.",
+    "Personality Bench maps 40+ personality traits across models: a retail chatbot and a tutor bot need different personalities.",
+    "Stirrup is a deliberately unopinionated reference harness. Harness choice changes agent scores, so compare like with like.",
+    "Optima for custom evals on your own tasks; a gateway/router product is coming.",
+    "Item-response-theory-style capability indices (Epoch's ECI) for tracking model progress over time; how big models are used to train smaller ones."
+   ],
+   "products": [
+    "Artificial Analysis Intelligence Index v5",
+    "AA Briefcase",
+    "Personality Bench",
+    "Stirrup",
+    "Optima",
+    "Epoch Capabilities Index",
+    "GDPval"
+   ],
+   "models": [
+    "Claude Opus 5.5",
+    "Claude Haiku",
+    "Claude Fable",
+    "GPT-6 Luna",
+    "Jev",
+    "Muse",
+    "Astra",
+    "MiMo",
+    "Llama 4 Maverick"
+   ],
+   "technologies": [
+    "LLM benchmarking",
+    "agent harnesses",
+    "custom evals",
+    "model routing",
+    "item response theory"
+   ],
+   "themes": [
+    "which model for what",
+    "LLM benchmarking for your task",
+    "model personality",
+    "evals"
+   ],
+   "people": [
+    "Micah Hill-Smith",
+    "George Cameron (Artificial Analysis)",
+    "swyx",
+    "Alessio Fanelli (hosts)"
+   ],
+   "good_for": "Anyone choosing models or building a model-comparison or benchmarking harness for their own tasks."
+  },
+  {
+   "guid": "e6b9da89-d628-4b34-9d5c-b489ea299c5f",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "Testing and Designing Voice Agents for Production",
+   "published": "2026-12-03",
+   "duration_min": 32,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/Testing-and-Designing-Voice-Agents-for-Production-e3tgg3n",
+   "source": "show notes",
+   "summary": "Vapi's head of developer relations on turning a demo voice agent into one that survives real callers: simulation-based testing with many caller personalities per scenario, run in CI whenever a model changes, and conversation-design rules for voice.",
+   "key_points": [
+    "One-line prompt changes can shift an agent's whole personality, so run 10–20 simulated calls per scenario, each with its own caller persona, and score them before release.",
+    "Re-run simulations in CI on every new model version.",
+    "Cascade (speech-to-text → LLM → text-to-speech) vs full-duplex speech-to-speech models: the latter feel natural but hallucinate more, a problem in regulated industries.",
+    "Voice conversation design: silence sounds broken, say less per turn, never read long lists, let the caller end the call.",
+    "Squads (multiple specialised agents) for long calls."
+   ],
+   "products": [
+    "Vapi",
+    "Vapi Simulations",
+    "Vapi Squads"
+   ],
+   "models": [
+    "GPT-Live (full-duplex speech-to-speech)"
+   ],
+   "technologies": [
+    "voice agents",
+    "speech-to-text",
+    "text-to-speech",
+    "speech-to-speech",
+    "simulation testing",
+    "CI for AI",
+    "multi-agent handoff"
+   ],
+   "themes": [
+    "voice AI",
+    "simulated users and personas",
+    "evals in CI",
+    "conversation design",
+    "multi-agent orchestration"
+   ],
+   "people": [
+    "Amanda Martin (Vapi)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Anyone building or testing voice or chat agents; the clearest short intro to persona-driven simulation testing."
+  },
+  {
+   "guid": "substack:post:227308882",
+   "show_id": "vanishing-gradients",
+   "show": "Vanishing Gradients",
+   "title": "Verification-Driven Development: How Do You Know Your Agent Got It Right?",
+   "published": "2026-12-01",
+   "duration_min": 81,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/vanishing-gradients/id1610318868",
+   "link": "https://hugobowne.substack.com/p/verification-driven-development-how",
+   "source": "show notes",
+   "summary": "A practitioner panel on verifying work done by agents: when to use deterministic tests, when to use another agent as a checker, and what to hand to a human. Also covers telling whether a prompt change helped when the model underneath keeps changing.",
+   "key_points": [
+    "Agents compress time between steps but leave you with a 'poverty of evidence' about whether changes help.",
+    "Single-purpose code reviews: inject bugs to check that the tests catch them, audit exception handling, write pre-mortems.",
+    "Passing checks miss maintainability. Verify by running what was built and inspecting the result, not just exit codes.",
+    "Intent vs scope: an agent can understand the request and still get the size and shape of the output wrong."
+   ],
+   "products": [
+    "Ellf (Explosion)",
+    "spaCy",
+    "marimo"
+   ],
+   "models": [],
+   "technologies": [
+    "coding agents",
+    "verification",
+    "deterministic tests",
+    "LLM-as-judge",
+    "agent skills"
+   ],
+   "themes": [
+    "verifying agent output",
+    "evals for agents",
+    "AI-native engineering practice",
+    "human-in-the-loop review"
+   ],
+   "people": [
+    "Matt Honnibal",
+    "Inés Montani (Explosion)",
+    "Eleanor Berger",
+    "Vincent Warmerdam (marimo)",
+    "Hugo Bowne-Anderson (host)"
+   ],
+   "good_for": "Engineering leads setting standards for how a team checks agent-written work."
+  },
+  {
+   "guid": "52074890-849c-4f5a-ae5d-f3f4ba9ebe2a",
+   "show_id": "hard-fork",
+   "show": "Hard Fork (New York Times)",
+   "title": "How A.I. Is Transforming Mathematics",
+   "published": "2026-11-27",
+   "duration_min": 38,
+   "week": "2026-W50",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/hard-fork/id1528594034",
+   "link": "https://www.nytimes.com/column/hard-fork",
+   "source": "show notes",
+   "summary": "Fields Medal winner Terence Tao on how the latest models are changing mathematical research: what AI-assisted proofs can and can't do, and how mathematicians are adapting.",
+   "key_points": [
+    "A leading mathematician's first-hand view of AI in research mathematics.",
+    "Context for the month's headlines about AI-assisted proofs of major conjectures."
+   ],
+   "products": [],
+   "models": [],
+   "technologies": [
+    "AI for mathematics",
+    "formal verification",
+    "theorem proving"
+   ],
+   "themes": [
+    "AI for science",
+    "frontier capabilities"
+   ],
+   "people": [
+    "Terence Tao"
+   ],
+   "good_for": "Anyone wanting a sober take on the \"AI proves theorems\" news."
+  }
+ ]
+}

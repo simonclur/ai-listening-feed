@@ -6,7 +6,7 @@
     <atom:link href="https://simonclur.github.io/ai-listening-feed/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 05:15:09 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:40:58 +0000</lastBuildDate>
     <itunes:author>AI Listening curator</itunes:author>
     <itunes:summary>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</itunes:summary>
     <itunes:image href="https://simonclur.github.io/ai-listening-feed/artwork.png"/>
@@ -15,9 +15,135 @@
     <itunes:type>episodic</itunes:type>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: How Cisco Secures Personal AI Assistants for 90,000 Employees | DJ Sampath</title>
+      <guid isPermaLink="false">ailisten:9f1fa152-3cec-4fb9-b6ee-b5ff2d0ce3a3</guid>
+      <pubDate>Thu, 10 Dec 2026 05:40:24 +0000</pubDate>
+      <enclosure url="https://media.transistor.fm/16e31515/9aa0deda.mp3" length="84220520" type="audio/mpeg"/>
+      <link>https://chainofthought.show/podcast/80-how-cisco-secures-personal-ai-assistants-for-90-000-employees-dj-sampath/</link>
+      <description>Why it's here: Priority catch-up: how Cisco gave 90,000 staff personal agents safely, covering prompt scanning, sandboxing, agent identities and prompt injection by email.
+
+From Chain of Thought: AI Agents, Infrastructure &amp; Engineering, first published 2026-10-29.
+
+Cisco is giving each of its 90,000 employees a personal AI agent. Some of those same employees are already connecting agents from outside the security boundary without asking IT. DJ Sampath, SVP and GM of AI Software and Platform at Cisco, walks through what had to be in place before the rollout: scanning every prompt, sandboxing each agent, keeping agents multi-tenant, scanning the skills and tools people bring in, and settling which identities an agent may act as. New episodes, the ideas behind them and Conor's essays land in the Chain of Thought newsletter first. Subscribe: https://newsletter.chainofthought.show/ We recorded at Cisco's San Francisco office, a block or two from OpenAI, whe…</description>
+      <itunes:summary>Why it's here: Priority catch-up: how Cisco gave 90,000 staff personal agents safely, covering prompt scanning, sandboxing, agent identities and prompt injection by email.
+
+From Chain of Thought: AI Agents, Infrastructure &amp; Engineering, first published 2026-10-29.
+
+Cisco is giving each of its 90,000 employees a personal AI agent. Some of those same employees are already connecting agents from outside the security boundary without asking IT. DJ Sampath, SVP and GM of AI Software and Platform at Cisco, walks through what had to be in place before the rollout: scanning every prompt, sandboxing each agent, keeping agents multi-tenant, scanning the skills and tools people bring in, and settling which identities an agent may act as. New episodes, the ideas behind them and Conor's essays land in the Chain of Thought newsletter first. Subscribe: https://newsletter.chainofthought.show/ We recorded at Cisco's San Francisco office, a block or two from OpenAI, whe…</itunes:summary>
+      <itunes:author>Chain of Thought: AI Agents, Infrastructure &amp; Engineering</itunes:author>
+      <itunes:duration>2631</itunes:duration>
+      <itunes:image href="https://img.transistorcdn.com/4PFQ9kUhF5Iyjklx5_z57XS-H9lJsfZX8aYURUpoNuQ/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS8yMDY3/Y2Y5Mzk2NDI0ZjA2/ZmYwNGU4OTZjNTA2/MzQ4OC5qcGc.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Agentic Conversations (formerly MLOps Community): Multi-Cloud LLM Routing and Context-Aware Coding Agents</title>
+      <guid isPermaLink="false">ailisten:2d465eda-30a9-4953-af2a-484d98da9253</guid>
+      <pubDate>Thu, 10 Dec 2026 05:39:24 +0000</pubDate>
+      <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/129533079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-16%2F436852715-44100-2-22473a78079e.mp3" length="27918000" type="audio/mpeg"/>
+      <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Multi-Cloud-LLM-Routing-and-Context-Aware-Coding-Agents-e3sfhmn</link>
+      <description>Why it's here: Priority catch-up: Cloudflare and Miro on AI gateways that route across clouds, regions and data-residency rules, plus feeding merge decisions back into agents.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-11-16.
+
+In this episode, we sit down with Matt Carey and Scott Crooks , engineers at Cloudflare and Miro , to look at how two very different companies are building their own AI software factories, and what happens to engineering when the code mostly writes and reviews itself. We start with the AI gateway: why a model call is no longer simple when the same model is served across multiple regions, multiple clouds, and direct from the provider, and how Miro pools rate limits and data residency rules (like EU-only models for German customers) into a single routing layer that also powers Miro’s Sidekicks. Matt walks through Cloudflare’s agent stack, from the AI gateway and Agents SDK to Flue, a JavaScrip…</description>
+      <itunes:summary>Why it's here: Priority catch-up: Cloudflare and Miro on AI gateways that route across clouds, regions and data-residency rules, plus feeding merge decisions back into agents.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-11-16.
+
+In this episode, we sit down with Matt Carey and Scott Crooks , engineers at Cloudflare and Miro , to look at how two very different companies are building their own AI software factories, and what happens to engineering when the code mostly writes and reviews itself. We start with the AI gateway: why a model call is no longer simple when the same model is served across multiple regions, multiple clouds, and direct from the provider, and how Miro pools rate limits and data residency rules (like EU-only models for German customers) into a single routing layer that also powers Miro’s Sidekicks. Matt walks through Cloudflare’s agent stack, from the AI gateway and Agents SDK to Flue, a JavaScrip…</itunes:summary>
+      <itunes:author>Agentic Conversations (formerly MLOps Community)</itunes:author>
+      <itunes:duration>00:29:04</itunes:duration>
+      <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3809022/3809022-1785789366189-1f35ba8f80f66.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Training Data (Sequoia): A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning</title>
+      <guid isPermaLink="false">ailisten:eed8f8c6-d88e-11f1-8b73-637e085f73d5</guid>
+      <pubDate>Thu, 10 Dec 2026 05:38:24 +0000</pubDate>
+      <enclosure url="https://pscrb.fm/rss/p/traffic.megaphone.fm/CPUAI8366427179.mp3" length="0" type="audio/mpeg"/>
+      <link>https://podcasts.apple.com/gb/podcast/training-data/id1750736528</link>
+      <description>Why it's here: Priority catch-up: continual learning from real-world use instead of offline batch retraining, and how a company can train its own model on its own data.
+
+From Training Data (Sequoia), first published 2026-11-05.
+
+Today’s agents are stuck in what Ronak Malde calls “pseudo continual learning”: intelligent, but updated in offline batches, like a paper road map you can’t reroute mid-trip. Ronak, co-founder of Trajectory, explains why closing that loop is the next learning paradigm, and why training your own model, which used to take a dedicated research team, months of work and hundreds of millions in compute, is now something a company can do in a few clicks with their own data. He details two research bets they are making available to everyone with their product: 1) a variant of GRPO that removes the need for a simulated environment by learning from single real-world rollouts instead of 16 replays of t…</description>
+      <itunes:summary>Why it's here: Priority catch-up: continual learning from real-world use instead of offline batch retraining, and how a company can train its own model on its own data.
+
+From Training Data (Sequoia), first published 2026-11-05.
+
+Today’s agents are stuck in what Ronak Malde calls “pseudo continual learning”: intelligent, but updated in offline batches, like a paper road map you can’t reroute mid-trip. Ronak, co-founder of Trajectory, explains why closing that loop is the next learning paradigm, and why training your own model, which used to take a dedicated research team, months of work and hundreds of millions in compute, is now something a company can do in a few clicks with their own data. He details two research bets they are making available to everyone with their product: 1) a variant of GRPO that removes the need for a simulated environment by learning from single real-world rollouts instead of 16 replays of t…</itunes:summary>
+      <itunes:author>Training Data (Sequoia)</itunes:author>
+      <itunes:duration>1920</itunes:duration>
+      <itunes:image href="https://megaphone-images.spotifycdn.com/podcasts/eed8f8c6-d88e-11f1-8b73-637e085f73d5/image/6f888a49e0e3b276cd3b6dc5e5a3f362.jpg?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Agentic Conversations (formerly MLOps Community): Cut One AI Cost and Two More Grow Back</title>
+      <guid isPermaLink="false">ailisten:77a318c9-eccb-4e7e-a50a-ee340b7a2e23</guid>
+      <pubDate>Thu, 10 Dec 2026 05:37:24 +0000</pubDate>
+      <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/128854314/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-5%2F435973125-44100-2-f9a9cab265dff.mp3" length="40062640" type="audio/mpeg"/>
+      <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Cut-One-AI-Cost-and-Two-More-Grow-Back-e3rqqra</link>
+      <description>Why it's here: Priority catch-up: Prosus on the real cost of agents at scale, basic model routing, fine-tuning small models, and why committing to one vendor is a bigger bet than it looks.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-11-05.
+
+What does AI really cost once thousands of people inside a company start using it? Ioannis Zempekakis , Director of AI at Prosus , has been running agents in production since 2024. We put that question to him on a tandem bike ride from a favorite Amsterdam cafe to Vondelpark. Ioannis explains the decision to stop relying purely on cloud APIs, and why that approach breaks down at the scale of a large company. He covers why agent harnesses and sandboxes are as greedy as software gets, and why agents scheduled to run every five minutes repeat a lesson the data world already learned about freshness. He also explains how the habit of throwing away a codebase and prompting again quietly adds up. H…</description>
+      <itunes:summary>Why it's here: Priority catch-up: Prosus on the real cost of agents at scale, basic model routing, fine-tuning small models, and why committing to one vendor is a bigger bet than it looks.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-11-05.
+
+What does AI really cost once thousands of people inside a company start using it? Ioannis Zempekakis , Director of AI at Prosus , has been running agents in production since 2024. We put that question to him on a tandem bike ride from a favorite Amsterdam cafe to Vondelpark. Ioannis explains the decision to stop relying purely on cloud APIs, and why that approach breaks down at the scale of a large company. He covers why agent harnesses and sandboxes are as greedy as software gets, and why agents scheduled to run every five minutes repeat a lesson the data world already learned about freshness. He also explains how the habit of throwing away a codebase and prompting again quietly adds up. H…</itunes:summary>
+      <itunes:author>Agentic Conversations (formerly MLOps Community)</itunes:author>
+      <itunes:duration>00:41:43</itunes:duration>
+      <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3809022/3809022-1785789366189-1f35ba8f80f66.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Lenny's Podcast: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)</title>
+      <guid isPermaLink="false">ailisten:substack:post:219474705</guid>
+      <pubDate>Thu, 10 Dec 2026 05:36:24 +0000</pubDate>
+      <enclosure url="https://pscrb.fm/rss/p/api.substack.com/feed/podcast/219474705/120c52772b1e5a4f640d8a9add8ed0ea.mp3" length="56201577" type="audio/mpeg"/>
+      <link>https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier</link>
+      <description>Why it's here: Priority catch-up: Gemini's head of product on how frontier models are built and how to write your first eval.
+
+From Lenny's Podcast, first published 2026-11-08.
+
+Tulsee Doshi is head of product for Google’s frontier AI models, including Gemini and other multimodal models, such as Nano Banana, Genie, Veo, and Lyria. We discuss: 1. Why model development is not just engineering, but also like Snape’s potions class 2. Google’s full-stack frontier AI strategy 3. What PMs do inside a frontier AI lab 4. Tulsee’s 60-20-20 framework for balancing what works now and what’s almost working 5. How to write your first eval 6. The rising value of great PMs — Brought to you by: WorkOS —Make your app enterprise-ready, with SSO, SCIM, RBAC, and more DX —Engineering intelligence for the AI era — Episode transcript: https://www.lennysnewsletter.com/p/what-it-actually-ta…</description>
+      <itunes:summary>Why it's here: Priority catch-up: Gemini's head of product on how frontier models are built and how to write your first eval.
+
+From Lenny's Podcast, first published 2026-11-08.
+
+Tulsee Doshi is head of product for Google’s frontier AI models, including Gemini and other multimodal models, such as Nano Banana, Genie, Veo, and Lyria. We discuss: 1. Why model development is not just engineering, but also like Snape’s potions class 2. Google’s full-stack frontier AI strategy 3. What PMs do inside a frontier AI lab 4. Tulsee’s 60-20-20 framework for balancing what works now and what’s almost working 5. How to write your first eval 6. The rising value of great PMs — Brought to you by: WorkOS —Make your app enterprise-ready, with SSO, SCIM, RBAC, and more DX —Engineering intelligence for the AI era — Episode transcript: https://www.lennysnewsletter.com/p/what-it-actually-ta…</itunes:summary>
+      <itunes:author>Lenny's Podcast</itunes:author>
+      <itunes:duration>3513</itunes:duration>
+      <itunes:image href="https://substackcdn.com/feed/podcast/10845/post/219474705/0dc9fab790633f6b4375f01d4e882104.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Agentic Conversations (formerly MLOps Community): Bridging the Gap Between AI Builders and Domain Experts</title>
+      <guid isPermaLink="false">ailisten:b180c746-48fb-4ab7-9518-005ef95d2cfa</guid>
+      <pubDate>Thu, 10 Dec 2026 05:35:24 +0000</pubDate>
+      <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/127339798/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-12%2F433987345-44100-2-bdf27111b802.mp3" length="21706709" type="audio/mpeg"/>
+      <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Bridging-the-Gap-Between-AI-Builders-and-Domain-Experts-e3qcjqm</link>
+      <description>Why it's here: Priority catch-up: the case for many small domain-specific agents, and getting domain experts and AI builders to meet in the middle.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-10-12.
+
+Everyone is racing to build one agent that can do everything. Justin Schroeder , co-founder of Standard Agents , thinks the future looks more like thousands of tiny ones. Ahead of his talk on domain-specific agents at AGNTCon + MCPCon North America, he explains why tightly scoped agents might be the smarter bet, even if it feels like a step back toward the single-purpose machine learning models of a few years ago. We dig into standards as metadata you pin to an agent, so that it shows up with everything it needs in its harness. Then we test the idea against the obvious objection: if a big model can already handle the task, why scope down at all? The answer covers forcing functions, a microse…</description>
+      <itunes:summary>Why it's here: Priority catch-up: the case for many small domain-specific agents, and getting domain experts and AI builders to meet in the middle.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-10-12.
+
+Everyone is racing to build one agent that can do everything. Justin Schroeder , co-founder of Standard Agents , thinks the future looks more like thousands of tiny ones. Ahead of his talk on domain-specific agents at AGNTCon + MCPCon North America, he explains why tightly scoped agents might be the smarter bet, even if it feels like a step back toward the single-purpose machine learning models of a few years ago. We dig into standards as metadata you pin to an agent, so that it shows up with everything it needs in its harness. Then we test the idea against the obvious objection: if a big model can already handle the task, why scope down at all? The answer covers forcing functions, a microse…</itunes:summary>
+      <itunes:author>Agentic Conversations (formerly MLOps Community)</itunes:author>
+      <itunes:duration>00:22:36</itunes:duration>
+      <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3809022/3809022-1785789366189-1f35ba8f80f66.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>Agentic Conversations (formerly MLOps Community): Testing and Designing Voice Agents for Production</title>
       <guid isPermaLink="false">ailisten:e6b9da89-d628-4b34-9d5c-b489ea299c5f</guid>
-      <pubDate>Thu, 10 Dec 2026 05:15:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:09:09 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/130612791/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2F438317338-44100-2-667497d57b50c.mp3" length="30817383" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Testing-and-Designing-Voice-Agents-for-Production-e3tgg3n</link>
       <description>Why it's here: Vapi's developer-relations lead on testing voice agents for production: callers interrupting, pauses, hang-ups. Directly about simulated-caller testing and voice evals.
@@ -38,7 +164,7 @@ A phone call has no loading spinner. Callers hear every pause; they talk over th
     <item>
       <title>Vanishing Gradients: Verification-Driven Development: How Do You Know Your Agent Got It Right?</title>
       <guid isPermaLink="false">ailisten:substack:post:227308882</guid>
-      <pubDate>Thu, 10 Dec 2026 05:14:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:08:09 +0000</pubDate>
       <enclosure url="https://api.substack.com/feed/podcast/227308882/ea1eb8bd466d6bb80b9d716f249a2fe7.mp3" length="77801338" type="audio/mpeg"/>
       <link>https://hugobowne.substack.com/p/verification-driven-development-how</link>
       <description>Why it's here: Matt Honnibal (spaCy) on verification-driven development: how you know an agent got it right. A practitioner's view of the eval playbook.
@@ -59,7 +185,7 @@ Matt Honnibal (spaCy, Explosion) can catch an agent’s mistakes quickly when it
     <item>
       <title>The Global Story (BBC World Service): Can an AI agent fix Tristan’s life?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct8m9t</guid>
-      <pubDate>Thu, 10 Dec 2026 05:13:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:07:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0prfpnj.mp3" length="27088000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/w3ct8m9t</link>
       <description>Why it's here: BBC host hands his phone, calendar and email to an AI agent for a month. A real-world test of what consumer agents can and can't do.
@@ -80,7 +206,7 @@ What if you could outsource your entire to-do list to AI? That was the enticing 
     <item>
       <title>Latent Space: The AI Engineer Podcast: Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</title>
       <guid isPermaLink="false">ailisten:01a2423f-00a7-79b0-bbe7-94b86bb3c8ae</guid>
-      <pubDate>Thu, 10 Dec 2026 05:12:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:06:09 +0000</pubDate>
       <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3" length="119020930" type="audio/mpeg"/>
       <link>https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt</link>
       <description>Why it's here: How Artificial Analysis rebuilt its leaderboard (v5): methodology behind the 'which model for what' numbers you'll be using. Long; good for a commute pair.
@@ -101,7 +227,7 @@ When we first had Artificial Analysis on ( https://latent.space/p/artificialanal
     <item>
       <title>The Interface (BBC): Cryptography is cracking: is your data safe?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:m0036dml</guid>
-      <pubDate>Thu, 10 Dec 2026 05:11:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:05:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0ps90pm.mp3" length="26064000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/m0036dml</link>
       <description>Why it's here: The week's biggest AI story, AI-found weaknesses in internet cryptography, explained clearly by the BBC without the hype.
@@ -122,7 +248,7 @@ Is your money safe? Your passwords? Your messages? After a week of vague announc
     <item>
       <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: Your AI Agent Is a Drunk Teenager With the Car Keys | Broadcom's Sabina Anja</title>
       <guid isPermaLink="false">ailisten:28bff298-a54b-4695-b4dc-ed5b98ac74c3</guid>
-      <pubDate>Thu, 10 Dec 2026 05:10:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:04:09 +0000</pubDate>
       <enclosure url="https://media.transistor.fm/8b42e186/3ff9a402.mp3" length="96957741" type="audio/mpeg"/>
       <link>https://share.transistor.fm/s/8b42e186</link>
       <description>Why it's here: Broadcom on treating agents like interns: small, scoped permissions and guardrails. Useful framing for agent safety and policy evals.
@@ -143,7 +269,7 @@ An AI agent will follow your instructions to the letter. Ask it to free up space
     <item>
       <title>Hard Fork (New York Times): How A.I. Is Transforming Mathematics</title>
       <guid isPermaLink="false">ailisten:52074890-849c-4f5a-ae5d-f3f4ba9ebe2a</guid>
-      <pubDate>Thu, 10 Dec 2026 05:09:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:03:09 +0000</pubDate>
       <enclosure url="https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/912177c1-4ce9-4a8d-81e7-af816ca8a851/audio/128/default.mp3?aid=rss_feed&amp;awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&amp;awEpisodeId=912177c1-4ce9-4a8d-81e7-af816ca8a851&amp;feed=6HKOhNgS" length="36322477" type="audio/mpeg"/>
       <link>https://www.nytimes.com/column/hard-fork</link>
       <description>Why it's here: Terence Tao on how AI is transforming mathematics. The best single take on this month's 'AI proves theorems' news.
@@ -164,7 +290,7 @@ Terence Tao is one of the world’s leading mathematicians, and is watching — 
     <item>
       <title>The Cognitive Revolution: Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
       <guid isPermaLink="false">ailisten:6be597fc-eefb-11f1-b75c-6701395b201d</guid>
-      <pubDate>Thu, 10 Dec 2026 05:08:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:02:09 +0000</pubDate>
       <enclosure url="https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6259809047.mp3" length="0" type="audio/mpeg"/>
       <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/</link>
       <description>Why it's here: TypeSafe's CEO on Jev, the 'System 1' decision model, the new cheap-judge category in this month's eval digest. Long (2.5h): listen in parts.

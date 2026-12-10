@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Listening: episode library</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #18202a; --muted: #5b6673; --line: #e3e7ec;
+    --accent: #1f8a83; --accent-soft: #e3f3f1; --star: #d99a00; --chip: #eef1f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11161c; --card: #19212a; --ink: #e8edf2; --muted: #9aa7b4; --line: #2a3440;
+            --accent: #4cc3b9; --accent-soft: #1d3533; --star: #f0b429; --chip: #243040; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 28px 20px 8px; max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  header p { margin: 0; color: var(--muted); }
+  header a { color: var(--accent); }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar-inner { max-width: 980px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type=search], select { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  input[type=search] { flex: 1 1 240px; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent-soft); border-color: var(--accent); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px 20px 60px; }
+  .count { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+  .ep { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .ep.fav { border-color: var(--star); box-shadow: 0 0 0 1px var(--star) inset; }
+  .top { display: flex; gap: 12px; align-items: flex-start; }
+  .top .txt { flex: 1; }
+  .show { color: var(--muted); font-size: 13px; }
+  .title { font-weight: 650; font-size: 17px; margin: 2px 0 6px; }
+  .star { font-size: 22px; line-height: 1; background: none; border: none; padding: 2px 4px; color: var(--muted); }
+  .star.on { color: var(--star); }
+  .summary { margin: 6px 0; }
+  ul.kp { margin: 6px 0 8px 18px; padding: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { font-size: 12px; background: var(--chip); border-radius: 999px; padding: 2px 9px; cursor: pointer; border: 1px solid transparent; }
+  .tag b { font-weight: 600; color: var(--muted); margin-right: 3px; }
+  .tag:hover { border-color: var(--accent); }
+  .meta { color: var(--muted); font-size: 13px; }
+  .good { font-size: 14px; margin: 6px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .actions a { color: var(--accent); text-decoration: none; font-size: 14px; padding: 6px 2px; }
+  textarea { width: 100%; min-height: 60px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); margin-top: 8px; }
+  .saved { font-size: 12px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: .92; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Listening: episode library</h1>
+  <p>What each picked episode covers: products, models, technologies and themes. Star the good ones and add notes for future reference.
+     <a href="./">This week's feed</a></p>
+</header>
+<div class="bar"><div class="bar-inner">
+  <input type="search" id="q" placeholder="Search titles, summaries, products, models, people…">
+  <select id="facet"><option value="">All tags</option></select>
+  <button id="favOnly" title="Show only starred episodes">★ Favourites</button>
+  <button id="export" title="Download your stars and notes as a JSON file">Export</button>
+  <button id="import" title="Load stars and notes from an exported file">Import</button>
+  <input type="file" id="file" accept="application/json" hidden>
+</div></div>
+<main>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+<p class="note">Stars and notes are saved only in this browser. Use Export to keep a copy or move them to another device. They are never sent anywhere.</p>
+<div class="toast" id="toast"></div>
+<script>
+const KEY = "ai-listening-notes-v1";
+let notes = JSON.parse(localStorage.getItem(KEY) || "{}");   // guid -> {fav, comment, updated}
+let eps = [], favOnly = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); };
+const tagGroups = [["products","Product"],["models","Model"],["technologies","Tech"],["themes","Theme"]];
+
+function haystack(e) {
+  return [e.show, e.title, e.summary, e.good_for, ...(e.key_points||[]), ...(e.people||[]),
+          ...tagGroups.flatMap(([k]) => e[k] || []), (notes[e.guid]||{}).comment || ""].join(" ").toLowerCase();
+}
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase();
+  const facet = $("#facet").value;
+  const shown = eps.filter(e => {
+    if (favOnly && !(notes[e.guid]||{}).fav) return false;
+    if (facet) { const [k, v] = facet.split("::"); if (!(e[k]||[]).includes(v)) return false; }
+    return !q || q.split(/\s+/).every(w => haystack(e).includes(w));
+  });
+  $("#count").textContent = `${shown.length} of ${eps.length} episodes` + (favOnly ? " (favourites)" : "");
+  $("#list").innerHTML = shown.map(e => {
+    const n = notes[e.guid] || {};
+    const tags = tagGroups.flatMap(([k, label]) => (e[k]||[]).map(v =>
+      `<span class="tag" data-facet="${esc(k)}::${esc(v)}"><b>${label}</b>${esc(v)}</span>`)).join("");
+    return `<article class="ep ${n.fav ? "fav" : ""}" data-guid="${esc(e.guid)}">
+      <div class="top"><div class="txt">
+        <div class="show">${esc(e.show)} · ${esc(e.published)} · ${esc(e.duration_min)} min · picked ${esc(e.week)}</div>
+        <div class="title">${esc(e.title)}</div></div>
+        <button class="star ${n.fav ? "on" : ""}" title="Favourite">${n.fav ? "★" : "☆"}</button></div>
+      <div class="summary">${esc(e.summary)}</div>
+      ${(e.key_points||[]).length ? `<ul class="kp">${e.key_points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      <div class="tags">${tags}</div>
+      ${e.good_for ? `<div class="good"><b>Good for:</b> ${esc(e.good_for)}</div>` : ""}
+      ${(e.people||[]).length ? `<div class="meta">With ${esc(e.people.join(", "))} · from ${esc(e.source)}</div>` : ""}
+      <textarea placeholder="Your notes: why it's useful, who to send it to…">${esc(n.comment || "")}</textarea>
+      <div class="actions">
+        <a href="${esc(e.apple_url)}" target="_blank" rel="noopener">Open in Apple Podcasts</a>
+        ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">Episode page</a>` : ""}
+        <button class="copy">Copy recommendation</button>
+        <span class="saved">${n.updated ? "Note saved " + new Date(n.updated).toLocaleDateString() : ""}</span>
+      </div></article>`;
+  }).join("") || `<p class="count">No episodes match.</p>`;
+}
+
+$("#list").addEventListener("click", ev => {
+  const card = ev.target.closest(".ep"); if (!card) return;
+  const guid = card.dataset.guid, e = eps.find(x => x.guid === guid);
+  if (ev.target.classList.contains("star")) {
+    notes[guid] = {...(notes[guid]||{}), fav: !(notes[guid]||{}).fav, updated: Date.now()}; save(); render();
+  } else if (ev.target.classList.contains("tag")) {
+    $("#facet").value = ev.target.closest(".tag").dataset.facet; render(); window.scrollTo({top: 0});
+  } else if (ev.target.classList.contains("copy")) {
+    const c = (notes[guid]||{}).comment;
+    const text = `🎧 ${e.show}: "${e.title}" (${e.duration_min} min)\n${e.summary}\n${c ? "Why I'm recommending it: " + c + "\n" : ""}${e.apple_url}`;
+    navigator.clipboard.writeText(text).then(() => toast("Recommendation copied"));
+  }
+});
+$("#list").addEventListener("input", ev => {
+  if (ev.target.tagName !== "TEXTAREA") return;
+  const guid = ev.target.closest(".ep").dataset.guid;
+  notes[guid] = {...(notes[guid]||{}), comment: ev.target.value, updated: Date.now()}; save();
+});
+$("#q").addEventListener("input", render);
+$("#facet").addEventListener("change", render);
+$("#favOnly").addEventListener("click", () => { favOnly = !favOnly; $("#favOnly").classList.toggle("on", favOnly); render(); });
+$("#export").addEventListener("click", () => {
+  const data = Object.entries(notes).filter(([, n]) => n.fav || n.comment).map(([guid, n]) => {
+    const e = eps.find(x => x.guid === guid) || {};
+    return {guid, show: e.show, title: e.title, fav: !!n.fav, comment: n.comment || "", updated: n.updated};
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({exported: new Date().toISOString(), notes: data}, null, 1)], {type: "application/json"}));
+  a.download = `ai-listening-favourites-${new Date().toISOString().slice(0,10)}.json`; a.click();
+});
+$("#import").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    for (const n of d.notes || []) notes[n.guid] = {fav: n.fav, comment: n.comment, updated: n.updated || Date.now()};
+    save(); render(); toast(`Imported ${(d.notes||[]).length} notes`);
+  } catch { toast("That file couldn't be read"); }
+});
+
+fetch("library.json").then(r => r.json()).then(d => {
+  eps = d.episodes;
+  const opts = new Map();
+  for (const e of eps) for (const [k, label] of tagGroups) for (const v of e[k]||[]) opts.set(`${k}::${v}`, `${label}: ${v}`);
+  $("#facet").insertAdjacentHTML("beforeend", [...opts].sort((a, b) => a[1].localeCompare(b[1]))
+    .map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(""));
+  render();
+});
+</script>
+</body>
+</html>
