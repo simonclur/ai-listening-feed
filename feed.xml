@@ -6,7 +6,7 @@
     <atom:link href="https://simonclur.github.io/ai-listening-feed/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 07:14:03 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:32:31 +0000</lastBuildDate>
     <itunes:author>AI Listening curator</itunes:author>
     <itunes:summary>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</itunes:summary>
     <itunes:image href="https://simonclur.github.io/ai-listening-feed/artwork.png"/>
@@ -15,9 +15,156 @@
     <itunes:type>episodic</itunes:type>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>Practical AI: Building Safer AI Agents: Zero Trust &amp; Risk Management</title>
+      <guid isPermaLink="false">ailisten:ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe</guid>
+      <pubDate>Sun, 13 Dec 2026 21:30:37 +0000</pubDate>
+      <enclosure url="https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/0c5ed172/d96f8855.mp3" length="44503831" type="audio/mpeg"/>
+      <link>https://share.transistor.fm/s/0c5ed172</link>
+      <description>Why it's here: SuiteFiles' head of product on bringing AI agents into enterprise software safely: zero-trust, least-privilege access, observability and supply-chain risk.
+
+From Practical AI, first published 2026-12-10.
+
+How do you bring AI agents into enterprise workflows without creating new security risks or losing control? Chris is joined by Brendon Ford, Head of Product at SuiteFiles, to discuss the challenges of integrating agentic AI into enterprise software. They explore zero-trust principles, least-privilege access, observability, software supply chain risks, and the importance of making risk management an enabler rather than a roadblock. They also look ahead to how AI agents could automate mundane work while helping preserve organizational knowledge and support the next generation of professionals. Featuring: Brendon Ford – LinkedIn , Chris Benson – Website , LinkedIn , Bluesky , GitHub , X Links: …</description>
+      <itunes:summary>Why it's here: SuiteFiles' head of product on bringing AI agents into enterprise software safely: zero-trust, least-privilege access, observability and supply-chain risk.
+
+From Practical AI, first published 2026-12-10.
+
+How do you bring AI agents into enterprise workflows without creating new security risks or losing control? Chris is joined by Brendon Ford, Head of Product at SuiteFiles, to discuss the challenges of integrating agentic AI into enterprise software. They explore zero-trust principles, least-privilege access, observability, software supply chain risks, and the importance of making risk management an enabler rather than a roadblock. They also look ahead to how AI agents could automate mundane work while helping preserve organizational knowledge and support the next generation of professionals. Featuring: Brendon Ford – LinkedIn , Chris Benson – Website , LinkedIn , Bluesky , GitHub , X Links: …</itunes:summary>
+      <itunes:author>Practical AI</itunes:author>
+      <itunes:duration>2779</itunes:duration>
+      <itunes:image href="https://img.transistorcdn.com/aBvoap-g96bQ-TyCdF9RckSzqfaWTNuJQc4vhHrwkS8/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS9jYTBh/MjRiYmY1MWQ5ZTk5/ZDVkMzcxZjlhNGFi/MmZmNi5wbmc.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Latent Space: The AI Engineer Podcast: Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</title>
+      <guid isPermaLink="false">ailisten:01a26192-840d-73c7-8c7e-fd4b60dacb16</guid>
+      <pubDate>Sun, 13 Dec 2026 21:29:37 +0000</pubDate>
+      <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3" length="35206863" type="audio/mpeg"/>
+      <link>https://latent.space/p/lovable</link>
+      <description>Why it's here: Lovable's CTO on running many coding agents on one problem and choosing between answers that all pass: a practical take on verifying agent output at scale.
+
+From Latent Space: The AI Engineer Podcast, first published 2026-12-10.
+
+Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax ( https://syntax.fm/about ) to ask Lovable cofounder and CTO Fabian ... Full show notes and links</description>
+      <itunes:summary>Why it's here: Lovable's CTO on running many coding agents on one problem and choosing between answers that all pass: a practical take on verifying agent output at scale.
+
+From Latent Space: The AI Engineer Podcast, first published 2026-12-10.
+
+Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax ( https://syntax.fm/about ) to ask Lovable cofounder and CTO Fabian ... Full show notes and links</itunes:summary>
+      <itunes:author>Latent Space: The AI Engineer Podcast</itunes:author>
+      <itunes:duration>2184</itunes:duration>
+      <itunes:image href="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/84790e66-9ffb-4a70-b8a9-1861393c7196/Lovable-square.jpg?t=1796933976"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>No Priors: How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI</title>
+      <guid isPermaLink="false">ailisten:9f4e991a-f453-11f1-870a-5fa37c4fd105</guid>
+      <pubDate>Sun, 13 Dec 2026 21:28:37 +0000</pubDate>
+      <enclosure url="https://traffic.megaphone.fm/PDP6562642866.mp3" length="0" type="audio/mpeg"/>
+      <link>https://podcasts.apple.com/gb/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688</link>
+      <description>Why it's here: Cognition's CEO on how Devin is used in the enterprise, why the company stays model-agnostic, and AI's new cybersecurity threat.
+
+From No Priors, first published 2026-12-10.
+
+Cognition went from zero to $1.3 billion of revenue in two years. Scott Wu, co-founder and CEO of Cognition, breaks down how Devin, their AI software engineer, is reshaping enterprise AI, software engineering, and cybersecurity. Scott joins Elad Gil and Sarah Guo to talk about why Cognition is model-agnostic, how Citibank is using Devin to cut spend on outsourcing, why individual hackers now have nation-state attack capabilities, and why recursive self-improvement is already changing how the next generation of AI models gets built. He also shares his AI-pilled view on knowledge work, robotics, biology, and why he believes AI won’t kill software engineering jobs, but instead create far more o…</description>
+      <itunes:summary>Why it's here: Cognition's CEO on how Devin is used in the enterprise, why the company stays model-agnostic, and AI's new cybersecurity threat.
+
+From No Priors, first published 2026-12-10.
+
+Cognition went from zero to $1.3 billion of revenue in two years. Scott Wu, co-founder and CEO of Cognition, breaks down how Devin, their AI software engineer, is reshaping enterprise AI, software engineering, and cybersecurity. Scott joins Elad Gil and Sarah Guo to talk about why Cognition is model-agnostic, how Citibank is using Devin to cut spend on outsourcing, why individual hackers now have nation-state attack capabilities, and why recursive self-improvement is already changing how the next generation of AI models gets built. He also shares his AI-pilled view on knowledge work, robotics, biology, and why he believes AI won’t kill software engineering jobs, but instead create far more o…</itunes:summary>
+      <itunes:author>No Priors</itunes:author>
+      <itunes:duration>2911</itunes:duration>
+      <itunes:image href="https://megaphone-images.spotifycdn.com/podcasts/803e0244-9d0f-11ed-923a-4bb54bf77468/image/NO_PRIORS_ALBUM_and_PROFILE_PIC-01.jpg?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Tech Life (BBC World Service): Getting through war with the help of AI</title>
+      <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct8jyz</guid>
+      <pubDate>Sun, 13 Dec 2026 21:27:37 +0000</pubDate>
+      <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps65pr.mp3" length="12712000" type="audio/mpeg"/>
+      <link>http://www.bbc.co.uk/programmes/w3ct8jyz</link>
+      <description>Why it's here: Ukraine's chief AI officer on using AI to keep public services running in wartime, plus the fight over AI web scrapers.
+
+From Tech Life (BBC World Service), first published 2026-12-08.
+
+As the war between Russia and Ukraine enters another winter, the Ukrainian government is accelerating the use of artificial intelligence to keep essential public services running. The country's chief AI officer talks to Tech Life from Kyiv. Also in this edition: flexible rubber blades can make tidal power turbines tougher. And is the writing is on the wall - sort of - for AI internet scrapers? Presenter: Chris Vallance Producer: Tom Quinn (Image: Cars burn in the aftermath of a Russian attack in Kyiv, Ukraine. Firefighters try to put out the flames. Credit: Reuters)</description>
+      <itunes:summary>Why it's here: Ukraine's chief AI officer on using AI to keep public services running in wartime, plus the fight over AI web scrapers.
+
+From Tech Life (BBC World Service), first published 2026-12-08.
+
+As the war between Russia and Ukraine enters another winter, the Ukrainian government is accelerating the use of artificial intelligence to keep essential public services running. The country's chief AI officer talks to Tech Life from Kyiv. Also in this edition: flexible rubber blades can make tidal power turbines tougher. And is the writing is on the wall - sort of - for AI internet scrapers? Presenter: Chris Vallance Producer: Tom Quinn (Image: Cars burn in the aftermath of a Russian attack in Kyiv, Ukraine. Firefighters try to put out the flames. Credit: Reuters)</itunes:summary>
+      <itunes:author>Tech Life (BBC World Service)</itunes:author>
+      <itunes:duration>1589</itunes:duration>
+      <itunes:image href="http://ichef.bbci.co.uk/images/ic/3000x3000/p0ps64tx.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Lenny's Podcast: Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)</title>
+      <guid isPermaLink="false">ailisten:substack:post:225823589</guid>
+      <pubDate>Sun, 13 Dec 2026 21:26:37 +0000</pubDate>
+      <enclosure url="https://pscrb.fm/rss/p/api.substack.com/feed/podcast/225823589/297e90c7ab707445f816611b1ebb93ab.mp3" length="89990233" type="audio/mpeg"/>
+      <link>https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role</link>
+      <description>Why it's here: Serval's lead deployed engineer on what forward deployed engineers actually do and how AI-native companies use them to turn pilots into production.
+
+From Lenny's Podcast, first published 2026-12-06.
+
+Forward deployed engineering is the fastest-growing role in tech, with job postings up 400% in the past year, yet few people understand what an FDE actually does. Jack Gaul is the Lead Deployed Software Engineer at Serval, the AI-native ServiceNow challenger now valued at over $3 billion. He joined as employee number eight and helped build the FDE org. Interestingly, Serval has never hired a product manager. We discuss: 1. What a forward deployed engineer actually does 2. Why FDE is the fastest-growing role in tech right now 3. The three core skills every great FDE needs 4. How to say no 5. Why moving into deployment may be the best career move for PMs right now — Brought to you by: WorkOS —…</description>
+      <itunes:summary>Why it's here: Serval's lead deployed engineer on what forward deployed engineers actually do and how AI-native companies use them to turn pilots into production.
+
+From Lenny's Podcast, first published 2026-12-06.
+
+Forward deployed engineering is the fastest-growing role in tech, with job postings up 400% in the past year, yet few people understand what an FDE actually does. Jack Gaul is the Lead Deployed Software Engineer at Serval, the AI-native ServiceNow challenger now valued at over $3 billion. He joined as employee number eight and helped build the FDE org. Interestingly, Serval has never hired a product manager. We discuss: 1. What a forward deployed engineer actually does 2. Why FDE is the fastest-growing role in tech right now 3. The three core skills every great FDE needs 4. How to say no 5. Why moving into deployment may be the best career move for PMs right now — Brought to you by: WorkOS —…</itunes:summary>
+      <itunes:author>Lenny's Podcast</itunes:author>
+      <itunes:duration>5624</itunes:duration>
+      <itunes:image href="https://substackcdn.com/feed/podcast/10845/post/225823589/97db243de54fbc3310423255806922e4.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Agentic Conversations (formerly MLOps Community): A Host Syscall That Forks Guest Memory Without A Trip To Disk</title>
+      <guid isPermaLink="false">ailisten:2f7c1a3b-e65b-431a-b58c-571c293812a7</guid>
+      <pubDate>Sun, 13 Dec 2026 21:25:37 +0000</pubDate>
+      <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/130856022/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-7%2F438652136-44100-2-69964fb71a17c8.mp3" length="29248364" type="audio/mpeg"/>
+      <link>https://podcasters.spotify.com/pod/show/mlops/episodes/A-Host-Syscall-That-Forks-Guest-Memory-Without-A-Trip-To-Disk-e3tntkm</link>
+      <description>Why it's here: boxd's CTO on the infrastructure under agent sandboxes: forking running VMs, persistent disks and 'fences, not jails' for coding agents.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-12-07.
+
+The industry calls them agent sandboxes. Laurentiu Ciobanu , Co-founder and CTO of boxd , calls them what they are: Linux computers. He has spent more than two years rebuilding the stack underneath them so they start, fork, and move faster than seems possible. We start at the lowest level. boxd doesn't boot Linux anymore. It restores a VM that was booted and snapshotted earlier. That creates a strange problem: every clone wakes up with the same network identity and the same kernel randomness, so two machines could generate matching SSH keys. Laurentiu explains how a non-maskable interrupt prompts their custom guest kernel to reseed itself. He also covers a new syscall, import_cow_range, that…</description>
+      <itunes:summary>Why it's here: boxd's CTO on the infrastructure under agent sandboxes: forking running VMs, persistent disks and 'fences, not jails' for coding agents.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-12-07.
+
+The industry calls them agent sandboxes. Laurentiu Ciobanu , Co-founder and CTO of boxd , calls them what they are: Linux computers. He has spent more than two years rebuilding the stack underneath them so they start, fork, and move faster than seems possible. We start at the lowest level. boxd doesn't boot Linux anymore. It restores a VM that was booted and snapshotted earlier. That creates a strange problem: every clone wakes up with the same network identity and the same kernel randomness, so two machines could generate matching SSH keys. Laurentiu explains how a non-maskable interrupt prompts their custom guest kernel to reseed itself. He also covers a new syscall, import_cow_range, that…</itunes:summary>
+      <itunes:author>Agentic Conversations (formerly MLOps Community)</itunes:author>
+      <itunes:duration>00:30:27</itunes:duration>
+      <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3809022/3809022-1785789366189-1f35ba8f80f66.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Last Week in AI: #265 - Huang Testifies, MiniMax M4, Cryptography</title>
+      <guid isPermaLink="false">ailisten:gid://art19-episode-locator/V0/CKXCQajLatl1hWQEQqMmnBAGUWHzJF12Pl5LPp1LPLg</guid>
+      <pubDate>Sun, 13 Dec 2026 21:24:37 +0000</pubDate>
+      <enclosure url="https://mgln.ai/e/211/tracking.swap.fm/track/DDpKyBoLcUzWnd6SSG7L/pscrb.fm/rss/p/rss.art19.com/episodes/da3340af-5ce8-4061-9e8e-c50923a5580f.mp3?rss_browser=BAhJIgxNb3ppbGxhBjoGRVQ%3D--4f04cd103bfdd3e94cbbb356ead53321a4d63e94" length="89887555" type="audio/mpeg"/>
+      <link>https://podcasts.apple.com/gb/podcast/last-week-in-ai/id1502782720</link>
+      <description>Why it's here: The week's roundup: the NVIDIA/Microsoft/OpenAI pledge on portable agent context and skills, MiniMax M4, NVIDIA's new decision model and OpenAI restricting independent evaluators.
+
+From Last Week in AI, first published 2026-12-13.
+
+Our 265th episode with a summary and discussion of last week's big AI news! Recorded on 12/13/2026 Hosted by Andrey Kurenkov and Jeremie Harris Feel free to email us your questions and feedback at andreyvkurenkov@gmail.com and/or hello@gladstone.ai Read out our text newsletter and comment on the podcast at https://lastweekin.ai/ In this episode: Google released Nano Banana 3 for advanced image generation/editing, while NVIDIA, Microsoft, and OpenAI backed an interoperability pledge to let AI agents share context, skills, plugins, and instructions across platforms. Jensen Huang faced aggressive bipartisan congressional grilling over alleged China chip-export circumvention tied to Megaspeed; D…</description>
+      <itunes:summary>Why it's here: The week's roundup: the NVIDIA/Microsoft/OpenAI pledge on portable agent context and skills, MiniMax M4, NVIDIA's new decision model and OpenAI restricting independent evaluators.
+
+From Last Week in AI, first published 2026-12-13.
+
+Our 265th episode with a summary and discussion of last week's big AI news! Recorded on 12/13/2026 Hosted by Andrey Kurenkov and Jeremie Harris Feel free to email us your questions and feedback at andreyvkurenkov@gmail.com and/or hello@gladstone.ai Read out our text newsletter and comment on the podcast at https://lastweekin.ai/ In this episode: Google released Nano Banana 3 for advanced image generation/editing, while NVIDIA, Microsoft, and OpenAI backed an interoperability pledge to let AI agents share context, skills, plugins, and instructions across platforms. Jensen Huang faced aggressive bipartisan congressional grilling over alleged China chip-export circumvention tied to Megaspeed; D…</itunes:summary>
+      <itunes:author>Last Week in AI</itunes:author>
+      <itunes:duration>01:33:37</itunes:duration>
+      <itunes:image href="https://content.production.cdn.art19.com/images/b4/ae/c7/e8/b4aec7e8-6a51-446a-8b27-30df6b93dea3/12a01cf684625e10f39e003648da58c5021852a4cd91fdc17f037a13c928e431eb2e6aed953d4f3cf2ce45dcd5598b656cf110d04828dda930af18af1e5c0a23.jpeg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: How Cisco Secures Personal AI Assistants for 90,000 Employees | DJ Sampath</title>
       <guid isPermaLink="false">ailisten:9f1fa152-3cec-4fb9-b6ee-b5ff2d0ce3a3</guid>
-      <pubDate>Thu, 10 Dec 2026 05:40:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:33:24 +0000</pubDate>
       <enclosure url="https://media.transistor.fm/16e31515/9aa0deda.mp3" length="84220520" type="audio/mpeg"/>
       <link>https://chainofthought.show/podcast/80-how-cisco-secures-personal-ai-assistants-for-90-000-employees-dj-sampath/</link>
       <description>Why it's here: Priority catch-up: how Cisco gave 90,000 staff personal agents safely, covering prompt scanning, sandboxing, agent identities and prompt injection by email.
@@ -38,7 +185,7 @@ Cisco is giving each of its 90,000 employees a personal AI agent. Some of those 
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Multi-Cloud LLM Routing and Context-Aware Coding Agents</title>
       <guid isPermaLink="false">ailisten:2d465eda-30a9-4953-af2a-484d98da9253</guid>
-      <pubDate>Thu, 10 Dec 2026 05:39:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:32:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/129533079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-16%2F436852715-44100-2-22473a78079e.mp3" length="27918000" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Multi-Cloud-LLM-Routing-and-Context-Aware-Coding-Agents-e3sfhmn</link>
       <description>Why it's here: Priority catch-up: Cloudflare and Miro on AI gateways that route across clouds, regions and data-residency rules, plus feeding merge decisions back into agents.
@@ -59,7 +206,7 @@ In this episode, we sit down with Matt Carey and Scott Crooks , engineers at Clo
     <item>
       <title>Training Data (Sequoia): A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning</title>
       <guid isPermaLink="false">ailisten:eed8f8c6-d88e-11f1-8b73-637e085f73d5</guid>
-      <pubDate>Thu, 10 Dec 2026 05:38:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:31:24 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/traffic.megaphone.fm/CPUAI8366427179.mp3" length="0" type="audio/mpeg"/>
       <link>https://podcasts.apple.com/gb/podcast/training-data/id1750736528</link>
       <description>Why it's here: Priority catch-up: continual learning from real-world use instead of offline batch retraining, and how a company can train its own model on its own data.
@@ -80,7 +227,7 @@ Today’s agents are stuck in what Ronak Malde calls “pseudo continual learnin
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Cut One AI Cost and Two More Grow Back</title>
       <guid isPermaLink="false">ailisten:77a318c9-eccb-4e7e-a50a-ee340b7a2e23</guid>
-      <pubDate>Thu, 10 Dec 2026 05:37:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:30:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/128854314/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-5%2F435973125-44100-2-f9a9cab265dff.mp3" length="40062640" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Cut-One-AI-Cost-and-Two-More-Grow-Back-e3rqqra</link>
       <description>Why it's here: Priority catch-up: Prosus on the real cost of agents at scale, basic model routing, fine-tuning small models, and why committing to one vendor is a bigger bet than it looks.
@@ -101,7 +248,7 @@ What does AI really cost once thousands of people inside a company start using i
     <item>
       <title>Lenny's Podcast: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)</title>
       <guid isPermaLink="false">ailisten:substack:post:219474705</guid>
-      <pubDate>Thu, 10 Dec 2026 05:36:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:29:24 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/api.substack.com/feed/podcast/219474705/120c52772b1e5a4f640d8a9add8ed0ea.mp3" length="56201577" type="audio/mpeg"/>
       <link>https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier</link>
       <description>Why it's here: Priority catch-up: Gemini's head of product on how frontier models are built and how to write your first eval.
@@ -122,7 +269,7 @@ Tulsee Doshi is head of product for Google’s frontier AI models, including Gem
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Bridging the Gap Between AI Builders and Domain Experts</title>
       <guid isPermaLink="false">ailisten:b180c746-48fb-4ab7-9518-005ef95d2cfa</guid>
-      <pubDate>Thu, 10 Dec 2026 05:35:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:28:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/127339798/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-12%2F433987345-44100-2-bdf27111b802.mp3" length="21706709" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Bridging-the-Gap-Between-AI-Builders-and-Domain-Experts-e3qcjqm</link>
       <description>Why it's here: Priority catch-up: the case for many small domain-specific agents, and getting domain experts and AI builders to meet in the middle.
@@ -143,7 +290,7 @@ Everyone is racing to build one agent that can do everything. Justin Schroeder ,
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Testing and Designing Voice Agents for Production</title>
       <guid isPermaLink="false">ailisten:e6b9da89-d628-4b34-9d5c-b489ea299c5f</guid>
-      <pubDate>Thu, 10 Dec 2026 05:09:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:02:09 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/130612791/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2F438317338-44100-2-667497d57b50c.mp3" length="30817383" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Testing-and-Designing-Voice-Agents-for-Production-e3tgg3n</link>
       <description>Why it's here: Vapi's developer-relations lead on testing voice agents for production: callers interrupting, pauses, hang-ups. Directly about simulated-caller testing and voice evals.
@@ -164,7 +311,7 @@ A phone call has no loading spinner. Callers hear every pause; they talk over th
     <item>
       <title>Vanishing Gradients: Verification-Driven Development: How Do You Know Your Agent Got It Right?</title>
       <guid isPermaLink="false">ailisten:substack:post:227308882</guid>
-      <pubDate>Thu, 10 Dec 2026 05:08:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:01:09 +0000</pubDate>
       <enclosure url="https://api.substack.com/feed/podcast/227308882/ea1eb8bd466d6bb80b9d716f249a2fe7.mp3" length="77801338" type="audio/mpeg"/>
       <link>https://hugobowne.substack.com/p/verification-driven-development-how</link>
       <description>Why it's here: Matt Honnibal (spaCy) on verification-driven development: how you know an agent got it right. A practitioner's view of the eval playbook.
@@ -185,7 +332,7 @@ Matt Honnibal (spaCy, Explosion) can catch an agent’s mistakes quickly when it
     <item>
       <title>The Global Story (BBC World Service): Can an AI agent fix Tristan’s life?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct8m9t</guid>
-      <pubDate>Thu, 10 Dec 2026 05:07:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:00:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0prfpnj.mp3" length="27088000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/w3ct8m9t</link>
       <description>Why it's here: BBC host hands his phone, calendar and email to an AI agent for a month. A real-world test of what consumer agents can and can't do.
@@ -206,7 +353,7 @@ What if you could outsource your entire to-do list to AI? That was the enticing 
     <item>
       <title>Latent Space: The AI Engineer Podcast: Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</title>
       <guid isPermaLink="false">ailisten:01a2423f-00a7-79b0-bbe7-94b86bb3c8ae</guid>
-      <pubDate>Thu, 10 Dec 2026 05:06:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:59:09 +0000</pubDate>
       <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3" length="119020930" type="audio/mpeg"/>
       <link>https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt</link>
       <description>Why it's here: How Artificial Analysis rebuilt its leaderboard (v5): methodology behind the 'which model for what' numbers you'll be using. Long; good for a commute pair.
@@ -227,7 +374,7 @@ When we first had Artificial Analysis on ( https://latent.space/p/artificialanal
     <item>
       <title>The Interface (BBC): Cryptography is cracking: is your data safe?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:m0036dml</guid>
-      <pubDate>Thu, 10 Dec 2026 05:05:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:58:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0ps90pm.mp3" length="26064000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/m0036dml</link>
       <description>Why it's here: The week's biggest AI story, AI-found weaknesses in internet cryptography, explained clearly by the BBC without the hype.
@@ -248,7 +395,7 @@ Is your money safe? Your passwords? Your messages? After a week of vague announc
     <item>
       <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: Your AI Agent Is a Drunk Teenager With the Car Keys | Broadcom's Sabina Anja</title>
       <guid isPermaLink="false">ailisten:28bff298-a54b-4695-b4dc-ed5b98ac74c3</guid>
-      <pubDate>Thu, 10 Dec 2026 05:04:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:57:09 +0000</pubDate>
       <enclosure url="https://media.transistor.fm/8b42e186/3ff9a402.mp3" length="96957741" type="audio/mpeg"/>
       <link>https://share.transistor.fm/s/8b42e186</link>
       <description>Why it's here: Broadcom on treating agents like interns: small, scoped permissions and guardrails. Useful framing for agent safety and policy evals.
@@ -269,7 +416,7 @@ An AI agent will follow your instructions to the letter. Ask it to free up space
     <item>
       <title>Hard Fork (New York Times): How A.I. Is Transforming Mathematics</title>
       <guid isPermaLink="false">ailisten:52074890-849c-4f5a-ae5d-f3f4ba9ebe2a</guid>
-      <pubDate>Thu, 10 Dec 2026 05:03:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:56:09 +0000</pubDate>
       <enclosure url="https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/912177c1-4ce9-4a8d-81e7-af816ca8a851/audio/128/default.mp3?aid=rss_feed&amp;awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&amp;awEpisodeId=912177c1-4ce9-4a8d-81e7-af816ca8a851&amp;feed=6HKOhNgS" length="36322477" type="audio/mpeg"/>
       <link>https://www.nytimes.com/column/hard-fork</link>
       <description>Why it's here: Terence Tao on how AI is transforming mathematics. The best single take on this month's 'AI proves theorems' news.
@@ -290,7 +437,7 @@ Terence Tao is one of the world’s leading mathematicians, and is watching — 
     <item>
       <title>The Cognitive Revolution: Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
       <guid isPermaLink="false">ailisten:6be597fc-eefb-11f1-b75c-6701395b201d</guid>
-      <pubDate>Thu, 10 Dec 2026 05:02:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:55:09 +0000</pubDate>
       <enclosure url="https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6259809047.mp3" length="0" type="audio/mpeg"/>
       <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/</link>
       <description>Why it's here: TypeSafe's CEO on Jev, the 'System 1' decision model, the new cheap-judge category in this month's eval digest. Long (2.5h): listen in parts.

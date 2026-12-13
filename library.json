@@ -1,6 +1,297 @@
 {
  "episodes": [
   {
+   "guid": "gid://art19-episode-locator/V0/CKXCQajLatl1hWQEQqMmnBAGUWHzJF12Pl5LPp1LPLg",
+   "show_id": "last-week-in-ai",
+   "show": "Last Week in AI",
+   "title": "#265 - Huang Testifies, MiniMax M4, Cryptography",
+   "published": "2026-12-13",
+   "duration_min": 94,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/last-week-in-ai/id1502782720",
+   "link": "https://podcasts.apple.com/gb/podcast/last-week-in-ai/id1502782720",
+   "source": "show notes",
+   "summary": "Weekly news roundup: Nano Banana 3, an NVIDIA/Microsoft/OpenAI interoperability pledge for sharing agent context, skills and plugins across platforms, Jensen Huang's testimony on chip exports, MiniMax M4 and Nemotron 4 Super, the cryptography-weakness warnings, OpenAI restricting independent evaluators, and the first ARC-AGI-2 grand prize.",
+   "key_points": [
+    "Cross-platform pledge to make agent context, skills, plugins and instructions portable.",
+    "MiniMax M4: 2.7T-parameter MoE, 1M context, optimised for non-NVIDIA chips, open weights promised.",
+    "NVIDIA Nemotron 4 Super and a decision model in the style of TypeSafe's Jev.",
+    "OpenAI and Anthropic say the cryptography weaknesses are not an immediate threat; Anthropic bans Claude use for that research.",
+    "An Apollo Research exec says OpenAI is restricting independent evaluators.",
+    "ARC-AGI-2 grand prize awarded for the first time; Cognition valued at $78B."
+   ],
+   "products": [
+    "Nano Banana 3",
+    "Gemini",
+    "Devin"
+   ],
+   "models": [
+    "MiniMax M4",
+    "Nemotron 4 Super"
+   ],
+   "technologies": [
+    "agent interoperability",
+    "decision models",
+    "post-quantum cryptography"
+   ],
+   "themes": [
+    "chip export controls",
+    "agent portability",
+    "third-party model evaluation"
+   ],
+   "people": [
+    "Andrey Kurenkov (host)",
+    "Jeremie Harris (host)",
+    "Jensen Huang (NVIDIA)"
+   ],
+   "good_for": "Catching up on the week's AI news in one listen."
+  },
+  {
+   "guid": "ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe",
+   "show_id": "practical-ai",
+   "show": "Practical AI",
+   "title": "Building Safer AI Agents: Zero Trust & Risk Management",
+   "published": "2026-12-10",
+   "duration_min": 46,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/practical-ai/id1406537385",
+   "link": "https://share.transistor.fm/s/0c5ed172",
+   "source": "transcript",
+   "summary": "SuiteFiles' head of product on adding agentic AI to a document-management product built on Microsoft technology. Zero trust is the through-line: agents get only the access the current task needs, humans stay in the loop without drowning in approval prompts, and risk management is framed as an enabler.",
+   "key_points": [
+    "Least privilege per task, not per reachable resource: temporary elevation, segregation of duties, no admin or app-registration rights for routine agents.",
+    "Data isolation: an agent sees only the documents allocated to its task, not a whole customer tenant.",
+    "\"An always-on agent, but not an always-permissioned agent\": constant permission prompts cause blind approval, so give reviewers context, confidence and evidence.",
+    "Observability as the foundation: customers can trace what an agent requested, read and changed.",
+    "Supply-chain and subprocessor risk managed with a risk register and tabletop exercises; customers ask whether their data trains models.",
+    "Evaluating open-source and self-hosted models alongside Microsoft offerings."
+   ],
+   "products": [
+    "SuiteFiles",
+    "Microsoft Copilot",
+    "Claude"
+   ],
+   "models": [],
+   "technologies": [
+    "zero trust",
+    "least-privilege access",
+    "agent observability and audit trails",
+    "human-in-the-loop approval",
+    "self-hosted open-source models"
+   ],
+   "themes": [
+    "agent security and permissions",
+    "AI risk management",
+    "enterprise agent adoption"
+   ],
+   "people": [
+    "Brendon Ford (SuiteFiles)",
+    "Chris Benson (host)"
+   ],
+   "good_for": "Teams designing agent permissions and approval flows inside an existing B2B product."
+  },
+  {
+   "guid": "01a26192-840d-73c7-8c7e-fd4b60dacb16",
+   "show_id": "latent-space",
+   "show": "Latent Space: The AI Engineer Podcast",
+   "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+   "published": "2026-12-10",
+   "duration_min": 36,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/latent-space-the-ai-engineer-podcast/id1674008350",
+   "link": "https://latent.space/p/lovable",
+   "source": "transcript",
+   "summary": "Live crossover with Syntax.fm at AI Engineer CODE. Lovable's cofounder and CTO traces the path from a single-prompt \"GPT Engineer\" to a multi-agent, full-stack app builder, and explains how it verifies agent output, runs evals on every new model, routes requests across models and reprices around output tokens.",
+   "key_points": [
+    "Scaling agents depends on a verification signal: build and type errors are easy; for business goals, product metrics and whether users pay become the signal.",
+    "Many forkable agents on forkable computers explore solutions in parallel and merge back into one.",
+    "Big design eval sets on first generations, plus evals and A/B tests on each new model release.",
+    "A routing model sends simple edits to small fine-tuned open-source models and hard work to the best frontier model.",
+    "Moved from per-message credits to output-token pricing after verbose models made messages unprofitable.",
+    "\"De-harness\" model-specific optimisations when switching models; build for what works today."
+   ],
+   "products": [
+    "Lovable",
+    "Claude Code",
+    "Codex",
+    "Vite"
+   ],
+   "models": [
+    "Claude Opus 4.5",
+    "fine-tuned open-source routing models"
+   ],
+   "technologies": [
+    "multi-agent orchestration",
+    "forkable sandboxes",
+    "model routing",
+    "RAG",
+    "verification-driven development"
+   ],
+   "themes": [
+    "verifying agent output",
+    "AI pricing",
+    "coding agents"
+   ],
+   "people": [
+    "Fabian Hedin (Lovable)",
+    "swyx (host)",
+    "Scott Tolinski (Syntax.fm)"
+   ],
+   "good_for": "Builders choosing how to verify, route and price an agent product."
+  },
+  {
+   "guid": "9f4e991a-f453-11f1-870a-5fa37c4fd105",
+   "show_id": "no-priors",
+   "show": "No Priors",
+   "title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI",
+   "published": "2026-12-10",
+   "duration_min": 49,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688",
+   "link": "https://podcasts.apple.com/gb/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688",
+   "source": "show notes",
+   "summary": "Cognition's CEO on how Devin went from zero to $1.3B revenue in two years, how Citibank uses it to cut outsourcing spend, why Cognition stays model-agnostic, and what AI means for cybersecurity, where individual attackers now have nation-state capabilities.",
+   "key_points": [
+    "Enterprise use of an autonomous coding agent, with Citibank reducing outsourcing spend.",
+    "Why Devin is model-agnostic rather than tied to one lab.",
+    "Why the \"SaaS-pocalypse\" is overblown, and the \"vuln-pocalypse\" of AI-found vulnerabilities.",
+    "Security vs safety; recursive self-improvement already shaping how models are built.",
+    "Change management and model capability vs default behaviour."
+   ],
+   "products": [
+    "Devin",
+    "Cognition"
+   ],
+   "models": [],
+   "technologies": [
+    "autonomous coding agents",
+    "model-agnostic architecture"
+   ],
+   "themes": [
+    "coding agents in the enterprise",
+    "AI and cybersecurity",
+    "future of software jobs"
+   ],
+   "people": [
+    "Scott Wu (Cognition)",
+    "Sarah Guo (host)",
+    "Elad Gil (host)"
+   ],
+   "good_for": "Leaders weighing coding agents and single-vendor model dependency."
+  },
+  {
+   "guid": "urn:bbc:podcast:w3ct8jyz",
+   "show_id": "bbc-tech-life",
+   "show": "Tech Life (BBC World Service)",
+   "title": "Getting through war with the help of AI",
+   "published": "2026-12-08",
+   "duration_min": 26,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/tech-life/id802996636",
+   "link": "http://www.bbc.co.uk/programmes/w3ct8jyz",
+   "source": "show notes",
+   "summary": "From Kyiv, Ukraine's chief AI officer explains how the government is accelerating AI to keep essential public services running through another winter of war. Also: flexible rubber blades for tougher tidal turbines, and whether the tide is turning against AI web scrapers.",
+   "key_points": [
+    "Government use of AI to keep public services running under wartime pressure.",
+    "The role of a national chief AI officer.",
+    "Pushback against AI internet scrapers."
+   ],
+   "products": [],
+   "models": [],
+   "technologies": [
+    "AI in public services",
+    "web scraping"
+   ],
+   "themes": [
+    "AI in government",
+    "AI and society"
+   ],
+   "people": [
+    "Chris Vallance (presenter)"
+   ],
+   "good_for": "A global view of AI adoption under pressure, beyond the tech-industry bubble."
+  },
+  {
+   "guid": "2f7c1a3b-e65b-431a-b58c-571c293812a7",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "A Host Syscall That Forks Guest Memory Without A Trip To Disk",
+   "published": "2026-12-07",
+   "duration_min": 30,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/A-Host-Syscall-That-Forks-Guest-Memory-Without-A-Trip-To-Disk-e3tntkm",
+   "source": "show notes",
+   "summary": "boxd's CTO on rebuilding the stack under agent sandboxes (\"they're just Linux computers\"): restoring snapshotted VMs instead of booting, a custom syscall to fork a running VM with its memory, live migration over RDMA, and synced Claude Code / Codex / OpenCode logins across machines.",
+   "key_points": [
+    "Snapshot-restore instead of boot, with a kernel reseed so clones don't share identity or randomness.",
+    "import_cow_range syscall forks a running VM about as fast as forking a process.",
+    "Live migration over RDMA to patch kernel CVEs without dropping connections.",
+    "Rust CI from 30 minutes to under 3 by forking a warm machine.",
+    "Persistent disks beat immutable file systems for agents; \"fences, not jails\".",
+    "Fork production on crash and let an agent explore the live state."
+   ],
+   "products": [
+    "boxd",
+    "Claude Code",
+    "Codex",
+    "OpenCode"
+   ],
+   "models": [],
+   "technologies": [
+    "agent sandboxes",
+    "microVM snapshot and fork",
+    "copy-on-write storage",
+    "RDMA live migration"
+   ],
+   "themes": [
+    "agent infrastructure",
+    "agent isolation and security"
+   ],
+   "people": [
+    "Laurentiu Ciobanu (boxd)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Engineers choosing where and how agents execute code."
+  },
+  {
+   "guid": "substack:post:225823589",
+   "show_id": "lennys-podcast",
+   "show": "Lenny's Podcast",
+   "title": "Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)",
+   "published": "2026-12-06",
+   "duration_min": 94,
+   "week": "2026-W51",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/lennys-podcast-product-career-growth/id1627920305",
+   "link": "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role",
+   "source": "show notes",
+   "summary": "Serval's lead deployed engineer (employee eight at the AI-native ServiceNow challenger) on what forward deployed engineers do, why FDE job postings rose 400% in a year, and how Serval builds product with no central PM and uses pilots as proof.",
+   "key_points": [
+    "What an FDE does and the three core skills a good one needs.",
+    "\"Easy to build, hard to build the right thing\": why deployment is now the bottleneck.",
+    "Deployment strategists vs PMs; building with no central product manager.",
+    "Pilots as proof; matching rigour to the work; when to build vs push back on a customer."
+   ],
+   "products": [
+    "Serval",
+    "ServiceNow"
+   ],
+   "models": [],
+   "technologies": [
+    "forward deployed engineering"
+   ],
+   "themes": [
+    "AI go-to-market",
+    "AI product management",
+    "pilots to production"
+   ],
+   "people": [
+    "Jack Gaul (Serval)",
+    "Lenny Rachitsky (host)"
+   ],
+   "good_for": "Product and delivery leads deciding how to staff AI pilots and customer deployments."
+  },
+  {
    "guid": "2d465eda-30a9-4953-af2a-484d98da9253",
    "show_id": "agentic-conversations",
    "show": "Agentic Conversations (formerly MLOps Community)",
