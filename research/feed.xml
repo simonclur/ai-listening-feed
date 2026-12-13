@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Agentic AI Radar</title><link>https://simonclur.github.io/ai-listening-feed/research/</link><description>A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.</description><language>en</language>
-<lastBuildDate>Thu, 10 Dec 2026 07:14:11 +0000</lastBuildDate><atom:link href="https://simonclur.github.io/ai-listening-feed/research/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sun, 13 Dec 2026 21:32:49 +0000</lastBuildDate><atom:link href="https://simonclur.github.io/ai-listening-feed/research/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>EVAL test frameworks: December 2026</title><link>https://simonclur.github.io/ai-listening-feed/research/topics/eval-frameworks/updates/2026-12.html</link><guid isPermaLink="false">2026-12-eval-frameworks</guid><pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate><description>&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Funding and acquisitions:&lt;/strong&gt; LangChain raised a $300M Series C (Nov) and rebuilt LangSmith around a persistent &quot;agent record&quot;. Haize Labs was reportedly acquired (unverified). Ragas resumed releases under a new GitHub organisation.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Multi-turn evaluation is now in the big platforms:&lt;/strong&gt; Microsoft Foundry multi-turn evaluation went into public preview (Ignite, 20 Nov), and DeepEval added phone/SIP voice connectors. At AWS re:Invent, Amazon Connect gained per-agent evaluation scoring (no AWS primary source found yet).&lt;/li&gt;
