@@ -1,6 +1,349 @@
 {
  "episodes": [
   {
+   "guid": "substack:post:230403172",
+   "show_id": "vanishing-gradients",
+   "show": "Vanishing Gradients",
+   "title": "The Industrial Benchmark Complex and Data Science for AI",
+   "published": "2026-12-22",
+   "duration_min": 60,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/vanishing-gradients/id1610318868",
+   "link": "https://hugobowne.substack.com/p/the-industrial-benchmark-complex",
+   "source": "show notes",
+   "summary": "Hamel Husain, Shreya Shankar and Wikimedia's Chris Albon on choosing models when leaderboards don't measure your task: building tests around your own work, finding bugs in graders and answer keys, treating decision models as classifiers, and why simulated users need evaluating too.",
+   "key_points": [
+    "Wikimedia needs models that work across the languages Wikipedia serves, so it is building tests around its own tasks.",
+    "Two agents can both score 70% yet leave different amounts of work; if failures are unpredictable you must check every output.",
+    "Failed runs sometimes trace back to bugs in the answer key, the grading logic or how the benchmark gives the agent its tools.",
+    "Decision models are classifiers: use a confusion matrix and set the threshold by the cost of misses vs false alarms.",
+    "Shreya Shankar advises against user simulation, including her own attempts; a simulated user needs its own eval.",
+    "For long agent runs, use tool-call counts, turns and latency to find the traces worth reading.",
+    "Ask agents to log everything they hardcode; a Wikipedia summariser had quietly stopped reading at word 300."
+   ],
+   "products": [
+    "Wikipedia",
+    "DocETL"
+   ],
+   "models": [],
+   "technologies": [
+    "LLM evals",
+    "decision models",
+    "confusion matrix and thresholds",
+    "trace analysis",
+    "user simulation"
+   ],
+   "themes": [
+    "benchmarks vs task-specific evals",
+    "grader reliability",
+    "simulated users and personas",
+    "model selection"
+   ],
+   "people": [
+    "Hamel Husain (OpenAI)",
+    "Shreya Shankar (Full Stack Data Lab, Carnegie Mellon)",
+    "Chris Albon (Wikimedia Foundation)",
+    "Hugo Bowne-Anderson (host)"
+   ],
+   "good_for": "Anyone choosing a model or building an eval set for a specific task."
+  },
+  {
+   "guid": "urn:bbc:podcast:w3ct98t2",
+   "show_id": "bbc-business-daily",
+   "show": "Business Daily (BBC World Service)",
+   "title": "Founders: Could AI companies become more powerful than governments?",
+   "published": "2026-12-22",
+   "duration_min": 17,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/business-daily/id261786876",
+   "link": "http://www.bbc.co.uk/programmes/w3ct98t2",
+   "source": "show notes",
+   "summary": "Mistral AI's co-founder and CEO Arthur Mensch warns that a handful of technology giants could become more powerful than governments, and argues that Europe needs its own AI capabilities. The programme also asks whether Mistral's own growth adds to the concentration of power he warns against.",
+   "key_points": [
+    "The risks of depending on foreign AI providers.",
+    "Why Europe should develop its own AI capabilities.",
+    "The difficulty of regulating increasingly powerful systems.",
+    "Whether Mistral's ambitions for growth and computing power contribute to the same problem."
+   ],
+   "products": [],
+   "models": [],
+   "technologies": [],
+   "themes": [
+    "AI sovereignty",
+    "provider dependency",
+    "concentration of power",
+    "AI regulation"
+   ],
+   "people": [
+    "Arthur Mensch (Mistral AI)",
+    "Paul Henley (presenter)"
+   ],
+   "good_for": "A short, non-US view of AI provider dependence and sovereignty."
+  },
+  {
+   "guid": "75e6e5fe-fb2f-11f1-a5a9-3f9baab8579d",
+   "show_id": "big-technology",
+   "show": "Big Technology Podcast",
+   "title": "OpenAI’s Stunning New Voice AI, Meta’s 2027 Ambitions, Microsoft’s Copilot Woes",
+   "published": "2026-12-18",
+   "duration_min": 45,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/big-technology-podcast/id1522960417",
+   "link": "https://podcasts.apple.com/gb/podcast/big-technology-podcast/id1522960417",
+   "source": "show notes",
+   "summary": "Weekly news discussion led by OpenAI's Skydive voice interface: the hosts' own experience with it, whether it changes how we use computers, and the privacy cost of an AI that sees your screen. Also Meta's push into enterprise AI and Microsoft's slowing Copilot growth.",
+   "key_points": [
+    "Hands-on impressions of Skydive and whether voice becomes a main way to use a computer.",
+    "Privacy implications of an assistant that sees everything on your screen, and of always-on recording.",
+    "How AI is taking over bookkeeping, and whether it threatens the IT services industry.",
+    "Microsoft's slowing Copilot growth, and whether people will use separate assistants for work and home."
+   ],
+   "products": [
+    "Skydive",
+    "Microsoft Copilot",
+    "Siri"
+   ],
+   "models": [],
+   "technologies": [
+    "voice interfaces",
+    "screen-aware assistants"
+   ],
+   "themes": [
+    "voice AI",
+    "AI adoption",
+    "privacy",
+    "big-tech strategy"
+   ],
+   "people": [
+    "Ranjan Roy (Margins)",
+    "Alex Kantrowitz (host)"
+   ],
+   "good_for": "A quick read on where voice assistants are heading, plus the week's big-tech news."
+  },
+  {
+   "guid": "d34042f5-e80b-4051-9068-6ed67ae919bc",
+   "show_id": "agentic-conversations",
+   "show": "Agentic Conversations (formerly MLOps Community)",
+   "title": "Separating Agent Identity From Agent Credentials at the Gateway Layer",
+   "published": "2026-12-17",
+   "duration_min": 13,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/agentic-conversations-formally-mlops-community/id1505372978",
+   "link": "https://podcasters.spotify.com/pod/show/mlops/episodes/Separating-Agent-Identity-From-Agent-Credentials-at-the-Gateway-Layer-e3u7hnr",
+   "source": "show notes",
+   "summary": "Solo.io's global field CTO on credential brokering: the agent holds only a dummy key and an identity, and a gateway checks each call before swapping in the real token. Also Agent Substrate, a sandbox runtime built with Google that snapshots idle agents to disk.",
+   "key_points": [
+    "Never give an agent a real credential; the gateway injects it on the way out (the pattern in the IETF CB4A draft).",
+    "One OAuth flow plus a stored refresh token avoids a new login on every call.",
+    "The trade-off: the vault holding the tokens becomes the most valuable target.",
+    "Central control over accounts and scopes is what enterprises care about.",
+    "Agents sit idle roughly 80% of the time by his count, so Substrate snapshots their memory and frees the pod.",
+    "Each agent gets its own microVM and Linux kernel."
+   ],
+   "products": [
+    "Agent Gateway",
+    "Agent Substrate",
+    "Kubernetes"
+   ],
+   "models": [],
+   "technologies": [
+    "credential brokering",
+    "CB4A (IETF draft)",
+    "OAuth",
+    "AI gateway",
+    "microVMs"
+   ],
+   "themes": [
+    "agent identity and permissions",
+    "agent isolation and security",
+    "agent infrastructure"
+   ],
+   "people": [
+    "Christian Posta (Solo.io)",
+    "Demetrios Brinkmann (host)"
+   ],
+   "good_for": "Architects deciding how agents should authenticate to other systems; a quick, concrete primer."
+  },
+  {
+   "guid": "01a2835b-59cc-71fb-b937-bf1c3a7c9c7c",
+   "show_id": "latent-space",
+   "show": "Latent Space: The AI Engineer Podcast",
+   "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+   "published": "2026-12-17",
+   "duration_min": 80,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/latent-space-the-ai-engineer-podcast/id1674008350",
+   "link": "https://latent.space/p/langchain-agents",
+   "source": "show notes",
+   "summary": "LangChain's Harrison Chase and Julia Schottenstein on what they have learned running their own agents: how the Open SWE coding agent grew into Robin, an internal generalist; when to use one agent or several specialists; memory vs skills; and how recurring failures get spotted.",
+   "key_points": [
+    "\"Eliminate every bug\" can be met by deleting the repo: why goals need careful evals.",
+    "Working theory: a generalist suits work where you are present; unattended jobs may need their own instructions and permissions.",
+    "Which user corrections belong in memory and which belong in a skill.",
+    "Sales reps teach the sales agent between calls.",
+    "LangSmith Engine looks for recurring failures and requests that keep going unanswered.",
+    "Who sets an agent's spending limit, and when proactive agents become annoying."
+   ],
+   "products": [
+    "LangSmith Engine",
+    "Open SWE",
+    "Robin (LangChain internal agent)"
+   ],
+   "models": [
+    "Raven-1"
+   ],
+   "technologies": [
+    "agent memory",
+    "agent skills",
+    "managed agents",
+    "agent harnesses",
+    "agent observability"
+   ],
+   "themes": [
+    "generalist vs specialist agents",
+    "agent governance",
+    "learning from feedback",
+    "goals and evals"
+   ],
+   "people": [
+    "Harrison Chase (LangChain)",
+    "Julia Schottenstein (LangChain)"
+   ],
+   "good_for": "Teams deciding how many agents they need and how those agents should learn from corrections."
+  },
+  {
+   "guid": "f6ca9abd-2767-4ce0-a927-c190a47b0097",
+   "show_id": "chain-of-thought",
+   "show": "Chain of Thought: AI Agents, Infrastructure & Engineering",
+   "title": "Block gave AI agents their own identities (so they stop posting as you) | Building Buzz at Block, Part 2",
+   "published": "2026-12-17",
+   "duration_min": 66,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/chain-of-thought-ai-agents-infrastructure-engineering/id1776879655",
+   "link": "https://chainofthought.show/podcast/95-block-gave-ai-agents-their-own-identities-so-they-stop-posting-as-you-building-buzz-at-blo/",
+   "source": "show notes",
+   "summary": "Inside Buzz, Block's open-source chat app where people and agents share rooms: every agent has its own signed identity linked to its owner. A Block security engineer then explains the containers, egress proxy, plugin signing and red-team lessons underneath. The episode is sponsored by Block.",
+   "key_points": [
+    "Agents act under their own identity with a signed permission slip, never under a person's name.",
+    "Signed messages, including emoji reactions, can safely trigger sensitive workflows.",
+    "An egress proxy adds credentials so the agent never sees them.",
+    "Endpoint-level rules: an agent can open pull requests but not approve them.",
+    "Prompt-injection defences: stripping zero-width characters, separate checks on inputs and tool calls, pruning the conversation.",
+    "A lead agent runs a team of a dozen, and cross-model teams iterate until the work rates 9 out of 10."
+   ],
+   "products": [
+    "Buzz",
+    "Builderlab"
+   ],
+   "models": [],
+   "technologies": [
+    "Nostr",
+    "signed agent identity",
+    "TLS-inspecting egress proxy",
+    "containers",
+    "plugin signing",
+    "red teaming"
+   ],
+   "themes": [
+    "agent identity and permissions",
+    "prompt injection",
+    "multi-agent orchestration",
+    "agent isolation and security"
+   ],
+   "people": [
+    "Wes Billman (Block)",
+    "Tyler Longwell (Block)",
+    "Alex Rosenzweig (Block)",
+    "Conor Bronsdon (host)"
+   ],
+   "good_for": "Engineering and security teams designing how agents act on behalf of users."
+  },
+  {
+   "guid": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
+   "show_id": "twiml",
+   "show": "The TWIML AI Podcast",
+   "title": "How Self-Improving AI Bends the Cost-Quality Curve with Carlos Guestrin - #789",
+   "published": "2026-12-16",
+   "duration_min": 73,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/the-twiml-ai-podcast-formerly-this-week-in-machine/id1116303051",
+   "link": "https://twimlai.com/podcast/twimlai/self-improving-ai-bends-cost-quality-curve",
+   "source": "show notes",
+   "summary": "Stanford professor and XGBoost creator Carlos Guestrin on loops that keep improving an AI system on your own data and failures, so smaller models reach your quality bar: audit the evals, analyse failures, then update the harness, prompts, skills, tools and weights.",
+   "key_points": [
+    "Set a quality bar in your evals and find the cheapest model that clears it, then specialise further.",
+    "Start by auditing the evals; for one recent customer about half the eval data was problematic.",
+    "Every improvement arrives as a pull request a human can review.",
+    "Self-distillation from rich feedback, work Cursor cited for Composer 2.5.",
+    "A tuned open-weight model beat the best human in a GPU kernel competition.",
+    "His team runs an agent to catch other agents reward hacking benchmarks."
+   ],
+   "products": [
+    "Cursor",
+    "XGBoost"
+   ],
+   "models": [
+    "Composer 2.5"
+   ],
+   "technologies": [
+    "self-improving agents",
+    "self-distillation",
+    "failure analysis",
+    "fine-tuning open-weight models"
+   ],
+   "themes": [
+    "cost vs quality",
+    "eval data quality",
+    "learning from feedback",
+    "reward hacking"
+   ],
+   "people": [
+    "Carlos Guestrin (Stanford)"
+   ],
+   "good_for": "Teams with rising agent costs who want smaller models to reach the same quality."
+  },
+  {
+   "guid": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
+   "show_id": "cognitive-revolution",
+   "show": "The Cognitive Revolution",
+   "title": "The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books & Outcome Pricing",
+   "published": "2026-12-15",
+   "duration_min": 78,
+   "week": "2026-W53",
+   "apple_url": "https://podcasts.apple.com/gb/podcast/the-cognitive-revolution/id1669813431",
+   "link": "https://www.cognitiverevolution.ai/the-zero-day-close-rillet-s-stephen-hedlund-on-agentic-erp-real-time-books-outcome-pricing/",
+   "source": "show notes",
+   "summary": "Rillet's head of finance and growth on rebuilding accounting software around agents: automating transaction work and cash reconciliation to close the books with no month-end delay, keeping it auditable, and pricing by outcome instead of by seat.",
+   "key_points": [
+    "Agents automate transactional work and cash reconciliation to give real-time books.",
+    "Auditability and risk controls for agents in finance.",
+    "Replacing legacy ERP systems, as executives come to fear inaction more than a botched migration.",
+    "Agent-to-agent protocols between business systems.",
+    "Software pricing moving from seats to outcomes."
+   ],
+   "products": [
+    "Rillet",
+    "SAP",
+    "NetSuite"
+   ],
+   "models": [],
+   "technologies": [
+    "agentic ERP",
+    "agent-to-agent protocols"
+   ],
+   "themes": [
+    "outcome-based pricing",
+    "vertical AI",
+    "auditability",
+    "enterprise adoption"
+   ],
+   "people": [
+    "Stephen Hedlund (Rillet)",
+    "Nathan Labenz (host)"
+   ],
+   "good_for": "Product and commercial leads working out how to price and package agents in business software."
+  },
+  {
    "guid": "gid://art19-episode-locator/V0/CKXCQajLatl1hWQEQqMmnBAGUWHzJF12Pl5LPp1LPLg",
    "show_id": "last-week-in-ai",
    "show": "Last Week in AI",

@@ -6,7 +6,7 @@
     <atom:link href="https://simonclur.github.io/ai-listening-feed/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 21:32:48 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 23:00:17 +0000</lastBuildDate>
     <itunes:author>AI Listening curator</itunes:author>
     <itunes:summary>A weekly hand-picked selection of free podcast episodes on agentic AI, LLM evaluation, AI agents and personas, model releases, and the wider story of AI in business and society. Every episode links to its publisher's original audio.</itunes:summary>
     <itunes:image href="https://simonclur.github.io/ai-listening-feed/artwork.png"/>
@@ -15,9 +15,177 @@
     <itunes:type>episodic</itunes:type>
     <itunes:block>Yes</itunes:block>
     <item>
+      <title>Vanishing Gradients: The Industrial Benchmark Complex and Data Science for AI</title>
+      <guid isPermaLink="false">ailisten:substack:post:230403172</guid>
+      <pubDate>Sun, 27 Dec 2026 22:59:16 +0000</pubDate>
+      <enclosure url="https://api.substack.com/feed/podcast/230403172/20bd2aec28f03bfef7a61ae089f7dd11.mp3" length="57638151" type="audio/mpeg"/>
+      <link>https://hugobowne.substack.com/p/the-industrial-benchmark-complex</link>
+      <description>Why it's here: Hamel Husain, Shreya Shankar and Wikimedia's Chris Albon on why leaderboards mislead, how graders break, setting thresholds for decision models, and why your simulated user needs an eval too.
+
+From Vanishing Gradients, first published 2026-12-22.
+
+Would you swap out the model that catches vandalism on Wikipedia because a new one topped a leaderboard? Chris Albon faces versions of that decision at the Wikimedia Foundation. Wikipedia spans more than 300 languages, and the leaderboard score might tell him very little about whether the model can spot a bad edit in the languages he needs. So his team is working on tests built around Wikipedia’s own tasks. I got together with Chris, Shreya Shankar (Full Stack Data Lab, Carnegie Mellon), and Hamel Husain, who works on applied evals at OpenAI, to talk about what you measure when you have to make that call yourself. Shreya and Hamel wrote Evals for AI Engineers together, and Shreya still asks …</description>
+      <itunes:summary>Why it's here: Hamel Husain, Shreya Shankar and Wikimedia's Chris Albon on why leaderboards mislead, how graders break, setting thresholds for decision models, and why your simulated user needs an eval too.
+
+From Vanishing Gradients, first published 2026-12-22.
+
+Would you swap out the model that catches vandalism on Wikipedia because a new one topped a leaderboard? Chris Albon faces versions of that decision at the Wikimedia Foundation. Wikipedia spans more than 300 languages, and the leaderboard score might tell him very little about whether the model can spot a bad edit in the languages he needs. So his team is working on tests built around Wikipedia’s own tasks. I got together with Chris, Shreya Shankar (Full Stack Data Lab, Carnegie Mellon), and Hamel Husain, who works on applied evals at OpenAI, to talk about what you measure when you have to make that call yourself. Shreya and Hamel wrote Evals for AI Engineers together, and Shreya still asks …</itunes:summary>
+      <itunes:author>Vanishing Gradients</itunes:author>
+      <itunes:duration>3602</itunes:duration>
+      <itunes:image href="https://substackcdn.com/feed/podcast/2632531/post/230403172/e8d57d9d781f20857949c2678ef8c9c2.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Agentic Conversations (formerly MLOps Community): Separating Agent Identity From Agent Credentials at the Gateway Layer</title>
+      <guid isPermaLink="false">ailisten:d34042f5-e80b-4051-9068-6ed67ae919bc</guid>
+      <pubDate>Sun, 27 Dec 2026 22:58:16 +0000</pubDate>
+      <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/131368123/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F439375077-44100-2-f6100a10438908.mp3" length="12109948" type="audio/mpeg"/>
+      <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Separating-Agent-Identity-From-Agent-Credentials-at-the-Gateway-Layer-e3u7hnr</link>
+      <description>Why it's here: Solo.io's field CTO makes the case, in 13 minutes, for never giving an agent a real credential: a gateway checks each call and swaps in the token.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-12-17.
+
+Every AI agent needs keys to do anything useful, and sooner or later every agent leaks them. Christian Posta, VP and Global Field CTO at Solo.io, joins us fresh from his lightning talk on credential shielding to argue for a simple rule: never give an agent a real credential in the first place. Christian explains credential brokering, the pattern described in the IETF's CB4A draft. The agent gets a dummy key and an identity. A gateway like Agent Gateway checks whether each call is allowed, then swaps in the real token on the way out. We cover how one OAuth flow and a stored refresh token mean the agent doesn't log in again on every call, and why central control over accounts and scopes matter…</description>
+      <itunes:summary>Why it's here: Solo.io's field CTO makes the case, in 13 minutes, for never giving an agent a real credential: a gateway checks each call and swaps in the token.
+
+From Agentic Conversations (formerly MLOps Community), first published 2026-12-17.
+
+Every AI agent needs keys to do anything useful, and sooner or later every agent leaks them. Christian Posta, VP and Global Field CTO at Solo.io, joins us fresh from his lightning talk on credential shielding to argue for a simple rule: never give an agent a real credential in the first place. Christian explains credential brokering, the pattern described in the IETF's CB4A draft. The agent gets a dummy key and an identity. A gateway like Agent Gateway checks whether each call is allowed, then swaps in the real token on the way out. We cover how one OAuth flow and a stored refresh token mean the agent doesn't log in again on every call, and why central control over accounts and scopes matter…</itunes:summary>
+      <itunes:author>Agentic Conversations (formerly MLOps Community)</itunes:author>
+      <itunes:duration>00:12:36</itunes:duration>
+      <itunes:image href="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3809022/3809022-1785789366189-1f35ba8f80f66.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Latent Space: The AI Engineer Podcast: The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain</title>
+      <guid isPermaLink="false">ailisten:01a2835b-59cc-71fb-b937-bf1c3a7c9c7c</guid>
+      <pubDate>Sun, 27 Dec 2026 22:57:16 +0000</pubDate>
+      <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3" length="77237357" type="audio/mpeg"/>
+      <link>https://latent.space/p/langchain-agents</link>
+      <description>Why it's here: LangChain's Harrison Chase and Julia Schottenstein on running their own agents: one generalist or several specialists, what belongs in memory or a skill, and spotting recurring failures.
+
+From Latent Space: The AI Engineer Podcast, first published 2026-12-17.
+
+Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfectly good draft. You can see every document it read and every tool it called. Can you tell whether anyone published it? We sat down with Harrison Chase and Julia Schottenstein to talk about what they’ve learned running their own agents at LangChain . Watch the annotated episode on YouTube for the Raven-1 demo, the Robin walkthrough and the diagrams we reference throughout the conversation. How many agents does LangChain need? At 29:07, Harrison t…</description>
+      <itunes:summary>Why it's here: LangChain's Harrison Chase and Julia Schottenstein on running their own agents: one generalist or several specialists, what belongs in memory or a skill, and spotting recurring failures.
+
+From Latent Space: The AI Engineer Podcast, first published 2026-12-17.
+
+Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfectly good draft. You can see every document it read and every tool it called. Can you tell whether anyone published it? We sat down with Harrison Chase and Julia Schottenstein to talk about what they’ve learned running their own agents at LangChain . Watch the annotated episode on YouTube for the Raven-1 demo, the Robin walkthrough and the diagrams we reference throughout the conversation. How many agents does LangChain need? At 29:07, Harrison t…</itunes:summary>
+      <itunes:author>Latent Space: The AI Engineer Podcast</itunes:author>
+      <itunes:duration>4790</itunes:duration>
+      <itunes:image href="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=jpeg,onerror=redirect,quality=80/uploads/asset/file/dc424207-768e-4edd-9119-fae24fb63476/podcast-cover.jpg?t=1797500671"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Business Daily (BBC World Service): Founders: Could AI companies become more powerful than governments?</title>
+      <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct98t2</guid>
+      <pubDate>Sun, 27 Dec 2026 22:56:16 +0000</pubDate>
+      <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0pvp2jx.mp3" length="8392000" type="audio/mpeg"/>
+      <link>http://www.bbc.co.uk/programmes/w3ct98t2</link>
+      <description>Why it's here: Mistral's CEO tells the BBC World Service about the risks of depending on a handful of AI providers, and faces questions about his own company's ambitions.
+
+From Business Daily (BBC World Service), first published 2026-12-22.
+
+Arthur Mensch, co-founder and CEO of French AI company Mistral AI, warns that a handful of technology giants could become more powerful than governments. He explains why Europe needs to develop its own AI capabilities, the risks of dependence on foreign providers, and the challenges of regulating increasingly powerful systems.We also ask whether Mistral's own ambitions for growth and computing power risk contributing to the concentration of power he warns against. (Picture: Arthur Mensch, co-founder and CEO of French AI company Mistral AI. Credit: Reuters) Presenter: Paul Henley Producer: Huma Shah You can email the team: businessdaily@bbc.co.uk</description>
+      <itunes:summary>Why it's here: Mistral's CEO tells the BBC World Service about the risks of depending on a handful of AI providers, and faces questions about his own company's ambitions.
+
+From Business Daily (BBC World Service), first published 2026-12-22.
+
+Arthur Mensch, co-founder and CEO of French AI company Mistral AI, warns that a handful of technology giants could become more powerful than governments. He explains why Europe needs to develop its own AI capabilities, the risks of dependence on foreign providers, and the challenges of regulating increasingly powerful systems.We also ask whether Mistral's own ambitions for growth and computing power risk contributing to the concentration of power he warns against. (Picture: Arthur Mensch, co-founder and CEO of French AI company Mistral AI. Credit: Reuters) Presenter: Paul Henley Producer: Huma Shah You can email the team: businessdaily@bbc.co.uk</itunes:summary>
+      <itunes:author>Business Daily (BBC World Service)</itunes:author>
+      <itunes:duration>1049</itunes:duration>
+      <itunes:image href="http://ichef.bbci.co.uk/images/ic/3000x3000/p0pvlmxn.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: Block gave AI agents their own identities (so they stop posting as you) | Building Buzz at Block, Part 2</title>
+      <guid isPermaLink="false">ailisten:f6ca9abd-2767-4ce0-a927-c190a47b0097</guid>
+      <pubDate>Sun, 27 Dec 2026 22:55:16 +0000</pubDate>
+      <enclosure url="https://media.transistor.fm/01095b4f/d914219a.mp3" length="125823541" type="audio/mpeg"/>
+      <link>https://chainofthought.show/podcast/95-block-gave-ai-agents-their-own-identities-so-they-stop-posting-as-you-building-buzz-at-blo/</link>
+      <description>Why it's here: Block's engineers on giving every agent its own signed identity, plus the container, egress-proxy, red-team and prompt-injection defences underneath.
+
+From Chain of Thought: AI Agents, Infrastructure &amp; Engineering, first published 2026-12-17.
+
+In Buzz, Block's open-source chat app built on Nostr, every agent has its own identity plus a signed tag that points back to the person it works for. Every message is signed, emoji reactions included, so a thumbs-up can safely start a sensitive workflow and nobody's agent posts under their name. Co-creators Wes Billman and Tyler Longwell explain why they built it after running a shared agent in Slack, how their named agent teams check each other's work across model families, and why everything in Buzz is a plugin. Full transcript and chapters: https://chainofthought.show/podcast/95-block-gave-ai-agents-their-own-identities-so-they-stop-posting-as-you-building-buzz-at-blo/ Then Alex Rosenzwei…</description>
+      <itunes:summary>Why it's here: Block's engineers on giving every agent its own signed identity, plus the container, egress-proxy, red-team and prompt-injection defences underneath.
+
+From Chain of Thought: AI Agents, Infrastructure &amp; Engineering, first published 2026-12-17.
+
+In Buzz, Block's open-source chat app built on Nostr, every agent has its own identity plus a signed tag that points back to the person it works for. Every message is signed, emoji reactions included, so a thumbs-up can safely start a sensitive workflow and nobody's agent posts under their name. Co-creators Wes Billman and Tyler Longwell explain why they built it after running a shared agent in Slack, how their named agent teams check each other's work across model families, and why everything in Buzz is a plugin. Full transcript and chapters: https://chainofthought.show/podcast/95-block-gave-ai-agents-their-own-identities-so-they-stop-posting-as-you-building-buzz-at-blo/ Then Alex Rosenzwei…</itunes:summary>
+      <itunes:author>Chain of Thought: AI Agents, Infrastructure &amp; Engineering</itunes:author>
+      <itunes:duration>3931</itunes:duration>
+      <itunes:image href="https://img.transistorcdn.com/zVxCdKXxqG1W2ubBp-KtaqBrLzXRi-WdtFm9zRC3dPU/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS8yZTZk/MmE3MmE1MDM5Yzll/MmRhZTUyNjMzYjEz/ZjJmNC5qcGc.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Big Technology Podcast: OpenAI’s Stunning New Voice AI, Meta’s 2027 Ambitions, Microsoft’s Copilot Woes</title>
+      <guid isPermaLink="false">ailisten:75e6e5fe-fb2f-11f1-a5a9-3f9baab8579d</guid>
+      <pubDate>Sun, 27 Dec 2026 22:54:16 +0000</pubDate>
+      <enclosure url="https://pdst.fm/e/tracking.swap.fm/track/t7yC0rGPUqahTF4et8YD/pscrb.fm/rss/p/traffic.megaphone.fm/AMPP3786999247.mp3" length="0" type="audio/mpeg"/>
+      <link>https://podcasts.apple.com/gb/podcast/big-technology-podcast/id1522960417</link>
+      <description>Why it's here: The news roundup pick: hands-on impressions of OpenAI's Skydive voice interface and whether voice changes how we use computers, plus Microsoft's slowing Copilot growth.
+
+From Big Technology Podcast, first published 2026-12-18.
+
+Ranjan Roy from Margins is back for our weekly discussion of the latest tech news. We cover: 1) OpenAI's impressive new Skydive voice interface 2) Our experiences using Skydive and whether it'll fundamentally change the way we use computers 3) How AI is taking over bookkeeping 4) The privacy implications of letting AI see everything on your screen 5) Why Skydive is a threat to Apple and what Siri should've been 6) Whether AI will decimate the IT services industry 7) OpenAI's upcoming hardware device and the implications of always-on recording 8) Meta's push into enterprise AI 9) Whether Meta's AI ambitions could undermine its advertising business 10) Microsoft's slowing Copilot growth and wh…</description>
+      <itunes:summary>Why it's here: The news roundup pick: hands-on impressions of OpenAI's Skydive voice interface and whether voice changes how we use computers, plus Microsoft's slowing Copilot growth.
+
+From Big Technology Podcast, first published 2026-12-18.
+
+Ranjan Roy from Margins is back for our weekly discussion of the latest tech news. We cover: 1) OpenAI's impressive new Skydive voice interface 2) Our experiences using Skydive and whether it'll fundamentally change the way we use computers 3) How AI is taking over bookkeeping 4) The privacy implications of letting AI see everything on your screen 5) Why Skydive is a threat to Apple and what Siri should've been 6) Whether AI will decimate the IT services industry 7) OpenAI's upcoming hardware device and the implications of always-on recording 8) Meta's push into enterprise AI 9) Whether Meta's AI ambitions could undermine its advertising business 10) Microsoft's slowing Copilot growth and wh…</itunes:summary>
+      <itunes:author>Big Technology Podcast</itunes:author>
+      <itunes:duration>2694</itunes:duration>
+      <itunes:image href="https://megaphone-images.spotifycdn.com/podcasts/75e6e5fe-fb2f-11f1-a5a9-3f9baab8579d/image/85b9828f6031c5806006ed045a29beec.png?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>The TWIML AI Podcast: How Self-Improving AI Bends the Cost-Quality Curve with Carlos Guestrin - #789</title>
+      <guid isPermaLink="false">ailisten:1e378bc0-f962-11f1-b5d0-8fa66232533b</guid>
+      <pubDate>Sun, 27 Dec 2026 22:53:16 +0000</pubDate>
+      <enclosure url="https://pscrb.fm/rss/p/traffic.megaphone.fm/MLN3050583963.mp3" length="0" type="audio/mpeg"/>
+      <link>https://twimlai.com/podcast/twimlai/self-improving-ai-bends-cost-quality-curve</link>
+      <description>Why it's here: Stanford's Carlos Guestrin on improvement loops that start by auditing your evals, then tune prompts, tools and weights so smaller models hit your quality bar.
+
+From The TWIML AI Podcast, first published 2026-12-16.
+
+When agent costs climb, the disciplined move is to set a quality bar in your evals and find the cheapest model that clears it. Carlos Guestrin, Stanford professor and creator of XGBoost, argues you can go further and specialize the system to your task. He builds loops that keep improving the system on your own data and failures, so smaller models hit your targets and keep getting better. Carlos walks through how that loop works in practice. It starts by auditing your evals; for one recent customer, about half the eval data was problematic. Next comes failure analysis, then updates to the harness, prompts, skills, tools and model weights, each delivered as a pull request a human can review. W…</description>
+      <itunes:summary>Why it's here: Stanford's Carlos Guestrin on improvement loops that start by auditing your evals, then tune prompts, tools and weights so smaller models hit your quality bar.
+
+From The TWIML AI Podcast, first published 2026-12-16.
+
+When agent costs climb, the disciplined move is to set a quality bar in your evals and find the cheapest model that clears it. Carlos Guestrin, Stanford professor and creator of XGBoost, argues you can go further and specialize the system to your task. He builds loops that keep improving the system on your own data and failures, so smaller models hit your targets and keep getting better. Carlos walks through how that loop works in practice. It starts by auditing your evals; for one recent customer, about half the eval data was problematic. Next comes failure analysis, then updates to the harness, prompts, skills, tools and model weights, each delivered as a pull request a human can review. W…</itunes:summary>
+      <itunes:author>The TWIML AI Podcast</itunes:author>
+      <itunes:duration>4396</itunes:duration>
+      <itunes:image href="https://megaphone-images.spotifycdn.com/podcasts/1e378bc0-f962-11f1-b5d0-8fa66232533b/image/4183971ce49f27e50303d487f3e1e0cf.jpg?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>The Cognitive Revolution: The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books &amp; Outcome Pricing</title>
+      <guid isPermaLink="false">ailisten:12d39272-f4a0-11f1-adf9-1f2b66ebb4b0</guid>
+      <pubDate>Sun, 27 Dec 2026 22:52:16 +0000</pubDate>
+      <enclosure url="https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP5193847232.mp3" length="0" type="audio/mpeg"/>
+      <link>https://www.cognitiverevolution.ai/the-zero-day-close-rillet-s-stephen-hedlund-on-agentic-erp-real-time-books-outcome-pricing/</link>
+      <description>Why it's here: Rillet's head of finance and growth on agents inside an accounting product: auditability, replacing legacy systems, and the move from per-seat to outcome-based pricing.
+
+From The Cognitive Revolution, first published 2026-12-15.
+
+Stephen Hedlund, Head of Finance &amp; Growth at Rillet, joins the show to discuss how agentic ERP architecture is modernizing corporate accounting and replacing legacy giants like SAP and NetSuite. He explains how AI agents automate transactional plumbing and cash reconciliation to achieve a zero-day month-end close and provide real-time books. As lean finance teams scale multi-billion-dollar companies, software business models are shifting away from seat-based licensing toward outcome-based pricing. With executive incentives flipped from fearing botched migrations to fearing AI inaction, Hedlund warns that businesses equipped with real-time financial insight will rapidly outpace competitors re…</description>
+      <itunes:summary>Why it's here: Rillet's head of finance and growth on agents inside an accounting product: auditability, replacing legacy systems, and the move from per-seat to outcome-based pricing.
+
+From The Cognitive Revolution, first published 2026-12-15.
+
+Stephen Hedlund, Head of Finance &amp; Growth at Rillet, joins the show to discuss how agentic ERP architecture is modernizing corporate accounting and replacing legacy giants like SAP and NetSuite. He explains how AI agents automate transactional plumbing and cash reconciliation to achieve a zero-day month-end close and provide real-time books. As lean finance teams scale multi-billion-dollar companies, software business models are shifting away from seat-based licensing toward outcome-based pricing. With executive incentives flipped from fearing botched migrations to fearing AI inaction, Hedlund warns that businesses equipped with real-time financial insight will rapidly outpace competitors re…</itunes:summary>
+      <itunes:author>The Cognitive Revolution</itunes:author>
+      <itunes:duration>4671</itunes:duration>
+      <itunes:image href="https://megaphone-images.spotifycdn.com/podcasts/12d39272-f4a0-11f1-adf9-1f2b66ebb4b0/image/06c0dd29c646d004c2c6f2dd24120edc.png?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"/>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title>Practical AI: Building Safer AI Agents: Zero Trust &amp; Risk Management</title>
       <guid isPermaLink="false">ailisten:ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe</guid>
-      <pubDate>Sun, 13 Dec 2026 21:30:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:22:37 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/0c5ed172/d96f8855.mp3" length="44503831" type="audio/mpeg"/>
       <link>https://share.transistor.fm/s/0c5ed172</link>
       <description>Why it's here: SuiteFiles' head of product on bringing AI agents into enterprise software safely: zero-trust, least-privilege access, observability and supply-chain risk.
@@ -38,7 +206,7 @@ How do you bring AI agents into enterprise workflows without creating new securi
     <item>
       <title>Latent Space: The AI Engineer Podcast: Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</title>
       <guid isPermaLink="false">ailisten:01a26192-840d-73c7-8c7e-fd4b60dacb16</guid>
-      <pubDate>Sun, 13 Dec 2026 21:29:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:21:37 +0000</pubDate>
       <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3" length="35206863" type="audio/mpeg"/>
       <link>https://latent.space/p/lovable</link>
       <description>Why it's here: Lovable's CTO on running many coding agents on one problem and choosing between answers that all pass: a practical take on verifying agent output at scale.
@@ -59,7 +227,7 @@ Give 100 coding agents the same problem and you can throw out every answer that 
     <item>
       <title>No Priors: How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI</title>
       <guid isPermaLink="false">ailisten:9f4e991a-f453-11f1-870a-5fa37c4fd105</guid>
-      <pubDate>Sun, 13 Dec 2026 21:28:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:20:37 +0000</pubDate>
       <enclosure url="https://traffic.megaphone.fm/PDP6562642866.mp3" length="0" type="audio/mpeg"/>
       <link>https://podcasts.apple.com/gb/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688</link>
       <description>Why it's here: Cognition's CEO on how Devin is used in the enterprise, why the company stays model-agnostic, and AI's new cybersecurity threat.
@@ -80,7 +248,7 @@ Cognition went from zero to $1.3 billion of revenue in two years. Scott Wu, co-f
     <item>
       <title>Tech Life (BBC World Service): Getting through war with the help of AI</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct8jyz</guid>
-      <pubDate>Sun, 13 Dec 2026 21:27:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:19:37 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss-low/proto/http/vpid/p0ps65pr.mp3" length="12712000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/w3ct8jyz</link>
       <description>Why it's here: Ukraine's chief AI officer on using AI to keep public services running in wartime, plus the fight over AI web scrapers.
@@ -101,7 +269,7 @@ As the war between Russia and Ukraine enters another winter, the Ukrainian gover
     <item>
       <title>Lenny's Podcast: Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers | Jack Gaul (Founding Deployed SWE @ Serval)</title>
       <guid isPermaLink="false">ailisten:substack:post:225823589</guid>
-      <pubDate>Sun, 13 Dec 2026 21:26:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:18:37 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/api.substack.com/feed/podcast/225823589/297e90c7ab707445f816611b1ebb93ab.mp3" length="89990233" type="audio/mpeg"/>
       <link>https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role</link>
       <description>Why it's here: Serval's lead deployed engineer on what forward deployed engineers actually do and how AI-native companies use them to turn pilots into production.
@@ -122,7 +290,7 @@ Forward deployed engineering is the fastest-growing role in tech, with job posti
     <item>
       <title>Agentic Conversations (formerly MLOps Community): A Host Syscall That Forks Guest Memory Without A Trip To Disk</title>
       <guid isPermaLink="false">ailisten:2f7c1a3b-e65b-431a-b58c-571c293812a7</guid>
-      <pubDate>Sun, 13 Dec 2026 21:25:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:17:37 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/130856022/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-7%2F438652136-44100-2-69964fb71a17c8.mp3" length="29248364" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/A-Host-Syscall-That-Forks-Guest-Memory-Without-A-Trip-To-Disk-e3tntkm</link>
       <description>Why it's here: boxd's CTO on the infrastructure under agent sandboxes: forking running VMs, persistent disks and 'fences, not jails' for coding agents.
@@ -143,7 +311,7 @@ The industry calls them agent sandboxes. Laurentiu Ciobanu , Co-founder and CTO 
     <item>
       <title>Last Week in AI: #265 - Huang Testifies, MiniMax M4, Cryptography</title>
       <guid isPermaLink="false">ailisten:gid://art19-episode-locator/V0/CKXCQajLatl1hWQEQqMmnBAGUWHzJF12Pl5LPp1LPLg</guid>
-      <pubDate>Sun, 13 Dec 2026 21:24:37 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 21:16:37 +0000</pubDate>
       <enclosure url="https://mgln.ai/e/211/tracking.swap.fm/track/DDpKyBoLcUzWnd6SSG7L/pscrb.fm/rss/p/rss.art19.com/episodes/da3340af-5ce8-4061-9e8e-c50923a5580f.mp3?rss_browser=BAhJIgxNb3ppbGxhBjoGRVQ%3D--4f04cd103bfdd3e94cbbb356ead53321a4d63e94" length="89887555" type="audio/mpeg"/>
       <link>https://podcasts.apple.com/gb/podcast/last-week-in-ai/id1502782720</link>
       <description>Why it's here: The week's roundup: the NVIDIA/Microsoft/OpenAI pledge on portable agent context and skills, MiniMax M4, NVIDIA's new decision model and OpenAI restricting independent evaluators.
@@ -164,7 +332,7 @@ Our 265th episode with a summary and discussion of last week's big AI news! Reco
     <item>
       <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: How Cisco Secures Personal AI Assistants for 90,000 Employees | DJ Sampath</title>
       <guid isPermaLink="false">ailisten:9f1fa152-3cec-4fb9-b6ee-b5ff2d0ce3a3</guid>
-      <pubDate>Thu, 10 Dec 2026 05:33:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:25:24 +0000</pubDate>
       <enclosure url="https://media.transistor.fm/16e31515/9aa0deda.mp3" length="84220520" type="audio/mpeg"/>
       <link>https://chainofthought.show/podcast/80-how-cisco-secures-personal-ai-assistants-for-90-000-employees-dj-sampath/</link>
       <description>Why it's here: Priority catch-up: how Cisco gave 90,000 staff personal agents safely, covering prompt scanning, sandboxing, agent identities and prompt injection by email.
@@ -185,7 +353,7 @@ Cisco is giving each of its 90,000 employees a personal AI agent. Some of those 
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Multi-Cloud LLM Routing and Context-Aware Coding Agents</title>
       <guid isPermaLink="false">ailisten:2d465eda-30a9-4953-af2a-484d98da9253</guid>
-      <pubDate>Thu, 10 Dec 2026 05:32:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:24:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/129533079/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-16%2F436852715-44100-2-22473a78079e.mp3" length="27918000" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Multi-Cloud-LLM-Routing-and-Context-Aware-Coding-Agents-e3sfhmn</link>
       <description>Why it's here: Priority catch-up: Cloudflare and Miro on AI gateways that route across clouds, regions and data-residency rules, plus feeding merge decisions back into agents.
@@ -206,7 +374,7 @@ In this episode, we sit down with Matt Carey and Scott Crooks , engineers at Clo
     <item>
       <title>Training Data (Sequoia): A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning</title>
       <guid isPermaLink="false">ailisten:eed8f8c6-d88e-11f1-8b73-637e085f73d5</guid>
-      <pubDate>Thu, 10 Dec 2026 05:31:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:23:24 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/traffic.megaphone.fm/CPUAI8366427179.mp3" length="0" type="audio/mpeg"/>
       <link>https://podcasts.apple.com/gb/podcast/training-data/id1750736528</link>
       <description>Why it's here: Priority catch-up: continual learning from real-world use instead of offline batch retraining, and how a company can train its own model on its own data.
@@ -227,7 +395,7 @@ Today’s agents are stuck in what Ronak Malde calls “pseudo continual learnin
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Cut One AI Cost and Two More Grow Back</title>
       <guid isPermaLink="false">ailisten:77a318c9-eccb-4e7e-a50a-ee340b7a2e23</guid>
-      <pubDate>Thu, 10 Dec 2026 05:30:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:22:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/128854314/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-5%2F435973125-44100-2-f9a9cab265dff.mp3" length="40062640" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Cut-One-AI-Cost-and-Two-More-Grow-Back-e3rqqra</link>
       <description>Why it's here: Priority catch-up: Prosus on the real cost of agents at scale, basic model routing, fine-tuning small models, and why committing to one vendor is a bigger bet than it looks.
@@ -248,7 +416,7 @@ What does AI really cost once thousands of people inside a company start using i
     <item>
       <title>Lenny's Podcast: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)</title>
       <guid isPermaLink="false">ailisten:substack:post:219474705</guid>
-      <pubDate>Thu, 10 Dec 2026 05:29:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:21:24 +0000</pubDate>
       <enclosure url="https://pscrb.fm/rss/p/api.substack.com/feed/podcast/219474705/120c52772b1e5a4f640d8a9add8ed0ea.mp3" length="56201577" type="audio/mpeg"/>
       <link>https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier</link>
       <description>Why it's here: Priority catch-up: Gemini's head of product on how frontier models are built and how to write your first eval.
@@ -269,7 +437,7 @@ Tulsee Doshi is head of product for Google’s frontier AI models, including Gem
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Bridging the Gap Between AI Builders and Domain Experts</title>
       <guid isPermaLink="false">ailisten:b180c746-48fb-4ab7-9518-005ef95d2cfa</guid>
-      <pubDate>Thu, 10 Dec 2026 05:28:24 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:20:24 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/127339798/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-12%2F433987345-44100-2-bdf27111b802.mp3" length="21706709" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Bridging-the-Gap-Between-AI-Builders-and-Domain-Experts-e3qcjqm</link>
       <description>Why it's here: Priority catch-up: the case for many small domain-specific agents, and getting domain experts and AI builders to meet in the middle.
@@ -290,7 +458,7 @@ Everyone is racing to build one agent that can do everything. Justin Schroeder ,
     <item>
       <title>Agentic Conversations (formerly MLOps Community): Testing and Designing Voice Agents for Production</title>
       <guid isPermaLink="false">ailisten:e6b9da89-d628-4b34-9d5c-b489ea299c5f</guid>
-      <pubDate>Thu, 10 Dec 2026 05:02:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:54:09 +0000</pubDate>
       <enclosure url="https://anchor.fm/s/174cb1b8/podcast/play/130612791/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2F438317338-44100-2-667497d57b50c.mp3" length="30817383" type="audio/mpeg"/>
       <link>https://podcasters.spotify.com/pod/show/mlops/episodes/Testing-and-Designing-Voice-Agents-for-Production-e3tgg3n</link>
       <description>Why it's here: Vapi's developer-relations lead on testing voice agents for production: callers interrupting, pauses, hang-ups. Directly about simulated-caller testing and voice evals.
@@ -311,7 +479,7 @@ A phone call has no loading spinner. Callers hear every pause; they talk over th
     <item>
       <title>Vanishing Gradients: Verification-Driven Development: How Do You Know Your Agent Got It Right?</title>
       <guid isPermaLink="false">ailisten:substack:post:227308882</guid>
-      <pubDate>Thu, 10 Dec 2026 05:01:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:53:09 +0000</pubDate>
       <enclosure url="https://api.substack.com/feed/podcast/227308882/ea1eb8bd466d6bb80b9d716f249a2fe7.mp3" length="77801338" type="audio/mpeg"/>
       <link>https://hugobowne.substack.com/p/verification-driven-development-how</link>
       <description>Why it's here: Matt Honnibal (spaCy) on verification-driven development: how you know an agent got it right. A practitioner's view of the eval playbook.
@@ -332,7 +500,7 @@ Matt Honnibal (spaCy, Explosion) can catch an agent’s mistakes quickly when it
     <item>
       <title>The Global Story (BBC World Service): Can an AI agent fix Tristan’s life?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:w3ct8m9t</guid>
-      <pubDate>Thu, 10 Dec 2026 05:00:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:52:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0prfpnj.mp3" length="27088000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/w3ct8m9t</link>
       <description>Why it's here: BBC host hands his phone, calendar and email to an AI agent for a month. A real-world test of what consumer agents can and can't do.
@@ -353,7 +521,7 @@ What if you could outsource your entire to-do list to AI? That was the enticing 
     <item>
       <title>Latent Space: The AI Engineer Podcast: Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</title>
       <guid isPermaLink="false">ailisten:01a2423f-00a7-79b0-bbe7-94b86bb3c8ae</guid>
-      <pubDate>Thu, 10 Dec 2026 04:59:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:51:09 +0000</pubDate>
       <enclosure url="https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3" length="119020930" type="audio/mpeg"/>
       <link>https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt</link>
       <description>Why it's here: How Artificial Analysis rebuilt its leaderboard (v5): methodology behind the 'which model for what' numbers you'll be using. Long; good for a commute pair.
@@ -374,7 +542,7 @@ When we first had Artificial Analysis on ( https://latent.space/p/artificialanal
     <item>
       <title>The Interface (BBC): Cryptography is cracking: is your data safe?</title>
       <guid isPermaLink="false">ailisten:urn:bbc:podcast:m0036dml</guid>
-      <pubDate>Thu, 10 Dec 2026 04:58:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:50:09 +0000</pubDate>
       <enclosure url="http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p0ps90pm.mp3" length="26064000" type="audio/mpeg"/>
       <link>http://www.bbc.co.uk/programmes/m0036dml</link>
       <description>Why it's here: The week's biggest AI story, AI-found weaknesses in internet cryptography, explained clearly by the BBC without the hype.
@@ -395,7 +563,7 @@ Is your money safe? Your passwords? Your messages? After a week of vague announc
     <item>
       <title>Chain of Thought: AI Agents, Infrastructure &amp; Engineering: Your AI Agent Is a Drunk Teenager With the Car Keys | Broadcom's Sabina Anja</title>
       <guid isPermaLink="false">ailisten:28bff298-a54b-4695-b4dc-ed5b98ac74c3</guid>
-      <pubDate>Thu, 10 Dec 2026 04:57:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:49:09 +0000</pubDate>
       <enclosure url="https://media.transistor.fm/8b42e186/3ff9a402.mp3" length="96957741" type="audio/mpeg"/>
       <link>https://share.transistor.fm/s/8b42e186</link>
       <description>Why it's here: Broadcom on treating agents like interns: small, scoped permissions and guardrails. Useful framing for agent safety and policy evals.
@@ -416,7 +584,7 @@ An AI agent will follow your instructions to the letter. Ask it to free up space
     <item>
       <title>Hard Fork (New York Times): How A.I. Is Transforming Mathematics</title>
       <guid isPermaLink="false">ailisten:52074890-849c-4f5a-ae5d-f3f4ba9ebe2a</guid>
-      <pubDate>Thu, 10 Dec 2026 04:56:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:48:09 +0000</pubDate>
       <enclosure url="https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/3e43d072-f8a5-430f-bc8e-4c70aafdf3c7/episodes/912177c1-4ce9-4a8d-81e7-af816ca8a851/audio/128/default.mp3?aid=rss_feed&amp;awCollectionId=3e43d072-f8a5-430f-bc8e-4c70aafdf3c7&amp;awEpisodeId=912177c1-4ce9-4a8d-81e7-af816ca8a851&amp;feed=6HKOhNgS" length="36322477" type="audio/mpeg"/>
       <link>https://www.nytimes.com/column/hard-fork</link>
       <description>Why it's here: Terence Tao on how AI is transforming mathematics. The best single take on this month's 'AI proves theorems' news.
@@ -437,7 +605,7 @@ Terence Tao is one of the world’s leading mathematicians, and is watching — 
     <item>
       <title>The Cognitive Revolution: Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
       <guid isPermaLink="false">ailisten:6be597fc-eefb-11f1-b75c-6701395b201d</guid>
-      <pubDate>Thu, 10 Dec 2026 04:55:09 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 04:47:09 +0000</pubDate>
       <enclosure url="https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6259809047.mp3" length="0" type="audio/mpeg"/>
       <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/</link>
       <description>Why it's here: TypeSafe's CEO on Jev, the 'System 1' decision model, the new cheap-judge category in this month's eval digest. Long (2.5h): listen in parts.
