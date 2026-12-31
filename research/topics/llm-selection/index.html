@@ -37,32 +37,43 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="which-llm-for-what">Which LLM for what</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p>Which model to use for each job in conversational CX and B2B agent systems, and how to keep that choice current. </p>
 <h2 id="tldr">TL;DR</h2>
 <ol>
 <li><strong>Every lab released a new generation this quarter.</strong><ul>
-<li>Claude: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5.</li>
-<li>OpenAI: GPT-6.x (Astra, Sol, Terra, Luna).</li>
-<li>Google: Gemini 4 (Carbon, Neon, Hydrogen, Live).</li>
+<li>Claude: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5.</li>
+<li>OpenAI: GPT-6.x (Astra 6.3, Sol, Terra, Luna).</li>
+<li>Google: Gemini 4 (Carbon, Neon), Gemini Helium and Gemini Live 1.</li>
 <li>Meta moved from open Llama to mostly closed <strong>Muse</strong> models.</li>
 <li>Model names you remember from early 2026 are mostly out of date. See <a href="landscape.html">landscape.md</a>.</li>
 </ul>
 </li>
-<li><strong>Claude Fable 5.2 ($8/$40) leads the independent leaderboards:</strong> the Artificial Analysis index (65), ARC-AGI-3 (81.2%), Humanity's Last Exam (HLE) and Arena WebDev. Gemini 4 Carbon leads Arena Text, the human-preference ranking for chat.</li>
-<li><strong>Frontier prices fell 20% in Q4:</strong> Opus 5.5 is $4/$20 and GPT-6.2 Astra $8/$40.</li>
+<li><strong>The independent lead is now split.</strong><ul>
+<li>Claude Opus 5.6 ($4/$20) leads the Artificial Analysis index (65) and ARC-AGI-3 (86.6%).</li>
+<li>GPT-6.3 Astra ($8/$40) leads Arena Text, the human-preference ranking for chat, and Arena WebDev.</li>
+<li>Opus 5.6 comes with conditions: 30-day retention by default, no Azure hosting, and reports of silent over-cautious edits.</li>
+</ul>
+</li>
+<li><strong>Frontier prices fell 20% in Q4 and have held:</strong> Opus 5.6 is $4/$20 and GPT-6.3 Astra $8/$40.</li>
 <li><strong>Small models now cost $0.10/$0.50</strong> (Haiku 5.5, GPT-6 Luna), about 10× cheaper than a year ago.</li>
 <li><strong>Thinking is always on in most flagships; you control it with an "effort" setting.</strong> Try the strong model at low effort before building a cascade of cheaper models.</li>
 <li><strong>Platform decides the design.</strong><ul>
 <li>On Foundry, Claude has no advisor tool, Batches or server-side fallbacks.</li>
 <li>Models hosted on Azure also lack code execution, Files and Skills.</li>
-<li>Fable 5.2 runs only on Anthropic's own hosting.</li>
+<li>On Foundry, Fable 5.2 and Opus 5.6 run only on Anthropic's own hosting. Sonnet 5.6 can also be hosted on Azure.</li>
 </ul>
 </li>
-<li><strong>Residency.</strong> Claude via Azure or the Claude API offers Global or US only. EU-only inference needs Bedrock's <code>eu.</code> profiles or Vertex <code>eu</code>. Fable 5.2 doesn't support zero data retention (ZDR).</li>
+<li><strong>Residency.</strong><ul>
+<li>Claude via Azure or the Claude API offers Global or US only. EU-only inference needs Bedrock's <code>eu.</code> profiles or Vertex <code>eu</code>.</li>
+<li>Opus 5.6 and Sonnet 5.6 have no <code>eu.</code> profile on Bedrock, so use the 5.5 models there.</li>
+<li>Fable 5.2 and Opus 5.6 need 30-day retention unless your organisation qualifies for zero data retention (ZDR).</li>
+<li>GPT-6.3 Astra is available in Azure's EU data zone.</li>
+</ul>
+</li>
 <li><strong>Several benchmarks are saturated:</strong> SWE-bench Verified, τ²-bench Telecom, ARC-AGI-2 and GPQA. Weight Terminal-Bench 4.x, SWE Atlas, MCP Atlas, ARC-AGI-3, HLE and, above all, your own evals.</li>
 <li><strong>Judge across model families.</strong> Self-preference bias is real, and temperature was removed on Claude, so use a judge panel from more than one family and repeat each run three times.</li>
-<li><strong>Retirements cluster from Dec 2026 to Feb 2027:</strong> o3 (Dec 11), GPT-4o and 4.1 (Jan 14; Apr 14 on Azure), and Opus 4.5 (Jan 22). Gemini 3.8 Flash doubles in price on Jan 1.</li>
+<li><strong>Retirements cluster in January and February 2027:</strong> GPT-4o and 4.1 (Jan 14; Apr 14 for most Azure versions), <code>gpt-realtime-2</code> on Azure (Jan 20), Opus 4.5 (Jan 22) and Whisper (Feb 26). Gemini 3.8 Flash doubled in price on Jan 1.</li>
 </ol>
 <h2 id="mental-model">Mental model</h2>
 <p>Choose <strong>per role, not per company</strong>. Each role in an agent system has its own quality bar, latency budget and volume:
@@ -83,12 +94,12 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Orchestrator</td>
 <td>Opus 5.5 at <code>high</code> effort, hosted on Azure via Foundry</td>
-<td>Fable 5.2 where evals show a gap and 30-day retention is acceptable</td>
+<td>Opus 5.6 where 30-day retention and Anthropic hosting are acceptable; check for silent omissions</td>
 </tr>
 <tr>
 <td>Specialist sub-agents</td>
-<td>Sonnet 5.5 at <code>medium</code></td>
-<td>Opus 5.5 at <code>low</code> (keeps one prompt cache)</td>
+<td>Sonnet 5.6 at <code>medium</code></td>
+<td>Sonnet 5.5 (EU profile on Bedrock, thinking can be off) or Opus 5.5 at <code>low</code> (keeps one prompt cache)</td>
 </tr>
 <tr>
 <td>Reading, extraction, compaction</td>
@@ -98,12 +109,12 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Customer-facing chat</td>
 <td>Sonnet 5.5 at <code>low</code>/<code>medium</code>; Haiku 5.5 for simple FAQ flows</td>
-<td>Measure refusal false positives on your domain</td>
+<td>Sonnet 5.6 at <code>low</code> (thinking can't be turned off, so measure latency); check refusal false positives on your domain</td>
 </tr>
 <tr>
 <td>Voice</td>
 <td>Azure speech-to-text → Haiku/Sonnet 5.5 → Azure text-to-speech</td>
-<td><code>gpt-realtime-2</code> via Azure Voice Live for barge-in and lowest latency</td>
+<td><code>gpt-realtime-2.1</code> via Azure Voice Live for barge-in and lowest latency</td>
 </tr>
 <tr>
 <td>LLM judge</td>
@@ -132,14 +143,19 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 </tbody>
 </table>
+<p><strong>What changed on 2027-01-01, and why:</strong>
+- <strong>Sub-agents: Sonnet 5.5 → 5.6.</strong> Same price and hosting. Independent tests (Artificial Analysis) show a higher index score (59 at max) and fewer hallucinations (35% vs 43%). It does score lower on their AA-Briefcase test, so run your own eval first.
+- <strong>Orchestrator stays on Opus 5.5.</strong> Opus 5.6 scores higher independently, but it isn't hosted on Azure and carries the retention and data-edit concerns. It replaces Fable 5.2 as the model to test against, because it matches Fable at a much lower cost per task.
+- <strong>Voice alternative: <code>gpt-realtime-2</code> → <code>2.1</code>.</strong> Azure retires version 2 on 2027-01-20.</p>
 <p>The full table with reasoning is <a href="practices.html#7-default-picks-by-role-claude-first">practices.md § 7</a>.</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
-<li>Does Fable 5.2 earn its 2× price over Opus 5.5 on real orchestration tasks? Retention also rules out using it for some data.</li>
-<li>Does Sonnet 5.5 at low effort beat Haiku 5.5 on cost per passed item for live CX chat?</li>
+<li>Is Opus 5.6 reliable enough for orchestration, given the reports of silent data edits? When will it be hosted on Azure, if at all?</li>
+<li>Does Fable 5.2 still have a role now that Opus 5.6 matches it at half the list price?</li>
+<li>Does Sonnet 5.5 or 5.6 at low effort beat Haiku 5.5 on cost per passed item for live CX chat?</li>
 <li>When will the advisor tool and Batches come to Foundry? Is the Foundry model router (preview) good enough to replace hand-coded routing?</li>
 <li>What's the EU residency path if a customer requires it: Bedrock <code>eu.</code>, Vertex <code>eu</code>, or wait for a Foundry EU Data Zone?</li>
-<li>Is a cascaded Claude voice stack fast enough against realtime speech-to-speech models (Gemini 4 Live 0.39 s, gpt-realtime-2)?</li>
+<li>Is a cascaded Claude voice stack fast enough against realtime speech-to-speech models (Gemini Live 1 0.55 s, <code>gpt-realtime-2.1</code> 1.21 s to first audio)?</li>
 </ul>
 <h2 id="files">Files</h2>
 <table>
@@ -169,6 +185,12 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tbody>
 </table>
 <p>Related: <a href="../eval-frameworks/index.html">eval-frameworks</a> (how to run the bake-off), <a href="../agent-personas/index.html">agent-personas</a> (simulator model choice), <a href="../agent-frameworks/index.html">agent-frameworks</a> (where the model plugs in).</p>
-<h2 id="latest">Latest</h2></article></div></div></main>
+<h2 id="latest">Latest</h2>
+<p><strong>December 2026 (refreshed 2027-01-01)</strong> · <a href="updates/2026-12.html">full update</a>
+- <strong>2026-12-21 · Claude Opus 5.6 ($4/$20)</strong> takes #1 on the Artificial Analysis index and ARC-AGI-3. It needs 30-day retention by default and isn't hosted on Azure.
+- <strong>2026-12-21 · Claude Sonnet 5.6 ($2/$10)</strong> is available hosted on Azure. Thinking is always on, and older code can break.
+- <strong>2026-12-11 · GPT-6.3 Astra ($8/$40)</strong> leads Arena Text and WebDev, with EU data-zone processing on Azure.
+- <strong>2026-12-16 / 12-18 · Gemini Live 1 and Gemini Helium</strong> strengthen Google's voice and high-volume tiers.
+- <strong>Next deadlines:</strong> OpenAI text-to-speech (Jan 6), GPT-4o / 4.1 (Jan 14), <code>gpt-realtime-2</code> on Azure (Jan 20), Opus 4.5 (Jan 22).</p></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

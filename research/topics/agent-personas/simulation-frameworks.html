@@ -37,8 +37,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="persona-design.html">Persona design</a></li><li><a class="" href="research.html">Research</a></li><li><a class="on" href="simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="simulation-frameworks-for-persona-driven-testing">Simulation frameworks for persona-driven testing</h1>
-<p>Last updated: 2026-12-10</p>
-<p>Versions and dates were checked on 2026-12-10 against GitHub <code>releases.atom</code> feeds and the PyPI JSON API, unless noted otherwise. "Persona definition" describes how you specify the simulated actor. Vendor capability claims come from vendor docs and are marked as such.</p>
+<p>Last updated: 2027-01-01</p>
+<p>Versions and dates were checked on 2026-12-10 against GitHub <code>releases.atom</code> feeds and the PyPI JSON API, unless noted otherwise. Scenario, promptfoo, MLflow, ADK, Strands Evals, PyRIT, Retell and ElevenLabs were rechecked on 2027-01-01. "Persona definition" describes how you specify the simulated actor. Vendor capability claims come from vendor docs and are marked as such.</p>
 <hr />
 <h2 id="a-open-source-frameworks-and-benchmarks">A. Open-source frameworks and benchmarks</h2>
 <h3 id="-bench-2-bench-3-bench-20-sierra">τ-bench / τ²-bench / τ³ / τ-bench 2.0 (Sierra)</h3>
@@ -52,8 +52,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <h3 id="langwatch-scenario">LangWatch Scenario</h3>
 <ul>
 <li><strong>What it does:</strong> Agent-testing library. A <code>UserSimulatorAgent</code> talks to your agent (single <code>call()</code> adapter), and a <code>JudgeAgent</code> checks criteria at each turn. You can mix scripted steps with free simulation. It also includes red-team support.</li>
-<li><strong>Latest:</strong> <strong>v2.0.0 Python and JS (2026-12-07)</strong>. Python ≥3.11 is now required; JS moves to OpenTelemetry JS 3.x / langwatch 3.x. Python 1.7.1 (2026-11-22).</li>
-<li><strong>OSS/commercial:</strong> OSS (MIT), plus the hosted LangWatch platform (no-code simulations UI). <strong>Chat/voice:</strong> chat primarily. <em>(Voice support not verified.)</em></li>
+<li><strong>Latest:</strong> <strong>v2.1.1 Python and JS (2026-12-27)</strong>. Since v2.0.0 (2026-12-07), Python ≥3.11 is required and JS uses OpenTelemetry JS 3.x / langwatch 3.x.</li>
+<li><strong>OSS/commercial:</strong> OSS (MIT), plus the hosted LangWatch platform (no-code simulations UI). <strong>Chat/voice:</strong> both. The <a href="https://github.com/langwatch/scenario">README</a> documents a speaking <code>UserSimulatorAgent</code>, background noise, interruption tests, and adapters for ElevenLabs, OpenAI Realtime, Twilio, Pipecat and Gemini Live.</li>
 <li><strong>Personas:</strong> natural-language scenario description plus user-simulator system prompt; scripts for deterministic segments.</li>
 <li><strong>Eval integration:</strong> pytest / vitest; LangWatch dashboards.</li>
 <li><strong>URL:</strong> https://github.com/langwatch/scenario</li>
@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <ul>
 <li><strong>What it does:</strong> <code>promptfoo:simulated-user</code> provider, inspired by τ-bench. Per-test <code>instructions</code> define the persona, with <code>maxTurns</code> and <code>initialMessages</code>. There is a τ example with 31 customer personas (<code>npx promptfoo@latest init --example tau-simulated-user</code>). Red-team strategies include "mischievous user" plus multi-turn jailbreaks. The target must accept OpenAI chat format.</li>
 <li><strong>Status:</strong> OpenAI announced the acquisition on <strong>2026-03-09</strong>. Promptfoo is being integrated into OpenAI Frontier, and OpenAI states the OSS project will continue (<a href="https://openai.com/index/openai-to-acquire-promptfoo/">OpenAI</a>).</li>
-<li><strong>Latest:</strong> 0.127.0 (2026-12-02). <strong>OSS</strong> (MIT). Chat.</li>
+<li><strong>Latest:</strong> 0.128.0 (2026-12-13). <strong>OSS</strong> (MIT). Chat.</li>
 <li><strong>URL:</strong> https://www.promptfoo.dev/docs/providers/simulated-user</li>
 </ul>
 <h3 id="langsmith-openevals-langchain">LangSmith + openevals (LangChain)</h3>
@@ -87,26 +87,26 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <h3 id="mlflow-conversationsimulator-also-in-databricks">MLflow <code>ConversationSimulator</code> (also in Databricks)</h3>
 <ul>
 <li><strong>What it does:</strong> Test cases have <code>goal</code> (required), <code>persona</code>, <code>simulation_guidelines</code> (for example "withhold details until asked"), <code>context</code>, and <code>expectations</code>. Options are <code>max_turns</code> (default 10) and <code>user_model</code> (default <code>openai:/gpt-5-mini</code>). <code>generate_test_cases</code> derives cases from existing sessions. Runs through <code>mlflow.genai.evaluate()</code>. Introduced in MLflow 3.10.0 (experimental).</li>
-<li><strong>Latest:</strong> mlflow 3.18.1 (2026-12-09). <strong>OSS</strong>, plus managed on Databricks. Chat.</li>
+<li><strong>Latest:</strong> mlflow 3.19.0 (2026-12-21). <strong>OSS</strong>, plus managed on Databricks. Chat.</li>
 <li><strong>URL:</strong> https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/conversation-simulation</li>
 </ul>
 <h3 id="google-adk-user-simulation">Google ADK user simulation</h3>
 <ul>
 <li><strong>What it does:</strong> <code>ConversationScenario</code> = <code>starting_prompt</code> + natural-language <code>conversation_plan</code> + <code>user_persona</code> (built-in personas such as <code>NOVICE</code>, or custom). Uses outcome-based metrics, <code>max_allowed_invocations</code>, and custom violation rubrics (e.g. "user response is overly polite"). <code>adk eval_set generate_eval_cases</code> generates scenarios automatically. <strong>Voice:</strong> <code>"type": "llm_audio"</code> synthesizes user turns with Gemini TTS (<code>voice_name</code>, <code>language_code</code>) and streams them to live agents (<a href="https://developers.googleblog.com/en/how-to-evaluate-live-voice-agents-in-adk/">blog, 2026-08-24</a>).</li>
-<li><strong>Since:</strong> ADK Python v1.18.0 (<a href="https://developers.googleblog.com/en/announcing-user-simulation-in-adk-evaluation/">announcement</a>; dated Nov 2025 per page metadata). <strong>Latest:</strong> adk-python v2.16.1 (2026-12-09). <strong>OSS.</strong> Chat plus voice. Also available in the Gemini Enterprise Agent Platform console ("Simulate sessions").</li>
+<li><strong>Since:</strong> ADK Python v1.18.0 (<a href="https://developers.googleblog.com/en/announcing-user-simulation-in-adk-evaluation/">announcement</a>; dated Nov 2025 per page metadata). <strong>Latest:</strong> adk-python v2.17.1 (2026-12-17). <strong>OSS.</strong> Chat plus voice. Also available in the Gemini Enterprise Agent Platform console ("Simulate sessions").</li>
 <li><strong>URL:</strong> https://adk.dev/evaluate/user-sim/</li>
 </ul>
 <h3 id="aws-strands-evals-and-bedrock-agentcore-evaluations">AWS Strands Evals and Bedrock AgentCore Evaluations</h3>
 <ul>
 <li><strong>What it does:</strong> An LLM-backed actor with <code>ActorProfile{context, goal, traits}</code> drives the conversation. Each turn it returns <code>reasoning</code>, <code>message</code>, and a <code>stop</code> signal. Scenarios add <code>input</code>, <code>max_turns</code> (default 10), <code>assertions</code>, and <code>expected_trajectory</code>. Built-in evaluators include <code>Builtin.GoalSuccessRate</code> and <code>Builtin.Helpfulness</code>. Supports on-demand and batch runners.</li>
-<li><strong>Latest:</strong> strands-agents-evals 1.13.2 (2026-11-30). Strands Evals is <strong>OSS</strong>; AgentCore is a <strong>managed AWS</strong> service. Chat.</li>
+<li><strong>Latest:</strong> strands-agents-evals 1.14.1 (2026-12-31). Strands Evals is <strong>OSS</strong>; AgentCore is a <strong>managed AWS</strong> service. Chat.</li>
 <li><strong>URLs:</strong> https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html · <a href="https://aws.amazon.com/blogs/machine-learning/simulate-realistic-users-to-evaluate-multi-turn-ai-agents-in-strands-evals">AWS ML blog</a></li>
 </ul>
 <h3 id="microsoft-azure-ai-evaluation-simulators-ai-red-teaming-agent-pyrit-autogen">Microsoft: Azure AI Evaluation simulators, AI Red Teaming Agent, PyRIT, AutoGen</h3>
 <ul>
 <li><strong>azure-ai-evaluation</strong> <code>Simulator</code> (non-adversarial, from text or index plus task/persona prompts) and <code>AdversarialSimulator</code> (service-hosted adversarial user; limited regions), both preview. Latest <strong>1.18.12 (2026-11-12)</strong>. Foundry also offers cloud "synthetic data" and "red team" evaluations (<a href="https://learn.microsoft.com/en-us/azure/ai-studio/how-to/develop/simulator-interaction-data">docs</a>). Many simulator pages now sit under "foundry-classic", so check SDK versions.</li>
 <li><strong>AI Red Teaming Agent</strong> (Foundry, preview since <a href="https://devblogs.microsoft.com/foundry/ai-red-teaming-agent-preview/">Apr 2025</a>), built on PyRIT.</li>
-<li><strong>PyRIT:</strong> OSS red-teaming framework. Multi-turn attacker-LLM orchestration (Crescendo, TAP, Skeleton Key, red-teaming orchestrator), with scorers and converters. Latest <strong>v1.2.1 (2026-11-18)</strong>. The canonical repo is <code>microsoft/PyRIT</code>. https://github.com/microsoft/PyRIT</li>
+<li><strong>PyRIT:</strong> OSS red-teaming framework. Multi-turn attacker-LLM orchestration (Crescendo, TAP, Skeleton Key, red-teaming orchestrator), with scorers and converters. Latest <strong>v1.3.0 (2026-12-31)</strong>. The canonical repo is <code>microsoft/PyRIT</code>. https://github.com/microsoft/PyRIT</li>
 <li><strong>AutoGen:</strong> multi-agent framework; you can build a user-proxy agent by hand, but it has no dedicated persona simulator. <em>(Not re-verified this cycle.)</em></li>
 </ul>
 <h3 id="camel-role-playing">CAMEL (role-playing)</h3>
@@ -161,11 +161,11 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </ul>
 <h3 id="retell-ai-llm-simulation-testing">Retell AI: LLM simulation testing</h3>
 <ul>
-<li>Each test case = simulated-user prompt + success criteria (LLM-judged or exact "equation" criteria) + dynamic variables + function mocks + user LLM. Transfers and SMS are always simulated. JSON import/export (100 cases per file) and API batch runs for CI. Retell "Conductor" can draft cases. Text tests are supported; audio tests depend on the model. https://docs.retellai.com/test/llm-simulation-testing</li>
+<li>Each test case = simulated-user prompt + success criteria (LLM-judged or exact "equation" criteria) + dynamic variables + function mocks + user LLM. Transfers and SMS are always simulated. JSON import/export (100 cases per file) and API batch runs for CI. Retell "Conductor" can draft cases. Text and, since <a href="https://www.retellai.com/changelog/simulation-testing-suite-audio-asr-tests">2026-12-02</a>, audio simulations (caller voices, accents, background noise) plus transcription tests. https://docs.retellai.com/test/llm-simulation-testing</li>
 </ul>
 <h3 id="elevenlabs-agents-agent-testing">ElevenLabs Agents: agent testing</h3>
 <ul>
-<li>Three test types: Simulation (full multi-turn against a simulated user), Next Reply (scenario), and Tool Call. Runs from the dashboard, CLI, or API (CI on PRs). Tests can be generated from past conversations. The older simulate-conversation endpoint is deprecated. https://elevenlabs.io/docs/eleven-agents/customization/agent-testing</li>
+<li>Three test types: Simulation (full multi-turn against a simulated user), Next Reply (scenario), and Tool Call. Runs from the dashboard, CLI, or API (CI on PRs). Tests can be generated from past conversations. The older simulate-conversation endpoint is deprecated. Since <a href="https://elevenlabs.io/docs/changelog/2026/12/14">2026-12-14</a> the simulated user and judge default to <code>claude-sonnet-5-5</code>. https://elevenlabs.io/docs/eleven-agents/customization/agent-testing</li>
 </ul>
 <h3 id="cyara-botium-status">Cyara Botium (status)</h3>
 <ul>
@@ -207,11 +207,11 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>LangWatch Scenario</td>
 <td>OSS lib + SaaS</td>
 <td>✓</td>
-<td>?</td>
+<td>✓</td>
 <td>NL scenario + sim prompt; scripted steps</td>
 <td>via prompt; judge ends run</td>
 <td>pytest/vitest, LangWatch</td>
-<td>2.0.0 (2026-12-07)</td>
+<td>2.1.1 (2026-12-27)</td>
 </tr>
 <tr>
 <td>DeepEval ConversationSimulator</td>
@@ -241,7 +241,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>goal + persona + guidelines</td>
 <td>guidelines; max_turns</td>
 <td>mlflow.genai.evaluate</td>
-<td>3.18.1 (2026-12-09)</td>
+<td>3.19.0 (2026-12-21)</td>
 </tr>
 <tr>
 <td>Google ADK user sim</td>
@@ -251,7 +251,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><code>user_persona</code> + <code>conversation_plan</code></td>
 <td>plan completion; invocation cap</td>
 <td><code>adk eval</code>, rubrics</td>
-<td>2.16.1 (2026-12-09)</td>
+<td>2.17.1 (2026-12-17)</td>
 </tr>
 <tr>
 <td>Strands Evals / AgentCore</td>
@@ -261,7 +261,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><code>ActorProfile{context,goal,traits}</code></td>
 <td>actor <code>stop</code> signal</td>
 <td>GoalSuccessRate etc.</td>
-<td>1.13.2 (2026-11-30)</td>
+<td>1.14.1 (2026-12-31)</td>
 </tr>
 <tr>
 <td>promptfoo simulated-user</td>
@@ -271,7 +271,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>templated <code>instructions</code></td>
 <td>maxTurns</td>
 <td>assertions, red team</td>
-<td>0.127.0 (2026-12-02)</td>
+<td>0.128.0 (2026-12-13)</td>
 </tr>
 <tr>
 <td>Ragas</td>
@@ -301,7 +301,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>attacker objective + strategy</td>
 <td>scorer-driven</td>
 <td>scorers, CI</td>
-<td>1.2.1 (2026-11-18)</td>
+<td>1.3.0 (2026-12-31)</td>
 </tr>
 <tr>
 <td>CAMEL</td>
@@ -397,7 +397,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Retell simulation tests</td>
 <td>Commercial (platform-native)</td>
 <td>✓</td>
-<td>partial</td>
+<td>✓</td>
 <td>user prompt + mocks</td>
 <td>success criteria</td>
 <td>batch API, CI</td>

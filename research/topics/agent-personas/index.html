@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="persona-design.html">Persona design</a></li><li><a class="" href="research.html">Research</a></li><li><a class="" href="simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="agentic-ai-personas-llm-agents-that-play-a-consistent-actor">Agentic AI Personas: LLM agents that play a consistent actor</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p>Scope: how to design, generate, run, and validate LLM agents that play a specific, consistent profile of actor (customer type, caller, adversary) to drive interactions with conversational applications (chat and voice). It also covers persona design for the assistant side. Sibling topic: ../eval-frameworks/.</p>
 <h2 id="tldr-for-a-practitioner">TL;DR (for a practitioner)</h2>
 <ol>
@@ -159,10 +159,10 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><strong>Write personas in YAML, versioned in git</strong>, using the schema in <a href="persona-design.html">persona-design.md</a>. Keep persona, scenario, fixtures, and assertions separate.</li>
 <li><strong>Mine 15–30 core personas from real transcripts.</strong> Cluster intents × behaviours, strip PII, and keep the behavioural pattern. Then sample combinatorially across trait levels for coverage. Mark a small "blocking" set for CI and a larger nightly set.</li>
 <li><strong>Harden the simulator against helpfulness.</strong> Use explicit rules: "never volunteer info not asked for", "you may give up and leave", "short messages, no lists". Keep hidden facts in a separate block. Use per-turn reminders and moderate temperature (about 0.7–1.0) on the user side, with a low temperature on the judge.</li>
-<li><strong>Pin the simulator model</strong> and treat changes to it as breaking changes. Re-baseline the scores when it changes.</li>
-<li><strong>Calibrate quarterly.</strong> Compare simulated against real distributions: turn count, message length, escalation and abandonment rate, and success rate per intent. Have 2 people rate 30–50 sampled transcripts for believability. Track the simulator's own spec violations, such as premature disclosure.</li>
+<li><strong>Pin the simulator and judge models</strong> and treat changes to them as breaking changes. Set them explicitly on hosted platforms too: ElevenLabs set both defaults to <code>claude-sonnet-5-5</code> on <a href="https://elevenlabs.io/docs/changelog/2026/12/14">2026-12-14</a>. Re-baseline the scores when either changes.</li>
+<li><strong>Calibrate quarterly.</strong> Compare simulated against real distributions: turn count, message length, escalation and abandonment rate, and success rate per intent. Have 2 people rate 30–50 sampled transcripts for believability. Track the simulator's own spec violations, such as premature disclosure. Include a no-persona control, and check any LLM judge of realism against human labels: in one study such judges were close to chance (<a href="https://arxiv.org/abs/2612.08240">2612.08240</a>).</li>
 <li><strong>Add an adversarial tier.</strong> Run <a href="https://github.com/microsoft/PyRIT">PyRIT</a> or promptfoo red-team strategies for jailbreaks. Add goal-preserving "difficult customer" personas (non-cooperative, mind-changing, partial info) for robustness, since these break agents far more than jailbreaks do in CX.</li>
-<li><strong>For voice, test the audio layer separately.</strong> Run the text simulation first (cheap), then voice runs with accent, noise, barge-in, and pace variants (Cekura, Coval, Hamming, Vapi voice mode, ADK <code>llm_audio</code>).</li>
+<li><strong>For voice, test the audio layer separately.</strong> Run the text simulation first (cheap), then voice runs with accent, noise, barge-in, and pace variants (Cekura, Coval, Hamming, Vapi voice mode, ADK <code>llm_audio</code>). Inject disfluencies and interruptions by rule, since prompting for them is unreliable (<a href="https://arxiv.org/abs/2610.11015">2610.11015</a>).</li>
 <li><strong>On the assistant side</strong>, write the assistant persona as a spec as well (voice, values, boundaries). Test it with drift-inducing personas: emotional disclosure, meta-questions about itself, role-play requests, long sessions.</li>
 </ol>
 <h2 id="open-questions">Open questions</h2>
@@ -181,11 +181,11 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><a href="simulation-frameworks.html">simulation-frameworks.md</a>: tools and frameworks, with a comparison table</li>
 <li><a href="research.html">research.md</a>: key academic findings and practical implications</li>
 <li><a href="sources.html">sources.md</a>: monthly monitoring watchlist (feeds, people, queries, creative signals)</li>
-<li><a href="updates/2026-12.html">updates/2026-12.md</a>: baseline "what's new", Sep–Dec 2026</li>
+<li><a href="updates/2026-12.html">updates/2026-12.md</a>: "what's new", Sep–Dec 2026 (refreshed 2027-01-01)</li>
 </ul>
 <h2 id="latest">Latest</h2>
 <ul>
-<li><strong>Dec 2026</strong> — baseline covering Sep–Dec 2026: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
+<li><strong>Dec 2026 (refreshed 2027-01-01)</strong> — NeurIPS UserSim award papers question single realism scores and long personas; seven everyday user behaviours cut τ³-bench success by 8–15 points (<a href="https://arxiv.org/abs/2612.36176">2612.36176</a>); ElevenLabs set a new default simulated user. Also holds the Sep–Dec baseline: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
 </ul></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

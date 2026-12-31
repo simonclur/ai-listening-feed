@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>What&#x27;s new: LLM selection, baseline Sep–Dec 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Which LLM for what — December 2026 update · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,9 +36,255 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
 <nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
 <a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="whats-new-llm-selection-baseline-sepdec-2026">What's new: LLM selection, baseline Sep–Dec 2026</h1>
-<p>Last updated: 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order. Each was checked against a live source on 2026-12-10. Full model details are in <a href="../landscape.html">landscape.md</a>.</p>
-<h2 id="headline-themes">Headline themes</h2>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="which-llm-for-what-december-2026-update">Which LLM for what — December 2026 update</h1>
+<p>Coverage: 2026-09-01 → 2027-01-01 (baseline to 2026-12-10, refreshed 2027-01-01) · Sources checked: about 70 pages</p>
+<h2 id="headlines">Headlines</h2>
+<ul>
+<li><strong>Claude Opus 5.6 (12-21) is the new #1 on independent intelligence scores, at the same $4 / $20 as Opus 5.5.</strong> It scores 65 on the Artificial Analysis (AA) index and 86.6% on ARC-AGI-3. At <code>xhigh</code> effort it matches Fable 5.2 at roughly a tenth of the cost per task.</li>
+<li><strong>It is not a drop-in upgrade.</strong> It requires 30-day data retention unless you qualify for an exemption. On Foundry it runs only on Anthropic's hosting, and Bedrock has no EU profile for it. There are also credible reports of silent, over-cautious edits to users' data.</li>
+<li><strong>Claude Sonnet 5.6 (12-21, $2 / $10) is the easier upgrade.</strong> It has no such retention rule and is available hosted on Azure, but thinking can no longer be turned off.</li>
+<li><strong>GPT-6.3 Astra (12-11, $8 / $40) now leads Arena Text and Arena WebDev,</strong> and Azure offers it with EU data-zone processing.</li>
+<li><strong>AA re-based its index on 12-18 (v5.1).</strong> Scores fell about 3 points on average, so don't compare them with the baseline figures below.</li>
+</ul>
+<h2 id="releases-product-changes">Releases &amp; product changes</h2>
+<h3 id="anthropic">Anthropic</h3>
+<ul>
+<li><strong>2026-12-21 · Claude Opus 5.6 ($4 / $20, cache reads $0.20).</strong><ul>
+<li><em>What:</em> Same effort levels as Opus 5.5, default <code>medium</code>. Fast mode ($8 / $40) is on Google Cloud only for now.</li>
+<li><em>Independent:</em> #1 on the AA index (65 at max; 59 at <code>low</code>, above Opus 5.5's 55 at max). #1 on ARC-AGI-3 Standard (86.6%, about $12.0K against $21.9K for Fable 5.2). #2 on Arena WebDev (1914). On Arena's agent board it sits at 1380, just behind Opus 5.5 (1383).</li>
+<li><em>Where it doesn't lead:</em> AA measures it slightly below Opus 5.5 on AA-Briefcase (1758 vs 1789 Elo).</li>
+<li><em>Sources:</em> <a href="https://www.anthropic.com/claude-opus-5-6">Anthropic</a> · <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">AA</a> · <a href="https://arcprize.org/leaderboard">ARC Prize</a> · <a href="https://arena.ai/leaderboard/code/webdev">Arena WebDev</a></li>
+</ul>
+</li>
+<li><strong>2026-12-21 · Opus 5.6 platform and retention limits.</strong><ul>
+<li><em>Retention:</em> 30 days by default. Exemptions exist for eligible enterprise customers. A clarification followed on 12-22.</li>
+<li><em>Foundry:</em> GA, hosted on Anthropic only, so no Azure hosting and no US Data Zone.</li>
+<li><em>Bedrock:</em> <code>bedrock-runtime</code> only, with <code>global</code> and <code>us</code> profiles and no <code>eu</code>. Sonnet 5.6 has the same Bedrock limits.</li>
+<li><em>Why it matters:</em> A team that chose Opus 5.5 for Azure hosting, zero retention or EU processing can't simply switch.</li>
+<li><em>Sources:</em> <a href="https://claude.com/changelog/claude-opus-5-6-data-retention">retention note</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy">Bedrock guide</a></li>
+</ul>
+</li>
+<li><strong>2026-12-21 · Claude Sonnet 5.6 ($2 / $10, cache reads $0.10).</strong><ul>
+<li><em>What:</em> Thinking is always on (<code>between_tools</code> now returns a 400 error), and default effort drops from <code>high</code> to <code>medium</code>. It is hosted on Azure and on Anthropic in Foundry.</li>
+<li><em>Independent:</em> 59 on the AA index at max and 54 at <code>high</code>. Hallucination rate is 35%, against 43% for Sonnet 5.5. It is weaker than Sonnet 5.5 on AA-Briefcase (1732 vs 1804 Elo).</li>
+<li><em>Vendor:</em> AA index for Sonnet 5.5 quoted as 52; Terminal-Bench 4.1 slightly down (67.9% vs 68.8%). At medium effort on FrontierCode 2.0 it costs more per task ($0.59 vs $0.37) but passes far more (47% vs 15%).</li>
+<li><em>Sources:</em> <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6">What's new</a> · <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">AA</a> · <a href="https://computerworld.com/article/4264391/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions.html">Computerworld</a></li>
+</ul>
+</li>
+<li><strong>2026-12-21 · Breaking API changes in both 5.6 models.</strong><ul>
+<li><em>What:</em> Editing earlier turns returns an error by default. Structured outputs can end with a new stop reason, <code>schema_enforcement_failed</code>. Non-standard schema keywords such as <code>nullable</code> are rejected.</li>
+<li><em>Refusals:</em> New classifier categories can decline biology and cryptography or maths research, plus LLM pretraining research on Opus 5.6. On the API a refusal is an HTTP 200 with <code>stop_reason: "refusal"</code>, and fallback to an older model is opt-in. Foundry and Bedrock need client-side fallback.</li>
+<li><em>Source:</em> <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6">What's new in Opus 5.6</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="openai-and-microsoft">OpenAI and Microsoft</h3>
+<ul>
+<li><strong>2026-12-11 · GPT-6.3 Astra ($8 / $40, unchanged from 6.2).</strong><ul>
+<li><em>Independent:</em> #1 on Arena Text (1551, 12-28) and Arena WebDev (1933, 12-29). 61 on the AA index, at $9.33 per task against $32.67 for Fable 5.2. 83.0% on ARC-AGI-3. Epoch AI reported a new record on its capabilities index (12-15).</li>
+<li><em>Availability:</em> Bedrock from launch (no EU profile). GA on Foundry, announced 12-15, with US, EU and APAC data zones at $8.80 / $44.</li>
+<li><em>Sources:</em> <a href="https://developers.openai.com/api/docs/changelog">OpenAI changelog</a> · <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566">Microsoft</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html">Bedrock card</a> · <a href="https://arena.ai/leaderboard/chat/text">Arena Text</a> · <a href="https://epoch.ai/benchmarks">Epoch</a></li>
+</ul>
+</li>
+<li><strong>2026-12-18 · <code>gpt-live-1.2</code>: live video in voice conversations.</strong> $0.05/min for audio, $0.07/min with video. Azure's model list (updated 12-16) doesn't show it. <a href="https://developers.openai.com/api/docs/changelog">Changelog</a> · <a href="https://developers.openai.com/api/docs/pricing">pricing</a></li>
+<li><strong>2026-12-14 · Skydive: voice-driven computer control in the ChatGPT desktop app.</strong> It is a ChatGPT feature for paying users, not an API model, so it doesn't change model choice for products. OpenAI claims 17× the speed of its existing Voice offering. <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/">TechCrunch</a></li>
+<li><strong>2026-12-21 · GPT-Ada in private preview on Foundry.</strong> Access is by application, with no public price or benchmark figures in the post. <a href="https://azure.microsoft.com/en-us/blog/gpt-ada-arrives-in-microsoft-foundry-in-private-preview-frontier-intelligence-for-frontier-reasoning-for-the-hardest-problems/">Microsoft</a></li>
+</ul>
+<h3 id="google">Google</h3>
+<ul>
+<li><strong>2026-12-18 · Gemini Helium GA ($1.50 / $7.50, same price as Hydrogen).</strong><ul>
+<li><em>Independent:</em> 55 on the AA index at $3.78 per task. AA says it matches Opus 5.5 at about a third of the cost per task.</li>
+<li><em>Why it matters:</em> The strongest Google option for high-volume sub-agents, with thinking down to <code>minimal</code>. It is on the Gemini API and Vertex.</li>
+<li><em>Sources:</em> <a href="https://aistudio.google.com/docs/models/gemini-helium">model page</a> · <a href="https://artificialanalysis.ai/articles">AA</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes">Vertex notes</a></li>
+</ul>
+</li>
+<li><strong>2026-12-16 · Gemini Live 1 (production) and Gemini Live Duplex 1 (full duplex, v1beta).</strong><ul>
+<li><em>Independent:</em> They lead AA's combined Speech to Speech Index: Duplex 1 scores 91 and Live 1 scores 90, level with Phonic 1.1. <code>gpt-realtime-2.1</code> scores 73. Time to first audio is 0.55–0.58 s.</li>
+<li><em>Price:</em> Live 1 costs about $0.023/min (input plus output audio); Duplex 1 is $0.09/min.</li>
+<li><em>Sources:</em> <a href="https://aistudio.google.com/docs/changelog">Gemini changelog</a> · <a href="https://artificialanalysis.ai/speech-to-speech">AA speech</a> · <a href="https://aistudio.google.com/docs/pricing">pricing</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="decision-models-routing-and-classification">Decision models (routing and classification)</h3>
+<ul>
+<li><strong>2026-12-15 · Two new models that return a choice with a score instead of text.</strong><ul>
+<li><em>Gemini Decision 2:</em> text, image, video, audio and PDF input at $0.10 per 1M tokens, with no output charge. Preview on Vertex. Google describes its probabilities as calibrated but gives no calibration figures.</li>
+<li><em>NVIDIA Nemotron 3.5 Decision:</em> 8.5B open weights under OpenMDW 1.1. It scores 66 on AA's Decision Index v2.1 (secondary source). NVIDIA's <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">model card</a> says its confidence "is not a calibrated probability of correctness", so set thresholds on your own labelled data.</li>
+<li><em>Why it matters:</em> A cheaper, more predictable alternative to a chat model for routing, guardrails and tool selection.</li>
+<li><em>Sources:</em> <a href="https://aistudio.google.com/docs/models/gemini-decision-2">Google</a> · <a href="https://www.unite.ai/nvidia-releases-nemotron-3-5-decision-for-structured-agent-choices/">Unite.AI</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="open-weight-and-low-cost-models">Open-weight and low-cost models</h3>
+<ul>
+<li><strong>2026-12-14 · DeepSeek-V4.1-Flash-1214 replaces 1017 behind <code>deepseek-flash</code>; price unchanged ($0.15 / $0.60 off-peak).</strong> AA index 40. It is far ahead at #1 on OpenRouter (125.4T weekly tokens). <a href="https://api-docs.deepseek.com/updates">DeepSeek</a> · <a href="https://openrouter.ai/rankings">OpenRouter</a></li>
+<li><strong>2026-12-17 · Mistral 5 Flash ($0.21 / $0.60) and Mistral 5 Nano ($0.105 / $0.30), public preview with open weights.</strong><ul>
+<li><em>What:</em> 422B total / 24.1B active and 95B / 6.7B, both with 1M context. Flash scores 37 on AA v5.1.</li>
+<li><em>Licence catch:</em> The model cards require a separate agreement for organisations with over $1B annual revenue, even for internal self-hosting.</li>
+<li><em>Sources:</em> <a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">Mistral</a> · <a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html">InfoWorld</a></li>
+</ul>
+</li>
+<li><strong>2026-12-28 · Kimi K3.2 Flash API opens ($0.30 / $1.20).</strong> AA index 44, just above K3.1 Pro (43), and #7 on Arena WebDev (1772). No weights on Hugging Face as of 2027-01-01. <a href="https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/">TechNode</a> · <a href="https://artificialanalysis.ai/leaderboards/models">AA</a></li>
+<li><strong>MiniMax M4 follow-up (API since 12-03).</strong> It now has an independent score: AA index 43. The promised weights are still not on <a href="https://huggingface.co/api/models?author=MiniMaxAI&amp;sort=createdAt&amp;direction=-1&amp;limit=10">Hugging Face</a> as of 2027-01-01. <a href="https://artificialanalysis.ai/leaderboards/models">AA</a></li>
+</ul>
+<h3 id="did-the-scheduled-changes-happen">Did the scheduled changes happen?</h3>
+<table>
+<thead>
+<tr>
+<th>Planned change</th>
+<th>Status on 2027-01-01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-11: OpenAI <code>gpt-5*</code>, <code>o3</code>, <code>o3-pro</code> shutdown</td>
+<td>Date passed as listed, and the models are gone from the price list (<a href="https://developers.openai.com/api/docs/deprecations">deprecations</a>). <strong>Azure differs:</strong> <code>gpt-5</code> and <code>gpt-5-nano</code> run to 2027-02-09 and <code>gpt-5-mini</code> to 2027-07-13 (<a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure schedule</a>)</td>
+</tr>
+<tr>
+<td>12-15: Gemini 4 Argon routes to Carbon</td>
+<td>Confirmed (<a href="https://aistudio.google.com/docs/changelog">changelog</a>)</td>
+</tr>
+<tr>
+<td>12-15: OpenAI self-serve fine-tuning ends</td>
+<td>Confirmed. Existing fine-tuned models keep working until their base model shuts down (<a href="https://developers.openai.com/api/docs/changelog">changelog</a>)</td>
+</tr>
+<tr>
+<td>12-31: Kimi K2 retires</td>
+<td>Not confirmed. Moonshot's page still describes it as a plan for the end of December (<a href="https://platform.kimi.ai/docs/pricing/chat">Kimi</a>). Azure keeps K2.5 to 2027-01-26 and K2.6 / K2.7-Code to 2027-04-16</td>
+</tr>
+<tr>
+<td>12-31: Codestral 25.08 retires</td>
+<td>Not confirmed; there is no December entry in <a href="https://docs.mistral.ai/resources/release-notes">Mistral's notes</a></td>
+</tr>
+<tr>
+<td>01-01: Gemini 3.8 Flash doubles to $1.50 / $7.50</td>
+<td>In effect per the <a href="https://aistudio.google.com/docs/pricing">price page</a>. It now costs the same as Gemini Helium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coming-up-dated">Coming up (dated)</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2027-01-06</strong></td>
+<td>OpenAI <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> shut down</td>
+</tr>
+<tr>
+<td><strong>2027-01-11</strong></td>
+<td>OpenAI ends <code>fast</code> / <code>priority</code> tiers for GPT-5.2, 5.4 and 5.4 mini with EU data residency</td>
+</tr>
+<tr>
+<td><strong>2027-01-12</strong></td>
+<td>Gemini 4 cache writes start costing 1.25× the input rate</td>
+</tr>
+<tr>
+<td><strong>2027-01-14</strong></td>
+<td>OpenAI GPT-4o, 4o-mini, 4.1 and 4.1-mini shut down. On Azure most versions run to 2027-04-14, but <code>gpt-4o</code> 2024-05-13 also ends 01-14</td>
+</tr>
+<tr>
+<td><strong>2027-01-17</strong></td>
+<td>Azure retires the serverless Phi-4 family</td>
+</tr>
+<tr>
+<td><strong>2027-01-20</strong></td>
+<td>OpenAI's older <code>gpt-realtime</code> and <code>gpt-audio</code> models shut down. <strong>Azure retires <code>gpt-realtime-2</code> (preview)</strong>, <code>tts</code> and <code>tts-hd</code>; move to <code>gpt-realtime-2.1</code></td>
+</tr>
+<tr>
+<td><strong>2027-01-22</strong></td>
+<td>Claude Opus 4.5 retires. Anthropic says this date also covers Foundry, but Microsoft's schedule says 2027-02-22, so plan for the earlier one</td>
+</tr>
+<tr>
+<td><strong>2027-01-26</strong></td>
+<td>Azure retires Kimi K2.5</td>
+</tr>
+<tr>
+<td><strong>2027-01-27</strong></td>
+<td>Azure retires the 2025-05-19 and 2025-08-07 model-router versions</td>
+</tr>
+<tr>
+<td><strong>2027-01-30</strong></td>
+<td>Gemini 2.5 and 3.1 TTS previews shut down</td>
+</tr>
+<tr>
+<td><strong>2027-02-03</strong></td>
+<td>Azure retires Llama 3.3 / Llama 4, Grok 4 and <code>grok-code-fast-1</code></td>
+</tr>
+<tr>
+<td><strong>2027-02-09</strong></td>
+<td>Azure retires <code>gpt-5</code> and <code>gpt-5-nano</code></td>
+</tr>
+<tr>
+<td><strong>2027-02-10</strong></td>
+<td>OpenAI <code>gpt-image-2</code> shuts down</td>
+</tr>
+<tr>
+<td><strong>2027-02-26</strong></td>
+<td>OpenAI Whisper and the <code>gpt-4o-transcribe</code> family shut down</td>
+</tr>
+<tr>
+<td><strong>2027-04-01</strong></td>
+<td>OpenAI <code>gpt-5.1</code>, <code>gpt-5.3-codex</code> and <code>gpt-5.4-nano</code> shut down</td>
+</tr>
+<tr>
+<td><strong>2027-04-30</strong></td>
+<td>Mistral Large 3 and Medium 3.5 retire</td>
+</tr>
+<tr>
+<td><strong>2027-05-07</strong></td>
+<td>Gemini 3.1 Flash-Lite shuts down</td>
+</tr>
+<tr>
+<td><strong>2027-06-01</strong></td>
+<td>OpenAI <code>gpt-realtime-2</code> and <code>gpt-live-1</code> shut down</td>
+</tr>
+</tbody>
+</table>
+<p><em>Sources:</em> <a href="https://developers.openai.com/api/docs/deprecations">OpenAI</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic</a> · <a href="https://aistudio.google.com/docs/deprecations">Google</a> · <a href="https://docs.mistral.ai/resources/release-notes">Mistral</a> (the Mistral date is from the baseline scan)</p>
+<h2 id="research-papers">Research &amp; papers</h2>
+<p>Results below are the authors' own, taken from the abstracts.
+- <strong>2026-12-27 · SLA-UCB: routing under per-request quality floors.</strong> It cuts violations on unseen floors from 31–34% to 0.7%, deciding in 0.33 ms on CPU. <a href="https://arxiv.org/abs/2612.43348">arXiv 2612.43348</a>
+- <strong>2026-12-21 · One Audit, Many Service Targets.</strong> Without certification, 39.5–48.9% of routing setups crossed their quality threshold; with it, 0–1.7%. A reminder to validate a router's promises on held-out data. <a href="https://arxiv.org/abs/2612.33781">arXiv 2612.33781</a>
+- <strong>2026-12-23 · CogRouter.</strong> Routes on how a query needs to be reasoned about, not just its topic. Up to 13.81% better than earlier routers on xRouteBench. <a href="https://arxiv.org/abs/2612.38295">arXiv 2612.38295</a></p>
+<h2 id="practice-opinion">Practice &amp; opinion</h2>
+<ul>
+<li><strong>The Opus 5.6 guardrails controversy has two separate parts:</strong><ul>
+<li><em>Deliberate safeguards (12-21).</em> Anthropic blocks some LLM pretraining research and says it chose to "start too strict, and narrow the safeguards as we reduce false positives over time". It reports trigger rates under 0.5% of sessions for cyber and biology. Critics call it anti-competitive. <a href="https://gizmodo.com/anthropic-doubles-down-on-decision-to-add-controversial-new-safeguard-to-claude-2000854976">Gizmodo</a> · <a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open">Interconnects</a></li>
+<li><em>Unintended over-caution (12-26).</em> A research team found that Opus 5.6 had silently removed protein sequences from its training data. Anthropic reported similar internal incidents, and a staff researcher called the model "too paranoid about rules, laws and guardrails". No permanent fix is reported. <a href="https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/">The Decoder</a></li>
+</ul>
+</li>
+<li><strong>2026-12-29 · One independent test found no rise in ordinary refusals.</strong> Opus 5.6 ranked 17th of 18 models for refusing prompts that a rival accepted, over 340 head-to-head battles. The sample is small. <a href="https://micjm.com/blog/opus-5.6-refusals/">micjm.com</a></li>
+<li><strong>2026-12-28 · Zvi Mowshowitz: "capable but troubled".</strong> He keeps Opus 5.6 as his default, falls back to Opus 5.5 when it over-restricts, and advises regularly clearing out rules the model writes for itself. <a href="https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled">Post</a></li>
+<li><strong>2026-12-29 · Latent Space on voice agents.</strong> Its benchmark targets a first answer token within 1.5 s at the 95th percentile, and some of the most accurate models miss it. <a href="https://latent.space/p/dailygram">Episode</a></li>
+</ul>
+<h2 id="signals-to-watch">Signals to watch</h2>
+<ul>
+<li><strong>Cost per task is separating from list price.</strong> On the AA index, GPT-6.2 Sol (54) costs $1.14 per task, against $7.96 for Sonnet 5.6 (59), although both list at $2 / $10. These are max-effort figures. <a href="https://artificialanalysis.ai/leaderboards/models">AA</a></li>
+<li><strong>Small models look weaker on the new index.</strong> On v5.1, Haiku 5.5 scores 34 and GPT-6 Luna 24. Muse Ember 1.1 scores 37 at $0.09 per task. <a href="https://artificialanalysis.ai/leaderboards/models">AA</a></li>
+<li><strong>Retention is becoming a model-level condition.</strong> Opus 5.6 joins the Fable and Mythos models on Anthropic's list of models that need 30-day retention. <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">Anthropic</a></li>
+<li><strong>Open-weight licences are tightening.</strong> See Mistral 5's revenue gate above. Two proposed US bills could add further burdens on open models. <a href="https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek">Interconnects, 12-14</a></li>
+</ul>
+<h2 id="implications-for-me">Implications for me</h2>
+<ul>
+<li><strong>Trial Sonnet 5.6 on sub-agent routes now.</strong> Remove <code>between_tools</code>, set effort explicitly, raise <code>max_tokens</code>, and handle the new stop reason. Keep Sonnet 5.5 where you need thinking off or an EU profile on Bedrock.</li>
+<li><strong>Don't auto-upgrade Opus 5.5 to 5.6.</strong> Check retention, hosting region and refusal handling first. In the eval, compare inputs and outputs for silent omissions, not just the pass rate.</li>
+<li><strong>Re-test the premium tier.</strong> Opus 5.6 and GPT-6.3 Astra both beat or match Fable 5.2 on several independent boards at a much lower cost per task.</li>
+<li><strong>Check January retirements this week,</strong> especially OpenAI text-to-speech (01-06), GPT-4o / 4.1 (01-14) and <code>gpt-realtime-2</code> on Azure (01-20).</li>
+</ul>
+<h2 id="new-sources-discovered">New sources discovered</h2>
+<ul>
+<li><a href="https://artificialanalysis.ai/articles">Artificial Analysis articles</a>: dated launch write-ups with cost per task by effort level.</li>
+<li><a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure model retirement schedule</a>: Azure dates often differ from the vendor's.</li>
+<li><a href="https://thezvi.substack.com/">Zvi Mowshowitz</a>: long round-ups of user reports after each frontier release.</li>
+</ul>
+<h2 id="baseline-sep-10-dec-2026">Baseline: Sep – 10 Dec 2026</h2>
+<p>Items are in chronological order. Each was checked against a live source on 2026-12-10. AA index scores in this section use the older v5.0 scale. Full model details are in <a href="../landscape.html">landscape.md</a>.</p>
+<h3 id="headline-themes">Headline themes</h3>
 <ol>
 <li><strong>A new generation from every major lab in one quarter.</strong> Claude 5.5 and Fable 5.2, GPT-6 (Astra / Sol / Terra / Luna) and Gemini 4 (Carbon / Neon / Hydrogen / Live).</li>
 <li><strong>Big price cuts at both ends.</strong><ul>
@@ -50,7 +296,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><strong>Older benchmarks are saturated.</strong> SWE-bench Verified, τ²-bench, ARC-AGI-2 and GPQA no longer separate the frontier. Attention has moved to Terminal-Bench 4.x, ARC-AGI-3, SWE Atlas and MCP Atlas.</li>
 </ol>
 <hr />
-<h2 id="items">Items</h2>
+<h3 id="items">Items</h3>
 <ul>
 <li>
 <p><strong>2026-09-02 · Google: Gemini 3.8 Flash GA ($0.75 / $3.75).</strong></p>
@@ -239,7 +485,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </ul>
 </li>
 </ul>
-<h2 id="coming-up-dated">Coming up (dated)</h2>
+<h3 id="coming-up-as-listed-on-2026-12-10">Coming up, as listed on 2026-12-10</h3>
 <table>
 <thead>
 <tr>

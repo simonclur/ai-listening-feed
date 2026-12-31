@@ -37,9 +37,9 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="on" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="llm-selection-playbook-which-model-for-what">LLM selection playbook: which model for what</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p>How to choose, test, route and monitor models for conversational CX (chat and voice) and B2B agent systems (orchestrator plus specialist sub-agents, LLM-as-judge evals, simulated personas). This file is methodology. Model-by-model scores live in <a href="landscape.html">landscape.md</a>; the monitoring watchlist is <a href="sources.html">sources.md</a>. Eval tooling is covered in <a href="../eval-frameworks/index.html">../eval-frameworks/README.md</a> and persona simulation in <a href="../agent-personas/index.html">../agent-personas/README.md</a>.</p>
-<p>Claude prices below are Anthropic list prices from the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a> (checked 2026-12-10); Claude on Microsoft Foundry is billed at the same rates through Azure Marketplace (<a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a>).</p>
+<p>Claude prices below are Anthropic list prices from the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a> (checked 2027-01-01); Claude on Microsoft Foundry is billed at the same rates through Azure Marketplace (<a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a>).</p>
 <table>
 <thead>
 <tr>
@@ -54,19 +54,31 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Fable 5.2</td>
 <td>8 / 40</td>
 <td>start at <code>high</code></td>
-<td>Most capable. Requires 30-day retention: <strong>not ZDR-eligible</strong> unless Anthropic authorises it. On Foundry only as "Hosted on Anthropic"</td>
+<td>Requires 30-day retention: <strong>not ZDR-eligible</strong> unless Anthropic authorises it. On Foundry only as "Hosted on Anthropic"</td>
+</tr>
+<tr>
+<td>Opus 5.6</td>
+<td>4 / 20</td>
+<td><code>medium</code></td>
+<td>Launched 2026-12-21; highest independent scores. Requires 30-day retention unless eligible for ZDR. On Foundry only as "Hosted on Anthropic"; no EU profile on Bedrock</td>
 </tr>
 <tr>
 <td>Opus 5.5</td>
 <td>4 / 20</td>
 <td><code>medium</code></td>
-<td>The default. Thinking can't be disabled; tune with <code>effort</code>. Fast mode $8/$40</td>
+<td>The default for Azure-hosted, EU or ZDR workloads. Thinking can't be disabled; tune with <code>effort</code>. Fast mode $8/$40</td>
+</tr>
+<tr>
+<td>Sonnet 5.6</td>
+<td>2 / 10 (cache reads 0.10)</td>
+<td><code>medium</code></td>
+<td>Launched 2026-12-21. Everyday agent work; thinking can't be turned off. No EU profile on Bedrock</td>
 </tr>
 <tr>
 <td>Sonnet 5.5</td>
 <td>2 / 10 (cache reads 0.10)</td>
 <td><code>high</code></td>
-<td>Everyday agent work; <code>between_tools</code> mode turns thinking off</td>
+<td>Use where thinking must be off (<code>between_tools</code> mode) or an EU profile is needed</td>
 </tr>
 <tr>
 <td>Haiku 5.5</td>
@@ -123,19 +135,19 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>6</td>
 <td><strong>Tool-use reliability</strong></td>
 <td>Correct tool chosen, valid args, no hallucinated calls, recovery after tool errors</td>
-<td>Opus 5.5, Sonnet 5.5 and Fable 5.2 return 400 on forced <code>tool_choice</code> (<code>any</code>/<code>tool</code>); use <code>auto</code> + <code>strict: true</code>. Check <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a> and <a href="https://taubench.com/">τ-bench</a> as proxies</td>
+<td>Opus 5.5 / 5.6, Sonnet 5.5 / 5.6 and Fable 5.2 return 400 on forced <code>tool_choice</code> (<code>any</code>/<code>tool</code>); use <code>auto</code> + <code>strict: true</code>. Check <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a> and <a href="https://taubench.com/">τ-bench</a> as proxies</td>
 </tr>
 <tr>
 <td>7</td>
 <td><strong>Structured output</strong></td>
 <td>Schema-valid rate under your real schemas</td>
-<td>Claude supports <code>output_config.format</code> and strict tools on every platform. Exception: Fable/Mythos in a CMEK organisation</td>
+<td>Claude supports <code>output_config.format</code> and strict tools on every platform. Exception: Fable/Mythos in a CMEK organisation. The 5.6 models can stop with <code>schema_enforcement_failed</code> and reject non-standard keywords such as <code>nullable</code></td>
 </tr>
 <tr>
 <td>8</td>
 <td><strong>Safety and refusal behaviour</strong></td>
-<td>False-refusal rate on legitimate traffic, <code>stop_reason: "refusal"</code> rate</td>
-<td>Claude 5.x models decline by category (<code>cyber</code>, <code>bio</code>, ...). Server-side <code>fallbacks</code> is Claude API only (not Foundry), so on Foundry use the client-side fallback middleware</td>
+<td>False-refusal rate on legitimate traffic, <code>stop_reason: "refusal"</code> rate, silent omissions or edits</td>
+<td>With Opus 5.6, compare inputs with outputs: it has been <a href="https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/">reported</a> to remove data without saying so. Claude 5.x models decline by category (<code>cyber</code>, <code>bio</code>, ...). Server-side <code>fallbacks</code> is Claude API only (not Foundry), so on Foundry use the client-side fallback middleware</td>
 </tr>
 <tr>
 <td>9</td>
@@ -192,7 +204,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>EU-only inference for Claude</td>
 <td><strong>Not available</strong> (only <code>us</code>/<code>global</code>)</td>
 <td><strong>Not available</strong> for Claude (no EU Data Zone listed)</td>
-<td>Yes, via <code>eu.</code> profiles</td>
+<td>Yes, via <code>eu.</code> profiles for Opus 5.5, Sonnet 5.5 and Haiku 5.5. <strong>Not for Opus 5.6, Sonnet 5.6 or Fable 5.2</strong> (<a href="https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy">model table</a>)</td>
 <td>Yes, via <code>eu</code> multi-region (verify per model)</td>
 </tr>
 <tr>
@@ -204,7 +216,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td>ZDR</td>
-<td>Eligible for most features; <strong>not</strong> Fable 5.2, Managed Agents or message threads</td>
+<td>Eligible for most features; <strong>not</strong> Managed Agents or message threads. Fable 5.2 and Opus 5.6 need 30-day retention unless your organisation qualifies for an exemption (<a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">rules</a>)</td>
 <td>Anthropic acts as independent processor for Microsoft</td>
 <td>Partner terms</td>
 <td>Partner terms</td>
@@ -231,9 +243,16 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>No</td>
 </tr>
 <tr>
-<td>Fable 5.2</td>
+<td>Fable 5.2 and Opus 5.6</td>
 <td>Yes</td>
 <td>Hosted on Anthropic only</td>
+<td><code>bedrock-runtime</code> only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sonnet 5.6</td>
+<td>Yes</td>
+<td>Hosted on Azure or Anthropic</td>
 <td><code>bedrock-runtime</code> only</td>
 <td>Yes</td>
 </tr>
@@ -242,8 +261,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p>Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry">Foundry guide</a> (feature-gap lists and model table), <a href="https://platform.claude.com/docs/en/manage-claude/data-residency">data residency</a>, Anthropic platform availability reference (2026-11). <strong>Implication for an Azure shop:</strong> "Hosted on Azure" Claude keeps you inside Azure billing, networking and data boundaries, but without Batches, the advisor tool, code execution or Skills. If you need EU-pinned Claude inference, Foundry and the 1P API can't provide it today. Bedrock or Vertex can.</p>
 <h3 id="1b-deprecation-cadence">1b. Deprecation cadence</h3>
 <ul>
-<li>Anthropic gives <strong>≥60 days' notice</strong> before retiring a public model. Active models carry a "not sooner than" date, typically about a year after launch: Opus 5.5 ≥ 2027-09-22, Sonnet 5.5 ≥ 2027-09-28, Haiku 5.5 ≥ 2027-10-07 (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">deprecations</a>).</li>
-<li>Real-world lifetime example: Sonnet 4.5 was deprecated 2026-09-30 and retired 2026-11-30, two months later. Opus 4.5 retires 2027-01-22.</li>
+<li>Anthropic gives <strong>≥60 days' notice</strong> before retiring a public model. Active models carry a "not sooner than" date, typically about a year after launch: Opus 5.6 and Sonnet 5.6 ≥ 2027-12-21, Opus 5.5 ≥ 2027-09-22, Sonnet 5.5 ≥ 2027-09-28, Haiku 5.5 ≥ 2027-10-07 (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">deprecations</a>).</li>
+<li>Real-world lifetime example: Sonnet 4.5 was deprecated 2026-09-30 and retired 2026-11-30, two months later. Opus 4.5 retires 2027-01-22 (Microsoft's own schedule lists 2027-02-22 for Foundry, so plan for the earlier date).</li>
 <li>Dates apply to the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. <strong>Bedrock and Google-managed Vertex set their own schedules.</strong></li>
 <li>Anthropic committed (2025-11-04) to preserving the weights of all publicly released models (<a href="https://www.anthropic.com/research/deprecation-commitments">commitments</a>). That does not keep them on the API.</li>
 <li>Azure's own models follow the <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">Foundry Models lifecycle policy</a>. Bedrock follows <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Model lifecycle</a>.</li>
@@ -275,11 +294,11 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td>Effort</td>
-<td><code>low</code>, <code>medium</code>, <code>high</code> (plus <code>xhigh</code> for agentic/coding routes). Recent Claude models re-calibrated their effort levels; Opus 5.5 defaults to <code>medium</code>, Sonnet 5.5 to <code>high</code></td>
+<td><code>low</code>, <code>medium</code>, <code>high</code> (plus <code>xhigh</code> for agentic/coding routes). Recent Claude models re-calibrated their effort levels; Opus 5.5, Opus 5.6 and Sonnet 5.6 default to <code>medium</code>, Sonnet 5.5 to <code>high</code></td>
 </tr>
 <tr>
 <td>Thinking display / mode</td>
-<td>Sonnet 5.5 <code>between_tools</code> vs adaptive, for latency-sensitive chat</td>
+<td>Sonnet 5.5 <code>between_tools</code> vs Sonnet 5.6 at <code>low</code>, for latency-sensitive chat (5.6 can't turn thinking off)</td>
 </tr>
 <tr>
 <td>Advisor</td>
@@ -396,7 +415,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <ul>
 <li>Claude API tool <code>advisor_20260301</code> (beta header <code>advisor-tool-2026-03-01</code>). A cheaper <strong>executor</strong> (top-level <code>model</code>) runs the loop and consults a stronger <strong>advisor</strong> mid-generation. The advisor sees the full transcript, never calls tools and never writes user-facing output (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool">docs</a>, <a href="https://claude.com/blog/the-advisor-strategy">blog, 2026-04-09</a>).</li>
 <li>Anthropic-reported results: Sonnet + Opus advisor scored +2.7 pp on SWE-bench Multilingual at −11.9% cost per task vs Sonnet alone. Haiku + Opus advisor scored 41.2% vs 19.7% solo on BrowseComp. These are vendor results; replicate them on your own set.</li>
-<li>Pairing rules: the advisor must be at least as capable as the executor. A Sonnet 5.5 executor accepts only certain advisors (not Opus 4.8/4.7 or Sonnet 5). A Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2.</li>
+<li>Pairing rules: the advisor must be at least as capable as the executor. A Sonnet 5.5 executor accepts only certain advisors (not Opus 4.8/4.7 or Sonnet 5). A Sonnet 5.6 executor also rejects Sonnet 5.5 as advisor. A Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2.</li>
 <li><strong>Platform caveat:</strong> Claude API and Claude Platform on AWS only. <strong>Not on Foundry, Bedrock or Vertex.</strong> LiteLLM documents a client-side emulation (<a href="https://docs.litellm.ai/docs/completion/anthropic_advisor_tool">LiteLLM</a>).</li>
 <li>It's the inverse of orchestrator→workers: use it when the work is one coherent loop that only occasionally needs judgement, not when it decomposes cleanly.</li>
 </ul>
@@ -506,7 +525,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td><strong>Voice: STT / TTS / realtime</strong></td>
 <td>TTFT, barge-in, naturalness, telephony integration</td>
-<td>No first-party Anthropic speech API found as of 2026-12-10; Claude voice mode in the apps uses a cascaded pipeline (unverified). Options: (a) <strong>cascaded</strong> STT → Claude (Haiku/Sonnet 5.5, low effort, streaming) → TTS, using Azure Speech; (b) <strong>speech-to-speech</strong> with OpenAI <code>gpt-realtime-2</code> (2026-05-07, <a href="https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/">OpenAI</a>) or Azure <strong>Voice Live</strong> API (GA; GPT-Realtime family plus BYO Foundry models, <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live">docs</a>)</td>
+<td>No first-party Anthropic speech API found as of 2026-12-10; Claude voice mode in the apps uses a cascaded pipeline (unverified). Options: (a) <strong>cascaded</strong> STT → Claude (Haiku/Sonnet 5.5, low effort, streaming) → TTS, using Azure Speech; (b) <strong>speech-to-speech</strong> with OpenAI <code>gpt-realtime-2.1</code> (Azure retires the preview <code>gpt-realtime-2</code> on 2027-01-20, <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">schedule</a>) or Azure <strong>Voice Live</strong> API (GA; GPT-Realtime family plus BYO Foundry models, <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live">docs</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -535,12 +554,12 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>B2B orchestrator</td>
 <td><strong>Opus 5.5</strong> (<code>high</code>; <code>xhigh</code> for long-horizon)</td>
 <td>Default flagship, 20% cheaper than Opus 5, 1M context, available Hosted on Azure</td>
-<td>Fable 5.2 for the hardest long-horizon work, if 30-day retention is acceptable (not ZDR)</td>
+<td>Test Opus 5.6 for the hardest long-horizon work, if 30-day retention and Anthropic hosting are acceptable. It scores highest independently, but check for silent omissions</td>
 </tr>
 <tr>
 <td>Sub-agent worker (judgement)</td>
-<td><strong>Sonnet 5.5</strong> (<code>medium</code>) or Opus 5.5 at <code>low</code></td>
-<td>Measure both: one model at low effort keeps a single cache namespace</td>
+<td><strong>Sonnet 5.6</strong> (<code>medium</code>) or Opus 5.5 at <code>low</code></td>
+<td>Same price and hosting as Sonnet 5.5, with a higher index score and fewer hallucinations (<a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">AA</a>, independent). Stay on 5.5 for Bedrock EU or thinking off. One model at low effort keeps a single cache namespace</td>
 <td>Cost-optimised open model via Foundry for very high-volume narrow tasks</td>
 </tr>
 <tr>
@@ -565,7 +584,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Voice agent (realtime)</td>
 <td>Cascaded: Azure STT → <strong>Haiku 5.5 / Sonnet 5.5</strong> (<code>low</code>, streaming) → Azure TTS</td>
 <td>Keeps Claude policy logic and tools in one place</td>
-<td>Natural barge-in and lowest latency → <code>gpt-realtime-2</code> via Azure Voice Live / OpenAI Realtime</td>
+<td>Natural barge-in and lowest latency → <code>gpt-realtime-2.1</code> via Azure Voice Live / OpenAI Realtime</td>
 </tr>
 <tr>
 <td>LLM judge</td>

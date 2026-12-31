@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../index.html">Latest</a><a href="../index.html#topics">Topics</a><a href="../index.html#archive">Archive</a>
 <a href="../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="crumbs"><a href="../index.html">Latest</a> › Sources</div><article><h1 id="global-sources-radar-cross-topic-news-for-agentic-llm-research">Global Sources Radar — cross-topic news for agentic LLM research</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p>Priority: ★★★ = check every monthly run · ★★ = check if time permits / skim headlines · ★ = occasional / backup.
 Verification: every URL marked ✅ returned HTTP 200 on 2026-12-10. For feeds, ✅ also means the response parsed as RSS/Atom (or JSON for APIs) with items dated Nov–Dec 2026, unless a note says otherwise. ⚠️ = the page is live but blocks automated fetches or is stale. The machine-readable subset is in <code>feeds.yaml</code>.</p>
 <p>Scanner tips:
@@ -867,6 +867,72 @@ Verification: every URL marked ✅ returned HTTP 200 on 2026-12-10. For feeds, �
 <p><strong>Job-posting signals</strong>: besides HN "Who is hiring", lab careers pages are worth watching because titles like "agent evals" or "user simulation" hint at unreleased products. HiringCafe (hiringcafe.com) blocks bots (403), so check it by hand only.</p>
 <p><strong>Google Trends</strong>: the daily trending RSS <code>https://trends.google.com/trending/rss?geo=US</code> ✅ is generic. Explore pages such as "AI agents" vs "LLM evals" (<code>/trends/explore?...</code>) are rate-limited (429), so check them by hand.</p>
 <p><strong>Discord communities</strong> (manual): LocalLLaMA (https://discord.com/invite/localllama ✅ invite resolves), and the Latent Space, Hugging Face, LangChain and DSPy Discords. Useful for early sightings and support pain points. No feeds.</p>
-<p><strong>Other community feeds</strong>: Lobsters AI tag <code>https://lobste.rs/t/ai.rss</code> ✅.</p></article></main>
+<p><strong>Other community feeds</strong>: Lobsters AI tag <code>https://lobste.rs/t/ai.rss</code> ✅.</p>
+<h2 id="candidates-added-2027-01-01">Candidates (added 2027-01-01)</h2>
+<p>New sources (each was read successfully on 2027-01-01 unless noted):</p>
+<table>
+<thead>
+<tr>
+<th>★</th>
+<th>Source</th>
+<th>URL</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Claude changelog</td>
+<td>https://claude.com/changelog/claude-opus-5-6-data-retention (example entry; index page not checked)</td>
+<td>Policy changes, such as data retention, that the API release notes cover only briefly</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>JFrog Security Research</td>
+<td>https://research.jfrog.com/ (one post read; index not checked)</td>
+<td>Malicious agent skills and packages</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AIR Security blog</td>
+<td>https://www.air.security/blog-posts/ai-hulud (one post read)</td>
+<td>Attacks on coding-agent configuration files</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Krebs on Security</td>
+<td>https://krebsonsecurity.com/ (one post read)</td>
+<td>Independent reporting on AI-driven attacks</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Vending-Bench (Andon Labs)</td>
+<td>https://andonlabs.com/evals/vending-bench-3</td>
+<td>Long-running agent benchmark with a changelog</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AI Insider Funding Pulse</td>
+<td>https://theaiinsider.tech/2026/12/21/the-ai-insider-funding-pulse-7/</td>
+<td>Weekly funding table that includes agent infrastructure</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Inside Global Tech (Covington)</td>
+<td>https://www.insideglobaltech.com/ (one post read)</td>
+<td>Clear summaries of US technology law</td>
+</tr>
+</tbody>
+</table>
+<p>Feed and page problems found in this run:</p>
+<ul>
+<li><strong>Microsoft Foundry What's New:</strong> the page still shows August 2026. Use the Foundry dev blog feed instead.</li>
+<li><strong>Copilot Studio What's New:</strong> the newest section is November 2026 (page updated 2026-12-16).</li>
+<li><strong>Z.ai release notes:</strong> the newest entry is 2026-08-26, although GLM-5.4 appeared on Hugging Face on 2026-12-01. Use the Hugging Face API.</li>
+<li><strong>Last Week in AI and Import AI feeds:</strong> no issue after 1 Dec and 7 Dec was visible in the part that could be read.</li>
+<li><strong>Latent Space feed:</strong> full-text posts make it too long for WebFetch, so only the newest two posts were readable. Earlier December AINews issues were not checked.</li>
+<li><strong>SWE-bench and HF monthly papers pages:</strong> WebFetch returned no rows. Use a browser or the HF daily papers API.</li>
+<li><strong>Blocked to WebFetch:</strong> reuters.com and nytimes.com (tool refused), nsa.gov, congress.gov and leginfo.legislature.ca.gov (403).</li>
+</ul></article></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

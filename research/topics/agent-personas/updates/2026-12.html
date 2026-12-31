@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>What&#x27;s new: agent personas and user simulation (baseline, ~Sep–Dec 2026) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Agent personas &amp;amp; user simulation — December 2026 update · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,12 +36,81 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
 <nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
 <a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../persona-design.html">Persona design</a></li><li><a class="" href="../research.html">Research</a></li><li><a class="" href="../simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="whats-new-agent-personas-and-user-simulation-baseline-sepdec-2026">What's new: agent personas and user simulation (baseline, ~Sep–Dec 2026)</h1>
-<p>Last updated: 2026-12-10 · First baseline for this topic. The next scan should cover 2026-12-10 → 2027-01.</p>
-<h2 id="headline">Headline</h2>
-<p>The field turned decisively toward <strong>measuring the simulator itself</strong>. In one quarter, papers introduced fidelity scores, outcome calibration, multi-level simulator evaluation, and optimised adversarial users. They all point the same way: default LLM users are too easy. On the tooling side, <strong>τ-bench 2.0</strong> made localized voice personas a benchmark standard, and <strong>LangWatch Scenario 2.0</strong> shipped.</p>
-<h2 id="dated-items">Dated items</h2>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agentic AI Personas: LLM agents that play a consistent actor</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../persona-design.html">Persona design</a></li><li><a class="" href="../research.html">Research</a></li><li><a class="" href="../simulation-frameworks.html">Simulation frameworks</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agentic AI Personas: LLM agents that play a consistent actor</div><article><h1 id="agent-personas-user-simulation-december-2026-update">Agent personas &amp; user simulation — December 2026 update</h1>
+<p>Coverage: 2026-09-01 → 2027-01-01 (baseline to 2026-12-10, refreshed 2027-01-01) · Sources checked: 34</p>
+<h2 id="headlines">Headlines</h2>
 <ul>
+<li><strong>The first NeurIPS workshop on user simulation (12 Dec) argued against single "realism" scores.</strong> Its Touchstone Award paper splits simulator error into five parts. In its test, a 15-field persona changed 35.8% of answers but raised accuracy by only 1.0 ± 1.5 points, and LLM judges of the simulator were close to chance (<a href="https://arxiv.org/abs/2612.08240">2612.08240</a>).</li>
+<li><strong>Ordinary user behaviour is enough to break agents.</strong> Adding seven human-derived dynamics (such as asking for verification or raising a concern before committing) to τ³-bench cut task success by 8–15 points across five agents (<a href="https://arxiv.org/abs/2612.36176">2612.36176</a>).</li>
+<li><strong>ElevenLabs set the default simulated user and judge to <code>claude-sonnet-5-5</code> (14 Dec).</strong> Tests that rely on defaults may not be comparable across that date (<a href="https://elevenlabs.io/docs/changelog/2026/12/14">changelog</a>).</li>
+<li><strong>Voice red-teaming needs repeated attempts.</strong> In Cekura's CK-Red, one attack per goal found only 57% of the breaks that five found; data-leakage goals broke in 97% of agent-goal pairs (vendor study, <a href="https://arxiv.org/abs/2612.36128">2612.36128</a>).</li>
+</ul>
+<h2 id="releases-product-changes">Releases &amp; product changes</h2>
+<ul>
+<li><strong>2026-12-14: ElevenLabs agent testing.</strong> <code>simulated_user_model</code> and <code>evaluation_model</code> now default to <code>claude-sonnet-5-5</code> in simulation tests and the test API; the previous default is not stated. On 21 Dec it added mocked escalation outcomes, tool calls in test chat history, and failed/flaky/succeeded labels across repeated runs on merge proposals. <em>Why it matters:</em> set both models explicitly, and use the flaky label rather than single-run gates. (<a href="https://elevenlabs.io/docs/changelog/2026/12/14">14 Dec</a> · <a href="https://elevenlabs.io/docs/changelog">changelog</a>)</li>
+<li><strong>2026-12-14: Vapi transcript replay inside simulations.</strong> A replay scenario can run inline without being saved, and every tool call is mocked so nothing reaches your server. <em>Why it matters:</em> a safe way to turn a failed call into a regression test. (<a href="https://docs.vapi.ai/changelog">changelog</a>)</li>
+<li><strong>2026-12-27: LangWatch Scenario 2.1.0 and 2.1.1 (Python and JS).</strong> Moves default OpenAI voice models off ones being switched off, adds a hosted preview judge, and fixes a large batch of dependency advisories. <em>Why it matters:</em> upgrade for the security fixes, then re-baseline voice runs that used default models. (<a href="https://github.com/langwatch/scenario/releases">releases</a>)</li>
+<li><strong>2026-12-31: PyRIT 1.3.0.</strong> Adds 16 scenarios, 40+ converters, a Claude target and an MCP endpoint. Fixes multi-turn attacks that sent a target its own audio replies as if the user had said them. Breaking: unfinished scans cannot be resumed, and technique success rates reset. <em>Why it matters:</em> treat earlier multi-turn audio results with caution. (<a href="https://github.com/microsoft/PyRIT/releases/tag/v1.3.0">release</a>)</li>
+<li><strong>2026-12-13: promptfoo 0.128.0.</strong> The simulated-user provider now honours the conversation-ended signal. <em>Why it matters:</em> turn counts and endings may shift against earlier runs. (<a href="https://github.com/promptfoo/promptfoo/releases">releases</a>)</li>
+<li><strong>2026-12-17: Google ADK 2.17.0</strong> (changelog dated 15 Dec; 2.17.1 followed on 17 Dec). Evaluation fixes, including retries for judge timeouts and correct counting of streamed generations. The 2.17.0 notes list no user-simulation changes. (<a href="https://github.com/google/adk-python/releases/tag/v2.17.0">release</a>)</li>
+<li><strong>2026-12-16 / 12-31: Strands Evals 1.14.0 / 1.14.1.</strong> Mostly prompt-optimisation work, plus a fix that forwards custom models to profile and goal-completion steps. (<a href="https://github.com/strands-agents/evals/releases">releases</a>)</li>
+<li><strong>No new release:</strong> τ-bench stays at 2.0.0 (December commits were mainly voice leaderboard submissions, with none on the user simulator), and DeepEval stays at 4.3.7.</li>
+</ul>
+<h2 id="research-papers">Research &amp; papers</h2>
+<p><strong>NeurIPS 2026 UserSim workshop, Paris, 2026-12-12.</strong> The <a href="https://usersim-workshop.github.io/">workshop site</a> lists 44 accepted papers (<a href="https://github.com/usersim-workshop/usersim-workshop.github.io/blob/main/papers.json">data file</a>). The workshop is the dated event here; several papers were on arXiv earlier, as marked. Little code is out yet. The organisers plan an open baseline simulator, reporting guidance and a benchmark catalogue. StressSim and "Back in Style", both covered in the baseline below, were spotlights.</p>
+<ul>
+<li><strong>Touchstone Award: "A Common Decomposition of Errors in User Simulation"</strong> (<a href="https://arxiv.org/abs/2612.08240">2612.08240</a>, arXiv 4 Dec). Report representation, generalization, realization, measurement and coverage separately. A majority-vote baseline (39.7%) beat the persona-prompted model (32.7%), and judges scored 50–53% balanced accuracy on exact matches. <em>Why it matters:</em> always include a no-persona control, and validate the judge that scores your simulator. The data is survey-style, not customer-service dialogue.</li>
+<li><strong>Best Paper: "Designing Behavioral Profiles…"</strong> (<a href="https://neurips.cc/virtual/2026/loc/paris/169192">NeurIPS page</a>). Profiles with one or two well-chosen behavioural features did at least as well as full profiles, and beat general-purpose personas. Transfer between game types was uneven and sometimes harmful. <em>Why it matters:</em> a few traits tied to the task beat long biographies. Tested in economic games only.</li>
+<li><strong>Bridge Award: StudentSim</strong> (<a href="https://openreview.net/forum?id=6ADE83mbPS">OpenReview</a>). Small trained student simulators beat a frontier model at reproducing held-out learner behaviour. <em>Why it matters:</em> more support for training simulators on domain records.</li>
+<li><strong>"Reliable User Simulation in Complex Multi-Step Workflows"</strong> (<a href="https://arxiv.org/abs/2611.34044">2611.34044</a>, arXiv 25 Nov). Goal drift caused most simulator failures as workflows grew. Prompting the simulator to reason and track user state (ReUST) raised goal success by over 12 points on mid-sized and large models. <em>Why it matters:</em> a prompt-only fix to try on long scenarios.</li>
+<li><strong>"Prompts versus Rules"</strong> (<a href="https://arxiv.org/abs/2610.11015">2610.11015</a>, arXiv 7 Oct). Prompting voice simulators for disfluency, interruption and backchannels was unreliable; a rule-based injector gave more controllable, natural results. <em>Why it matters:</em> inject speech behaviours in code, and audit what was actually spoken.</li>
+<li><strong>"The Chameleon's Limit"</strong> (<a href="https://neurips.cc/virtual/2026/loc/paris/169197">NeurIPS page</a>). Across ten LLMs, those with the highest per-persona fidelity produced the most stereotyped populations. <em>Why it matters:</em> check diversity across the persona set as well as adherence per persona.</li>
+<li><strong>"Diagnosing Agent Failure"</strong> (<a href="https://openreview.net/forum?id=MgmmvdtKXu">OpenReview</a>). A 25-metric behavioural taxonomy aligned better with human conversations than the baseline (76.1 vs 51.8), but simulators still experienced failure differently from real users.</li>
+</ul>
+<p><strong>Other papers in the window</strong></p>
+<ul>
+<li><strong>2026-12-22: "Human-Grounded User Dynamics"</strong> (<a href="https://arxiv.org/abs/2612.36176">2612.36176</a>, v2 29 Dec). The costliest dynamics were verification before fallback (15–28 points), staged execution order (16–28) and a concern raised before commitment (13–25). 71–92% of successful runs still contained a local failure. A 4B model fine-tuned on these dynamics beat its 27B base model on them. No code found. <em>Why it matters:</em> a ready list of behaviours to add to scenarios, and a reason to score turns as well as outcomes.</li>
+<li><strong>2026-12-30: "Asking or Confirming?"</strong> (<a href="https://arxiv.org/abs/2612.49042">2612.49042</a>; <a href="https://github.com/ZihanChen1995/asking-or-confirming">code and data</a>). Across 21,289 clarifying questions, Claude-based simulated users went outside the offered options at most 4% of the time, against 17% for developers and 34% for general users. <em>Why it matters:</em> simulated tests overstate how well multiple-choice clarification works.</li>
+<li><strong>2026-12-29: "The Closed-World Fallacy in User Simulation"</strong> (<a href="https://arxiv.org/abs/2612.45938">2612.45938</a>). People searched for the same task within a day of 41% of chat exits; simulators, under their original prompts, did so after over 90%. <em>Why it matters:</em> a finished chat is not proof of a resolved need.</li>
+<li><strong>2026-12-17: Consilient persona induction</strong> (<a href="https://arxiv.org/abs/2612.29581">2612.29581</a>). Keeping only persona claims that hold across contrasting contexts raised held-out accuracy by 11–14 points on two tasks. <em>Why it matters:</em> a better way to derive personas from behaviour logs.</li>
+<li><strong>2026-12-22: CK-Red</strong> (<a href="https://arxiv.org/abs/2612.36128">2612.36128</a>; <a href="https://github.com/cekura-ai/cekura-bench/tree/main/ck-red">harness</a>; <a href="https://benchmarks.cekura.ai/red-team">results</a>). 1,507 spoken multi-turn attacks on 12 voice agents. Every agent broke on 7–16 of 32 goals while still handling ordinary calls. Published by a testing vendor; goals and conversations are withheld.</li>
+<li><strong>Voice benchmarks with simulated callers:</strong> <a href="https://arxiv.org/abs/2612.23753">CRMVoiceBench</a> (2026-12-15; each of 11 configurations failed at least 25% of 160 CRM scenarios) and <a href="https://arxiv.org/abs/2612.39541">NextDuplex</a> (2026-12-23; Chinese contact centre, with <a href="https://github.com/zhivita/NextDuplex">code</a> and <a href="https://huggingface.co/datasets/ZhiVita/NextDuplex">data</a>).</li>
+<li><strong>Persona drift:</strong> no major new paper in the window. The closest is <a href="https://arxiv.org/abs/2612.36213">EmoLongBench</a> (2026-12-22): over sessions of up to 120 turns, most models' emotional support became less person-centred.</li>
+</ul>
+<h2 id="practice-opinion">Practice &amp; opinion</h2>
+<ul>
+<li><strong>2026-12-16: Hamming, LLMs on simulated bank calls</strong> (<a href="https://hamming.ai/blog/voice-agent-llm-benchmark-live-calls">post</a>). Across 320 calls, agents completed the task on 80% but followed every rule on only 65%. <em>Why it matters:</em> completion alone hides policy failures. Vendor test, one scenario.</li>
+<li><strong>2026-12-17: Hamming, speech-to-speech against cascaded agents</strong> (<a href="https://hamming.ai/blog/speech-to-speech-voice-agent-benchmark">post</a>). Over 468 simulated calls, the speech-to-speech setups replied faster, but some announced actions before the tool had finished; one reported a card freeze that never ran. <em>Why it matters:</em> compare what the agent says with the tool log. Vendor test with small samples.</li>
+<li><strong>2026-12-17: Hamel Husain and Antaripa Saha, "Lies, Damned Lies, and AI Benchmarks"</strong> (<a href="https://hamel.dev/blog/posts/benchmarks/">post</a>). Read traces before trusting a benchmark, and base product decisions on task-specific evals.</li>
+</ul>
+<h2 id="signals-to-watch">Signals to watch</h2>
+<ul>
+<li><strong>UserSim follow-through:</strong> the promised baseline simulator, reporting guidance and catalogue.</li>
+<li><strong>Callback</strong> (<a href="https://github.com/imshivamb/callback">GitHub</a>, Show HN 2026-12-15): Apache-2.0 tool that phones a voice agent with persona callers and seeded, replayable disturbances. Very early (v0.2.0, 2 stars).</li>
+<li><strong>Subjourney</strong> (<a href="https://www.subjourney.com/">site</a>, Show HN 2026-12-12): simulated users for testing complex web apps. Not evaluated.</li>
+<li><strong>Funding:</strong> one search found no December round for Cekura, Hamming, Bluejay or Coval.</li>
+</ul>
+<h2 id="implications-for-me">Implications for me</h2>
+<ul>
+<li>Set the simulator and judge models explicitly on every platform, record them with each result, and re-baseline when either changes.</li>
+<li>Add three behaviours to existing scenarios first: "verify before I accept the fallback", "do these steps in my order", and "I have a concern before I commit".</li>
+<li>Run a no-persona control next to persona runs, and check the judge against human labels. If the persona adds no measurable value, simplify it.</li>
+<li>For voice, inject interruptions and disfluencies by rule, and give each red-team goal several attempts.</li>
+</ul>
+<h2 id="new-sources-discovered">New sources discovered</h2>
+<ul>
+<li><a href="https://usersim-workshop.github.io/">UserSim workshop site</a> and its <a href="https://github.com/usersim-workshop/usersim-workshop.github.io/blob/main/papers.json">papers.json</a>, which is readable when OpenReview blocks automated fetches.</li>
+<li><a href="https://eval-interactive-agents-workshop.github.io/">Evaluation of Interactive Agents workshop</a> (NeurIPS, Atlanta, 2026-12-13), which includes several user-simulator papers.</li>
+<li><a href="https://benchmarks.cekura.ai/red-team">Cekura benchmarks</a> (vendor-run).</li>
+</ul>
+<h2 id="baseline-sep-10-dec-2026">Baseline: Sep – 10 Dec 2026</h2>
+<h3 id="headline">Headline</h3>
+<p>The field turned decisively toward <strong>measuring the simulator itself</strong>. In one quarter, papers introduced fidelity scores, outcome calibration, multi-level simulator evaluation, and optimised adversarial users. They all point the same way: default LLM users are too easy. On the tooling side, <strong>τ-bench 2.0</strong> made localized voice personas a benchmark standard, and <strong>LangWatch Scenario 2.0</strong> shipped.</p>
+<h3 id="dated-items">Dated items</h3>
+<ul>
+<li>
+<p><strong>2026-12-02: Retell audio simulations and transcription tests</strong> (<a href="https://www.retellai.com/changelog/simulation-testing-suite-audio-asr-tests">changelog</a>). <em>(Missed by the baseline; added 2027-01-01.)</em> Simulated callers can now have different voices and accents plus background noise, and recorded audio can be checked against an expected transcript. <em>Why it matters:</em> platform-native voice persona testing is no longer text-first on Retell.</p>
+</li>
 <li>
 <p><strong>2026-09-08: Three-tier persona vector for controllable user simulation</strong> (<a href="https://arxiv.org/abs/2609.08592">arXiv 2609.08592</a>). A 23-dimension persona (demographic, behavioural, and emotional dimensions, plus query complexity) with rule-based trait correlations. Persona choice alone moved goal achievement by 15.8 pp across 64,698 conversations. <em>Why it matters:</em> a ready-made schema for structured CX persona populations; it shows that persona design changes measured agent quality.</p>
 </li>
@@ -100,13 +169,13 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p><strong>Oct 2026: Nemotron-Personas UK-Extended</strong> listed on NVIDIA NGC with a 2026-10-20 release date <em>(unverified)</em>. <em>Why it matters:</em> more locale-grounded identity layers for persona populations.</p>
 </li>
 </ul>
-<h2 id="context-just-before-the-window-aug-2026">Context: just before the window (Aug 2026)</h2>
+<h3 id="context-just-before-the-window-aug-2026">Context: just before the window (Aug 2026)</h3>
 <ul>
 <li><strong>2026-08-18: Vapi Simulations</strong> launched (<a href="https://vapi.ai/blog/vapi-simulations">blog</a>): personality × scenario, with chat and voice modes; replaces Test Suites.</li>
 <li><strong>2026-08-24: ADK live and voice agent evaluation</strong> with an audio user simulator (<a href="https://developers.googleblog.com/en/how-to-evaluate-live-voice-agents-in-adk/">blog</a>).</li>
 <li><strong>2026-06-25: Coval $28M Series A</strong> (<a href="https://thenextweb.com/news/coval-28m-series-a-voice-ai-testing">TNW</a>). <strong>2026-03-09: OpenAI to acquire promptfoo</strong> (<a href="https://openai.com/index/openai-to-acquire-promptfoo/">OpenAI</a>).</li>
 </ul>
-<h2 id="watch-next-month">Watch next month</h2>
+<h3 id="watch-next-month">Watch next month</h3>
 <p>NeurIPS UserSim accepted papers and code; τ-bench 2.x leaderboard and simulator changes; any Cekura, Hamming, or Bluejay funding or launches; LangWatch 2.x features; DeepEval voice-persona GA.</p></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

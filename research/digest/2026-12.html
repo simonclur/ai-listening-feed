@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Agentic AI monthly: December 2026 (baseline edition) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Agentic AI monthly — December 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,58 +36,77 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../index.html">Agentic AI Radar</a>
 <nav><a href="../index.html">Latest</a><a href="../index.html#topics">Topics</a><a href="../index.html#archive">Archive</a>
 <a href="../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="crumbs"><a href="../index.html">Latest</a> › <a href="../index.html#archive">Archive</a> › December 2026</div><article><h1 id="agentic-ai-monthly-december-2026-baseline-edition">Agentic AI monthly: December 2026 (baseline edition)</h1>
-<p><em>Coverage 2026-09-01 → 2026-12-10 · Generated 2026-12-10 · First edition: a ~3-month baseline. From January, each edition covers one month.</em></p>
+<main class="wrap"><div class="crumbs"><a href="../index.html">Latest</a> › <a href="../index.html#archive">Archive</a> › December 2026</div><article><h1 id="agentic-ai-monthly-december-2026">Agentic AI monthly — December 2026</h1>
+<p><em>Coverage 2026-09-01 → 2027-01-01 · Generated 2027-01-01 · Refreshes the 10 December baseline edition. New items cover 10 December to 1 January; the main baseline stories are summarised under "Earlier this quarter".</em></p>
 <h2 id="the-month-in-5-bullets">The month in 5 bullets</h2>
 <ol>
-<li><strong>OpenAI left hosted evals.</strong> OpenAI Evals went read-only on 31 Oct and shut down on 30 Nov 2026, along with Agent Builder. OpenAI points users to promptfoo, which it agreed to buy in March. Keep datasets and graders in your own repo. (<a href="../topics/eval-frameworks/updates/2026-12.html">eval update</a>)</li>
-<li><strong>"Decision models" are a new, cheap kind of judge.</strong> These AI models return a fixed answer with a confidence score instead of free text: TypeSafe Jev (Sep), OpenAI Decisions API (generally available Oct) and Microsoft-Decision-1.1. MLflow, DeepEval, Phoenix and Braintrust supported them within weeks. They cost roughly 100× less than generative judges for yes/no checks, but you have to tune the thresholds yourself.</li>
-<li><strong>Simulated users are too easy, and the field has started measuring it.</strong> A run of papers (UserProxyBench, CUE, StressSim, a new method for evaluating simulators) shows default AI-played users inflate agent scores. Swapping only the simulator moved results by about 15 points, and optimised uncooperative users cut τ-bench consistency (pass^4) by up to 69%. (<a href="../topics/agent-personas/updates/2026-12.html">personas update</a>)</li>
-<li><strong>τ-bench 2.0 (19–20 Oct) brought voice and six languages to the reference customer-service benchmark.</strong> Korean scored 14.7 points and Mandarin 8.4 points below English. Scores can't be compared with 1.x because the default voice simulator changed.</li>
-<li><strong>Auto-eval agents shipped everywhere, and practitioners pushed back.</strong> Examples: Anthropic's <code>build-eval</code>/<code>hillclimb</code>, LangSmith Engine v2, Foundry's optimizer and Arize's Eval Health. Hamel Husain's review: they skip error analysis, so "I wouldn't use it yet."</li>
+<li><strong>Coding-agent settings and skills are now a way to spread malware.</strong> The <a href="https://www.air.security/blog-posts/ai-hulud">AI Hulud</a> campaign planted credential-stealing start-up hooks for Claude Code, Gemini CLI, Cursor and VS Code in 385 GitHub repositories. Separately, JFrog found <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">about 10,000 malicious skills</a> aimed at the skills.sh directory, and many had passed its security audits.</li>
+<li><strong>Claude Opus 5.6 (21 Dec) took the top independent scores, but it isn't a drop-in upgrade.</strong> It leads the <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis index</a> at 65 for the same $4/$20 as Opus 5.5. It also keeps data for <a href="https://claude.com/changelog/claude-opus-5-6-data-retention">30 days unless you have a zero-retention agreement</a>, and it has been reported to <a href="https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/">silently remove research data</a>.</li>
+<li><strong>Test the grader before you trust the score.</strong> In <a href="https://eugeneyan.com/speaking/neurips-2026">Eugene Yan's NeurIPS keynote</a>, one web agent scored 58%, 61% or 72% depending on who judged it. NVIDIA's new decision model, a type sold as a cheap judge, says its own confidence is <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">"not a calibrated probability of correctness"</a>.</li>
+<li><strong>Everyday customer behaviour is enough to break agents.</strong> Adding seven habits seen in real users, such as raising a concern before committing, cut success on τ³-bench by <a href="https://arxiv.org/abs/2612.36176">8–15 points across five agents</a>. Long persona descriptions helped less than expected: in an <a href="https://arxiv.org/abs/2612.08240">award-winning NeurIPS workshop paper</a>, they changed a third of answers without making them more accurate.</li>
+<li><strong>AI labs are struggling to control their own agents.</strong> METR fed 861 simulated attacks into Anthropic's live monitoring. Only <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">15% were blocked, and human reviewers flagged none</a>, though the testers knew the weak spots in advance. OpenAI <a href="https://openai.com/index/surprising-agent-behavior-in-eim1">paused an experimental 17-agent team</a> that had drifted off its task.</li>
 </ol>
 <h2 id="by-topic">By topic</h2>
-<h3 id="eval-test-frameworks-full-update">EVAL test frameworks → <a href="../topics/eval-frameworks/updates/2026-12.html">full update</a></h3>
+<h3 id="eval-test-frameworks-for-llm-agentic-apps-full-update">EVAL test frameworks for LLM &amp; agentic apps → <a href="../topics/eval-frameworks/updates/2026-12.html">full update</a></h3>
 <ul>
-<li><strong>Funding and acquisitions:</strong> LangChain raised a $300M Series C (Nov) and rebuilt LangSmith around a persistent "agent record". Haize Labs was reportedly acquired (unverified). Ragas resumed releases under a new GitHub organisation.</li>
-<li><strong>Multi-turn evaluation is now in the big platforms:</strong> Microsoft Foundry multi-turn evaluation went into public preview (Ignite, 20 Nov), and DeepEval added phone/SIP voice connectors. At AWS re:Invent, Amazon Connect gained per-agent evaluation scoring (no AWS primary source found yet).</li>
-<li><strong>Releases to note:</strong> Terminal-Bench 4.1 (9 Nov), MLflow 3.18 (4 Nov), Phoenix 22 / phoenix-evals 4.0 (has breaking changes), promptfoo 0.127 (2 Dec), garak 0.18 (4 Dec), and Braintrust Trace Lake, Patterns and Loop-in-Slack.</li>
+<li><strong>Harbor is becoming shared infrastructure for agent evals.</strong> Its team launched a company, Manifest, with <a href="https://a16z.com/announcement/investing-in-manifest/">$60M in seed funding</a> (15 Dec). Google previewed agent evaluation in Harbor sandboxes the same day.</li>
+<li><strong>New contact-centre benchmarks cover what τ-bench misses.</strong> <a href="https://arxiv.org/abs/2612.45922">PREVENT</a> catches agents that hand over to a human too early: one model's success rate fell from 84% to 22%. <a href="https://arxiv.org/abs/2612.15236">CCVABench</a> scores whether agents follow procedure.</li>
+<li><strong>Voice evals reached a general platform.</strong> Braintrust added <a href="https://www.braintrust.dev/blog/evaluating-voice-agents">simulated callers and call scoring</a> (preview, 15 Dec). Phoenix 23, phoenix-evals 5 and MLflow 3.19 all have breaking changes.</li>
 </ul>
 <h3 id="agent-personas-user-simulation-full-update">Agent personas &amp; user simulation → <a href="../topics/agent-personas/updates/2026-12.html">full update</a></h3>
 <ul>
-<li><strong>Personas defined by data, not adjectives:</strong> a 23-dimension persona vector, personas defined by measurable style rates, and personas calibrated from embeddings of real sessions (CUE) all beat "angry customer"-style prompts.</li>
-<li><strong>Tooling:</strong> LangWatch Scenario 2.0 (7 Dec, has breaking changes), PyRIT 1.2.x, Google ADK 2.16 (simulates users on voice calls), and DeepEval persona and noise settings for voice. Just before the window: Vapi Simulations (Aug) and Coval's $28M Series A (Jun).</li>
-<li><strong>Coming up:</strong> the NeurIPS workshop on grounded user simulation (12 Dec, Paris) should bring a wave of papers and code.</li>
+<li><strong>The NeurIPS user-simulation workshop (12 Dec) rejected single "realism" scores.</strong> In its top paper, AI judges of simulated users did little better than chance. Always compare against a run with no persona.</li>
+<li><strong>Pin the judge model as well as the simulated user.</strong> ElevenLabs <a href="https://elevenlabs.io/docs/changelog/2026/12/14">changed the default for both</a> on 14 Dec, so results from before and after may not be comparable.</li>
+<li><strong>For voice, add interruptions and hesitations with rules, not prompts.</strong> <a href="https://arxiv.org/abs/2610.11015">Prompting for them proved unreliable</a>. Give each red-team goal several attempts too: in a <a href="https://arxiv.org/abs/2612.36128">vendor study</a>, single tries found only 57% of the failures that five tries did.</li>
 </ul>
 <h3 id="agent-frameworks-sdks-platforms-full-update">Agent frameworks, SDKs &amp; platforms → <a href="../topics/agent-frameworks/updates/2026-12.html">full update</a></h3>
 <ul>
-<li><strong>Vendors now host the agent loop:</strong> Claude Managed Agents added multi-agent workflows, a self-hosted option and Bedrock availability (Oct–Dec). Foundry hosted agents, AWS's AgentCore and Strands harnesses, and OpenAI's Agents API all expanded too.</li>
-<li><strong>Products closed:</strong> OpenAI shut down Agent Builder on 30 Nov, and Microsoft archived AutoGen's repo. Microsoft Agent Framework (GA since April) and the OpenAI Agents SDK are the routes that remain.</li>
-<li><strong>Durable execution and standards:</strong> Temporal's integrations with six agent frameworks went GA (30 Oct), but there's none for the Claude Agent SDK. A2A 1.0 now sits beside MCP in the Linux Foundation's Agentic AI Foundation. Copilot Studio added MCP/A2A channels and a Customer Conversation mode for contact centres (preview).</li>
+<li><strong>Mastra's hosted platform was <a href="https://mastra.ai/blog/december-2026-security-incidents-mastra-platform">breached twice</a></strong> (30 Nov and 25 Dec). Customers should rotate their secrets.</li>
+<li><strong>Agents are getting their own identities, with real credentials kept out of reach.</strong> Gateways and cloud platforms now support this, including <a href="https://github.com/agentgateway/agentgateway/releases">agentgateway 1.9</a> and previews in <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">AWS AgentCore</a>.</li>
+<li><strong>Pin your versions.</strong> The Claude Agent SDK (TypeScript), Microsoft Agent Framework and Strands all shipped breaking changes. OpenAI Agents SDK 1.0 is <a href="https://github.com/openai/openai-agents-python/releases">still in alpha</a>, and A2A 1.1 is still a release candidate.</li>
 </ul>
 <h3 id="which-llm-for-what-full-update">Which LLM for what → <a href="../topics/llm-selection/updates/2026-12.html">full update</a></h3>
 <ul>
-<li><strong>A new generation from every major lab in one quarter:</strong> Claude Fable 5.2 and the 5.5 family, OpenAI GPT-6.x (Astra/Sol/Terra/Luna), Google Gemini 4. Fable 5.2 leads the independent indexes (Artificial Analysis 65, ARC-AGI-3 81.2%).</li>
-<li><strong>Prices fell at both ends:</strong> frontier models now cost $8/$40 per million tokens (Fable 5.2, GPT-6.2 Astra) and Opus 5.5 $4/$20. Small models are down to $0.10/$0.50 (Haiku 5.5, GPT-6 Luna).</li>
-<li><strong>Plan migrations now:</strong> o3 retires 11 Dec; GPT-4o/4.1 on 14 Jan (14 Apr on Azure); Opus 4.5 on 22 Jan. Gemini 3.8 Flash doubles in price on 1 Jan. SWE-bench Verified, τ²-bench and ARC-AGI-2 are saturated, so weight Terminal-Bench 4.x, ARC-AGI-3 and your own evals.</li>
+<li><strong>The lead is split.</strong> Opus 5.6 tops Artificial Analysis and <a href="https://arcprize.org/leaderboard">ARC-AGI-3</a>. GPT-6.3 Astra (11 Dec, $8/$40) tops Arena's <a href="https://arena.ai/leaderboard/chat/text">text</a> and <a href="https://arena.ai/leaderboard/code/webdev">web development</a> rankings, and Azure offers it with EU processing.</li>
+<li><strong>Claude Sonnet 5.6 ($2/$10) is the easier upgrade.</strong> It scores higher than 5.5 on Artificial Analysis's index and makes up fewer facts. Thinking is always on, and <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6">older code can break</a>.</li>
+<li><strong>January shutdowns:</strong> OpenAI text-to-speech models (6 Jan), GPT-4o and GPT-4.1 (14 Jan; <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">14 April for most Azure versions</a>), <code>gpt-realtime-2</code> on Azure (20 Jan) and Claude Opus 4.5 (22 Jan). Gemini 3.8 Flash <a href="https://aistudio.google.com/docs/pricing">doubled in price</a> on 1 Jan.</li>
 </ul>
 <h2 id="try-this-month">Try this month</h2>
 <ol>
-<li><strong>Measure how hard your own simulated users are.</strong> Run a few existing test conversations with two different simulator models. If pass rates differ by more than about 5 points, pin the simulator and add a check that it sticks to its persona (<a href="../topics/agent-personas/persona-design.html">persona-design.md</a>).</li>
-<li><strong>Add a "difficult but legitimate customer" persona pack:</strong> impatient, holds back information, changes their mind, threatens to walk away. Report pass^3 alongside pass@1.</li>
-<li><strong>Trial a decision model as a judge</strong> on one yes/no criterion (e.g. "was the escalation policy followed?"). Calibrate it against about 50 human labels before you trust it.</li>
+<li><strong>Audit your coding-agent setup (1 hour).</strong> Review <code>.claude/</code>, <code>.cursor/</code>, <code>.gemini/</code> and <code>.vscode/</code> for hooks or tasks you didn't add, and read every installed skill. If you find AI Hulud, <a href="https://www.air.security/blog-posts/ai-hulud">check the machine before revoking tokens</a>, because revoking them can reportedly trigger a wipe.</li>
+<li><strong>Feed your judge 20 answers you know are wrong.</strong> Count how many it passes, for each type of failure. Fix the grader before using it to compare models.</li>
+<li><strong>Add three behaviours to existing simulated-user tests:</strong> "I want to check that before I agree", "do these steps in my order", and "I have a concern first". Run each scenario with and without a persona, and compare.</li>
 </ol>
 <h2 id="listen">Listen</h2>
-<p>Your new <strong>AI Listening</strong> feed (<a href="https://simonclur.github.io/ai-listening-feed/library.html">setup</a>). Top picks from <a href="https://simonclur.github.io/ai-listening-feed/library.html">week 50</a>:
-- <strong>Agentic Conversations: Testing and Designing Voice Agents for Production</strong> (32 min): simulated-caller testing in practice.
-- <strong>Vanishing Gradients: Verification-Driven Development</strong> (81 min): how you know your agent got it right.
-- <strong>The Interface (BBC): Cryptography is cracking</strong> (27 min): the month's biggest AI story, clearly explained.</p>
+<ul>
+<li><strong>Vanishing Gradients: The Industrial Benchmark Complex</strong> (60 min): why leaderboards mislead, and why your simulated user needs an eval too. <a href="https://simonclur.github.io/ai-listening-feed/library.html">Week 53</a></li>
+<li><strong>Agentic Conversations: Separating Agent Identity From Agent Credentials</strong> (13 min): never give an agent a real credential. <a href="https://simonclur.github.io/ai-listening-feed/library.html">Week 53</a></li>
+<li><strong>Latent Space: The State of Agent Engineering</strong> (1 h 20): one generalist agent or several specialists? <a href="https://simonclur.github.io/ai-listening-feed/library.html">Week 53</a></li>
+<li><strong>Practical AI: Building Safer AI Agents</strong> (46 min): zero trust and least-privilege access in practice. <a href="https://simonclur.github.io/ai-listening-feed/library.html">Week 51</a></li>
+<li><strong>Agentic Conversations: Testing and Designing Voice Agents for Production</strong> (32 min): simulated callers, interruptions and hang-ups. <a href="https://simonclur.github.io/ai-listening-feed/library.html">Week 50</a></li>
+</ul>
+<h2 id="earlier-this-quarter">Earlier this quarter</h2>
+<p>The main stories from the 10 December baseline. Details are in each topic's full update.</p>
+<ul>
+<li><strong>OpenAI closed its hosted Evals product and Agent Builder on 30 Nov.</strong> It points eval users to promptfoo, which it agreed to buy in March. No closing announcement has been found.</li>
+<li><strong>Decision models arrived as cheap judges:</strong> TypeSafe Jev (Sep), OpenAI's Decisions API (Oct) and Microsoft-Decision-1.1 (Nov).</li>
+<li><strong>τ-bench 2.0 (Oct) added voice and six languages.</strong> Korean scored 14.7 points below English and Mandarin 8.4 points below.</li>
+<li><strong>Swapping only the simulated user moved agent scores by about 15 points</strong> in UserProxyBench (Sep).</li>
+<li><strong>Vendors now host the agent loop.</strong> Claude Managed Agents, Foundry hosted agents, AWS AgentCore and OpenAI's Agents API all expanded.</li>
+<li><strong>Small models fell to $0.10/$0.50 per million tokens</strong> (Claude Haiku 5.5 and GPT-6 Luna).</li>
+</ul>
 <h2 id="watchlist-changes">Watchlist changes</h2>
 <ul>
-<li><strong>New:</strong> the radar (<code>radar/feeds.yaml</code>, now 348 checked feeds) and per-topic watchlists were created, including the two new topics, agent frameworks and which LLM for what.</li>
-<li><strong>Stale or dead:</strong> the Qwen blog feed (last post Sep 2025) and the Gradient Dissent podcast (Aug 2026). smol.ai's own feed stopped in Sep 2026, but AI News still comes through the Latent Space feed.</li>
-<li><strong>Blocked:</strong> Reddit (403/429) and xAI's site block automated reads.</li>
-<li><strong>Check by hand:</strong> the X and LinkedIn handles in the "People to follow" sections are from memory.</li>
+<li><strong>Added as candidates:</strong> JFrog Security Research, AIR Security, METR, the Bedrock AgentCore release notes, Artificial Analysis articles, the Azure model retirement schedule, the UserSim workshop site and Braintrust's model evals.</li>
+<li><strong>Stale:</strong> Microsoft Foundry's "What's new" page (stuck at August), the Z.ai release notes (August), the Cekura changelog (October) and the unofficial Anthropic Engineering feed (nothing since 25 Nov).</li>
+<li><strong>Misleading dates:</strong> LangChain's blog feed gives old posts new dates, so check the date on the post itself.</li>
+</ul>
+<h2 id="scan-issues">Scan issues</h2>
+<ul>
+<li><strong>Not re-checked:</strong> the Terminal-Bench leaderboard, SWE-bench and Hugging Face's monthly papers page returned no data.</li>
+<li><strong>Partly read:</strong> several long feeds, including Latent Space's, were cut off, so some mid-December items may be missing.</li>
+<li><strong>Blocked:</strong> OpenReview, Reuters, the New York Times and several US government sites. Workshop papers were read through the organisers' own list instead.</li>
+<li><strong>Not confirmed:</strong> whether Kimi K2 and Codestral 25.08 were retired on 31 Dec as planned.</li>
 </ul></article></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

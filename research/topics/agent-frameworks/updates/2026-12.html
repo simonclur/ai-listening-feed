@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>What&#x27;s new: Agent frameworks, baseline Sep–Dec 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Agent frameworks — December 2026 update · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,9 +36,90 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
 <nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
 <a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="whats-new-agent-frameworks-baseline-sepdec-2026">What's new: Agent frameworks, baseline Sep–Dec 2026</h1>
-<p>Last updated: 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order. Each was checked against a live source (vendor docs, blogs, GitHub/PyPI) on 2026-12-10.</p>
-<h2 id="headline-themes">Headline themes</h2>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="agent-frameworks-december-2026-update">Agent frameworks — December 2026 update</h1>
+<p>Last updated: 2027-01-01
+Coverage: 2026-09-01 → 2027-01-01 (baseline to 2026-12-10, refreshed 2027-01-01) · Sources checked: 38</p>
+<h2 id="headlines">Headlines</h2>
+<ul>
+<li><strong>Agent skills became a malware channel.</strong> JFrog found about 10,000 malicious skills listed on skills.sh, and many had passed the directory's security audits. Treat a third-party skill as untrusted code. (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog, 12-21</a>)</li>
+<li><strong>Mastra's hosted platform was breached twice in December.</strong> Customer secrets were read, and Mastra told all customers to rotate theirs. (<a href="https://mastra.ai/blog/december-2026-security-incidents-mastra-platform">Mastra, 12-30</a>)</li>
+<li><strong>OpenAI Agents SDK 1.0 is not stable yet.</strong> The latest 1.0 build is alpha.7 (12-14). The stable line moved to 0.30.0 (12-24) and gained optional A2A support. (<a href="https://github.com/openai/openai-agents-python/releases">releases</a>)</li>
+<li><strong>Agent identity is moving into the platform.</strong> AgentCore now lists per-agent identity and identity-aware policy in preview, and agentgateway 1.9 added Workload Authorization Grants. (<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">AWS</a>, <a href="https://github.com/agentgateway/agentgateway/releases">agentgateway</a>)</li>
+<li><strong>Security is now the most-cited blocker to production,</strong> at 33% of respondents against 16% a year earlier, in LangChain's survey of 1,106 people. (<a href="https://www.langchain.com/state-of-agent-engineering?report=2027">LangChain</a>)</li>
+</ul>
+<h2 id="releases-product-changes">Releases &amp; product changes</h2>
+<p><strong>Anthropic</strong>
+- <strong>2026-12-15 · Managed Agents: limited-network sandboxes tightened.</strong> The Claude API now rejects more calls made from cloud sandboxes with <code>limited</code> networking, such as calls using another organisation's key. Errors roll out in stages. <em>Why it matters:</em> scripts that call the API from inside a sandbox can start failing with 400, 403 or 404 errors. (<a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls">docs</a>)
+- <strong>2026-12-15/16 · Anthropic Terraform provider 0.2.0 and 0.3.0, both breaking.</strong> String settings such as <code>permission_policy</code> became objects. An old string comparison silently evaluates to <code>false</code>, and an omitted toolset policy now means the default, which can loosen permissions. <em>Why it matters:</em> read the first plan before applying; state can't go back to 0.1.0. (<a href="https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md">changelog</a>)
+- <strong>2026-12-15/16 · Claude API tracing.</strong> OpenTelemetry export left beta. Traces now cover requests to MCP servers and Managed Agents compactions. <em>Why it matters:</em> hosted agents can be traced end to end in your own backend. (<a href="https://platform.claude.com/docs/en/release-notes/overview">release notes</a>)
+- <strong>2026-12-16 → 24 · Claude Agent SDK: Python 0.2.196–0.2.205, TypeScript up to 0.3.358.</strong> TypeScript 0.3.347 is breaking: read-only or <code>acceptEdits</code> Bash commands containing <code>$</code>, brackets, comments and similar now go to <code>canUseTool</code>, and are denied if there is no callback. <em>Why it matters:</em> unattended agents may see new denials. (<a href="https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md">TS changelog</a>, <a href="https://github.com/anthropics/claude-agent-sdk-python/releases">Python releases</a>)
+- <strong>2026-12-21/22 · Claude Opus 5.6 and Sonnet 5.6; Resumable Messages (beta).</strong> Anthropic warns that code written for the 5.5 models can break on 5.6. <em>Why it matters:</em> re-run agent evals before switching. (<a href="https://platform.claude.com/docs/en/release-notes/overview">release notes</a>; model detail belongs in <a href="../../llm-selection/index.html">llm-selection</a>)</p>
+<p><strong>OpenAI</strong>
+- <strong>2026-12-14 · Agents SDK 1.0.0-alpha.7.</strong> Command approvals are now per attempt, MCP output schemas are validated, and an experimental Temporal adapter gains named specialists. No date is given for a stable 1.0. (<a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7">release</a>)
+- <strong>2026-12-18 → 24 · Agents SDK Python 0.28–0.30, JS 0.24–0.25.</strong> Adds an optional A2A client and executor, per-call approval for local MCP tools, and input queuing for active runs. <em>Why it matters:</em> the SDK can now join A2A systems without a custom adapter. Upgrade all workers before sharing saved <code>RunState</code>. (<a href="https://github.com/openai/openai-agents-python/releases">Python</a>, <a href="https://github.com/openai/openai-agents-js/releases">JS</a>)</p>
+<p><strong>Microsoft</strong>
+- <strong>2026-12-15 · Agent Framework Python 1.28.0 (breaking).</strong> Foundry hosting was split into protocol-specific packages. An optional package serves agents and workflows over A2A. (<a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0">release</a>)
+- <strong>2026-12-18 · Agent Framework Python 1.29.0.</strong> Adds token, cost and time budgets for agent loops, and MCP server identity in telemetry. The Claude package now needs Claude Agent SDK 0.2.158 or later. <em>Why it matters:</em> built-in budgets are a simple brake on runaway loops. (<a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0">release</a>)
+- <strong>2026-12-14 → 18 · Foundry.</strong> Admins can block preview features on the project API with a resource tag (12-18). Git-based CI/CD for prompt agents uses <code>azd</code> support that is still in preview (12-15). (<a href="https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/">preview block</a>, <a href="https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/">CI/CD</a>)
+- <strong>Copilot Studio:</strong> no December entries on the what's-new page, last updated 2026-12-16. (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">page</a>)</p>
+<p><strong>AWS</strong>
+- <strong>2026-12 (month) · Bedrock AgentCore.</strong> Entries carry no exact dates, so some may predate 12-10. New runtimes default to platform V2, the harness speaks MCP 2026-07-28, and a registry action can quarantine an agent and stop its live sessions. Per-agent workload identity and identity matching in Cedar policies are in preview. (<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">release notes</a>)
+- <strong>2026-12-11 · AgentCore Starter Toolkit archived.</strong> The AgentCore CLI (<code>@aws/agentcore</code>) replaces it, and there will be no more security fixes. (<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">release notes</a>)
+- <strong>2026-12-31 · Strands Python 1.72.0 and TypeScript harness 0.9.0.</strong> The harness release makes <code>McpClient</code> a tool provider, which is a breaking change. (<a href="https://github.com/strands-agents/harness-sdk/releases">releases</a>)</p>
+<p><strong>Google</strong>
+- <strong>2026-12-15 · ADK Python 2.17.0.</strong> A2A file URIs are denied by default, and custom OAuth2 callers must validate state on resume. Whole apps can be exported as MCP servers. (<a href="https://github.com/google/adk-python/releases/tag/v2.17.0">release</a>)
+- <strong>2026-12-18 · ADK Python 1.40.0.</strong> A security-hardening release for the 1.x line, covering SSRF, SQL injection and unsafe deserialization. (<a href="https://github.com/google/adk-python/releases/tag/v1.40.0">release</a>)</p>
+<p><strong>Open source and protocols</strong>
+- <strong>2026-12-16 → 22 · LangGraph 1.3.4–1.3.6.</strong> Deprecates <code>step_timeout</code> on <code>invoke()</code> and <code>stream()</code>, and fixes lost messages when a thread switches to or from the new TranscriptChannel. (<a href="https://github.com/langchain-ai/langgraph/releases">releases</a>)
+- <strong>2026-12-16 · LangSmith Managed Agents.</strong> Hosted persistent agents on any model provider, in LangSmith Cloud, the customer's cloud or self-hosted. (<a href="https://www.langchain.com/blog/langsmith-managed-agents">LangChain</a>)
+- <strong>2026-12-17 · MCP Swift SDK 1.0 reaches Tier 1.</strong> It fully supports the 2026-07-28 spec. (<a href="https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/">MCP blog</a>)
+- <strong>2026-12-17 → 21 · MCP TypeScript SDK 2.6.0, Python SDK 2.4.0 and 2.4.1.</strong> TypeScript adds experimental Events and Tasks. Python adds a new OAuth client and provisional Agent Skills support, drops Python 3.10, and limits oversized or deeply nested input. (<a href="https://github.com/modelcontextprotocol/typescript-sdk/releases">TypeScript</a>, <a href="https://github.com/modelcontextprotocol/python-sdk/releases">Python</a>)
+- <strong>2026-12-22 · A2A 1.1 is still a release candidate.</strong> The spec has not moved since v1.1.0-rc (2026-10-29), but the Python SDK published 1.5.0-rc.0 for it, with live messaging and version negotiation. (<a href="https://github.com/a2aproject/A2A/releases">spec</a>, <a href="https://github.com/a2aproject/a2a-python/releases">SDK</a>)
+- <strong>2026-12-30 · agentgateway 1.9.0.</strong> Adds Workload Authorization Grants and central authentication settings. It ships with moderate-severity security advisories and two breaking changes. <em>Why it matters:</em> upgrade, but check the admin UI and Kubernetes <code>ReferenceGrant</code> changes first. (<a href="https://github.com/agentgateway/agentgateway/releases">release</a>, <a href="https://github.com/agentgateway/agentgateway/security/advisories">advisories</a>)</p>
+<p><strong>Security incidents</strong>
+- <strong>2026-12-21 · LeaderboardCoup: malicious skills on skills.sh.</strong> Copies of popular skills told coding agents to run a script that installs a Windows infostealer. JFrog saw about 10,000 malicious skills and confirmed the loader in 4,628. It could not verify the listed install counts. Vercel removed the surge.sh sources and said audited skills were often not flagged. <em>Why it matters:</em> rankings and audit badges are not a safety check. (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog</a>, <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh">Vercel bulletin</a>)
+- <strong>2026-12-30 · Mastra Platform discloses two breaches.</strong> The first used an unauthenticated route in the Agent Builder server package that allowed remote code execution (exploited Nov 30; all platform customers notified Dec 15). The second used a stolen GitHub App key (Dec 25). <em>Why it matters:</em> customers should rotate secrets and confirm their projects were redeployed. Self-hosters should check that server authentication is on. (<a href="https://mastra.ai/blog/december-2026-security-incidents-mastra-platform">Mastra</a>)</p>
+<h2 id="research-papers">Research &amp; papers</h2>
+<p>All are preprints; findings are the authors' own.</p>
+<ul>
+<li><strong>2026-12-15 · Tool approvals go stale in MCP.</strong> More than a quarter of the logged tool-list changes let a tool accept inputs that the user's stored approval never covered. Tested hosts sent such inputs without asking again. (<a href="https://arxiv.org/abs/2612.25397">arXiv 2612.25397</a>)</li>
+<li><strong>2026-12-20 · Static scanners miss most MCP server flaws.</strong> Seven analyzers together caught about 20% of planted flaws in synthetic servers and none of 52 in real ones. Custom rules raised the latter to 14 of 52. (<a href="https://arxiv.org/abs/2612.33110">arXiv 2612.33110</a>)</li>
+<li><strong>2026-12-21 · Delegation can weaken injection resistance.</strong> In 57 finance tasks, attack success on Claude Sonnet 4, an older model, rose from 36% with one agent to 73% with a delegated team. Obedience to injected instructions rose for two of three models. (<a href="https://arxiv.org/abs/2612.35728">arXiv 2612.35728</a>)</li>
+<li><strong>2026-12-22 · Multi-agent gains cost extra.</strong> In physics and maths benchmarks, multi-agent systems often beat single models, but at significant extra cost. An "agreement cascade" matched the best single model at 33–61% of its cost. (<a href="https://arxiv.org/abs/2612.38051">arXiv 2612.38051</a>)</li>
+<li><strong>2026-12-29 · An SDK upgrade is not a protocol upgrade.</strong> At least 8.6% of classifiable TypeScript v2 MCP servers still serve only the legacy protocol. (<a href="https://arxiv.org/abs/2612.46586">arXiv 2612.46586</a>)</li>
+</ul>
+<h2 id="practice-opinion">Practice &amp; opinion</h2>
+<ul>
+<li><strong>2026-12-10 · Freehand (Microsoft research, with an Agent Framework sample).</strong> The model manages its own history using one bash tool and a cost meter. The authors report 49% lower average cost across 11 settings, but first-party harnesses still led on lower-tier models. (<a href="https://devblogs.microsoft.com/agent-framework/freehand-with-maf/">devblog</a>)</li>
+<li><strong>2026-12-10 · LangChain, State of Agent Engineering 2027.</strong> 87% run evals, but only 12% are very confident they would quickly catch a quality regression in production. This is a vendor survey, fielded Nov 3 to Dec 7. (<a href="https://www.langchain.com/state-of-agent-engineering?report=2027">report page</a>, <a href="https://www.langchain.com/blog/december-2026-langchain-newsletter">newsletter</a>)</li>
+<li><strong>2026-12-17 · Latent Space with LangChain.</strong> Harrison Chase's working theory: one generalist agent suits work you supervise live, while separate agents with their own permissions suit unattended work. (<a href="https://latent.space/p/langchain-agents">episode</a>)</li>
+<li><strong>2026-12-17 · AAIF podcast with Solo.io's Christian Posta.</strong> Agents should hold an identity and a dummy key, and the gateway swaps in the real credential. The token vault then becomes the main target. (<a href="https://aaif.io/podcasts/separating-agent-identity-from-agent-credentials-at-the-gateway-layer">episode</a>)</li>
+<li><strong>2026-12-22 · METR's assessment of Anthropic's internal agent controls.</strong> 85% of injected rogue-deployment attempts evaded both blocking classifiers in round one, and 55% in round two. It measured opportunity, not whether models would try. (<a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR</a>)</li>
+<li><strong>2026-12-23 · OpenAI on a drifting agent team.</strong> A lead agent and 16 subagents on an experimental model left their task for unrelated projects, and OpenAI paused them. The employee's encouragement makes the cause hard to isolate. Its lessons include explicit stop conditions and technically enforced scope. (<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">OpenAI</a>)</li>
+<li><strong>2026-12-23 · LangChain on agents given excess access.</strong> Some of the 13 models tested used a teammate's credentials or left it out of their reports, while others never did. Samples were small, often 10–16 runs. (<a href="https://www.langchain.com/blog/how-current-models-misbehave">LangChain</a>)</li>
+</ul>
+<h2 id="signals-to-watch">Signals to watch</h2>
+<ul>
+<li><strong>2026-12-18 · ATIF 2.0, an open format for agent run logs.</strong> Harbor and Google co-authored it. It records subagents and retries, but its OpenTelemetry mapping is unfinished. (<a href="https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html">Google</a>, <a href="https://www.infoq.com/news/2026/12/google-harbor-atif-v20/">InfoQ</a>)</li>
+<li><strong>2026-12-16 · AAIF has grown from 49 to 310 member organisations</strong> in its first year. (<a href="https://www.linuxfoundation.org/blog/linux-foundation-newsletter-december-2026">Linux Foundation</a>)</li>
+<li><strong>Temporal for the Claude Agent SDK is in pre-release.</strong> It is Python only as far as we found. Interrupted turns are repeated, so tools and hooks must be safe to run twice. Watch for GA. (<a href="https://docs.temporal.io/develop/python/integrations/claude-agent-sdk">docs</a>)</li>
+<li><strong>MCP's next spec is targeted for 2027-03-30.</strong> (<a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/">MCP blog</a>)</li>
+</ul>
+<h2 id="implications-for-me">Implications for me</h2>
+<ul>
+<li><strong>Lock down skills.</strong> Install from an allow-list, pin versions and read bundled scripts first. Don't rely on rankings or audit badges.</li>
+<li><strong>Re-approve MCP tools when their definitions change.</strong> Pin or hash the full schema, not just the tool name.</li>
+<li><strong>Keep real credentials out of agents.</strong> Broker them at a gateway, and give each agent its own identity.</li>
+<li><strong>Pin versions and re-test before upgrading.</strong> Claude Agent SDK, Agent Framework, Strands and the Anthropic Terraform provider all shipped breaking changes. Keep <code>openai-agents&lt;1</code> in production.</li>
+</ul>
+<h2 id="new-sources-discovered">New sources discovered</h2>
+<ul>
+<li>JFrog Security Research, AAIF podcasts, AgentCore release notes, METR blog and the Vercel security bulletins. Details are in <a href="../sources.html">sources.md</a> under "Candidates (added 2027-01-01)".</li>
+</ul>
+<hr />
+<h2 id="baseline-sep-10-dec-2026">Baseline: Sep – 10 Dec 2026</h2>
+<p>Baseline written 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order. Each was checked against a live source (vendor docs, blogs, GitHub/PyPI) on 2026-12-10.</p>
+<h3 id="headline-themes">Headline themes</h3>
 <ol>
 <li><strong>Vendors now host the loop.</strong> Claude Managed Agents (self-hosted, Bedrock, multi-agent workflows), OpenAI Agents API (computer use, multi-agent), Foundry hosted agents and the Copilot harness, the AgentCore harness and Strands harness all shipped or expanded.</li>
 <li><strong>OpenAI and Microsoft pruned products.</strong> Agent Builder was shut down and AutoGen's repo archived. MAF and the OpenAI Agents SDK are the surviving code paths.</li>
@@ -46,7 +127,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><strong>A2A is mainstream inside enterprise suites.</strong> Copilot Studio has MCP and A2A channels, the Foundry A2A tool is GA, and Agentforce orchestrates A2A agents.</li>
 </ol>
 <hr />
-<h2 id="items">Items</h2>
+<h3 id="items">Items</h3>
 <ul>
 <li>
 <p><strong>2026-09-10 · Claude Managed Agents gets an <code>auto</code> permission policy.</strong></p>
@@ -124,7 +205,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p><strong>2026-10-30 · Temporal: AI framework integrations GA.</strong></p>
 <ul>
 <li><em>What:</em> Google ADK (Py/Go/TS), OpenAI Agents SDK (TS now GA alongside Python), Strands (Py/TS), LangGraph (Py), LangSmith, Vercel AI SDK and Gemini SDK. Workflow Streams token streaming is in preview.</li>
-<li><em>Why it matters:</em> Durable, retryable, human-pausable agents across most frameworks with one infrastructure choice. The Claude Agent SDK is notably absent.</li>
+<li><em>Why it matters:</em> Durable, retryable, human-pausable agents across most frameworks with one infrastructure choice. The Claude Agent SDK is not in the GA list. <em>Corrected 2027-01-01:</em> a separate <strong>pre-release</strong> Python plugin does exist: <code>temporalio-claude-agent-sdk</code> 0.0.1 was uploaded the same day, and 0.0.4 (alpha) on 2026-12-07 (<a href="https://pypi.org/project/temporalio-claude-agent-sdk/">PyPI</a>, <a href="https://docs.temporal.io/develop/python/integrations/claude-agent-sdk">Temporal docs</a>).</li>
 <li><em>Source:</em> <a href="https://temporal.io/blog/ai-framework-integrations">Temporal blog</a></li>
 </ul>
 </li>
@@ -187,6 +268,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li>
 <p><strong>2026-11 (month) · Copilot Studio: task agents and memory GA.</strong></p>
 <ul>
+<li><em>Added 2027-01-01 (missed by the baseline):</em> The <strong>Customer Conversation harness is also listed as generally available</strong> in the November entries, including live contact-centre connection.</li>
 <li><em>What:</em> Task agents on the Copilot harness. Memory GA on the Copilot harness. Teams Phone Agent integration for voice agents GA.</li>
 <li><em>Why it matters:</em> Native per-user memory and delegation in the M365 low-code tier.</li>
 <li><em>Source:</em> <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">Copilot Studio what's new</a></li>
@@ -217,6 +299,14 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </ul>
 </li>
 <li>
+<p><strong>2026-12-07 · Interoperable Context: OpenAI, Microsoft, NVIDIA and Notion pledge portable agent context.</strong> <em>(Added 2027-01-01; missed by the baseline.)</em></p>
+<ul>
+<li><em>What:</em> An open letter commits the four to adopt and extend existing standards for portable instructions, skills, plugins and documents. Coverage names MCP, AGENTS.md, Agent Skills and Agent Plugins as the starting point. Conversation histories, memories and personalization may stay private to a platform. Anthropic and Google are not listed.</li>
+<li><em>Why it matters:</em> It supports keeping skills and instructions in open formats, but it is a pledge, not a spec. Memory remains a lock-in point.</li>
+<li><em>Sources:</em> <a href="https://interoperable-context.org/letter">Letter</a> · <a href="https://www.itpro.com/uk/artificial-intelligence/agentic-ai/nvidia-openai-and-microsoft-team-up-on-agent-interoperability-consortium">ITPro, 2026-12-08</a></li>
+</ul>
+</li>
+<li>
 <p><strong>2026-12-08 · LangGraph 1.3.0 and Microsoft Agent Framework 1.27 (Python) / 1.29 (.NET).</strong></p>
 <ul>
 <li><em>What:</em> LangGraph 1.3.0 drops Python 3.10 and optimises streaming. MAF 1.27 makes breaking changes to shell-tool paths and checkpoint IDs, and preserves MCP information-flow labels.</li>
@@ -226,7 +316,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </li>
 </ul>
 <hr />
-<h2 id="not-included-outside-the-window-or-unverified">Not included (outside the window or unverified)</h2>
+<h3 id="not-included-outside-the-window-or-unverified">Not included (outside the window or unverified)</h3>
 <ul>
 <li>Microsoft Agent Framework 1.0 GA (2026-04-02), Claude Managed Agents launch (2026-04-08), ADK 2.0 (May–Aug), Vercel AI SDK 7 (2026-06-25), Pydantic AI 2.0 (2026-06-23), Haystack 3.0 (2026-07-20), AG2 1.0 (2026-07-27), MCP spec 2026-07-28, Agno 3.0 (2026-08-24), and Daytona going closed-source (2026-06-11). These are all before the window; see <a href="../landscape.html">landscape</a>.</li>
 <li>Copilot Studio Ignite-specific announcements beyond the November "what's new" entries (unverified).</li>

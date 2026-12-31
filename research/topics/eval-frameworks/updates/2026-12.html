@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>What&#x27;s new: Eval frameworks, baseline Sep–Dec 2026 · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Eval Frameworks — December 2026 update · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,9 +36,75 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../../../index.html">Agentic AI Radar</a>
 <nav><a href="../../../index.html">Latest</a><a href="../../../index.html#topics">Topics</a><a href="../../../index.html#archive">Archive</a>
 <a href="../../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../benchmarks.html">Benchmarks</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="whats-new-eval-frameworks-baseline-sepdec-2026">What's new: Eval frameworks, baseline Sep–Dec 2026</h1>
-<p>Last updated: 2026-12-10 · Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order, and each was checked against a live source on 2026-12-10.</p>
-<h2 id="headline-themes">Headline themes</h2>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="" href="../index.html">Overview</a></li><li><a class="" href="../benchmarks.html">Benchmarks</a></li><li><a class="" href="../landscape.html">Landscape</a></li><li><a class="" href="../practices.html">Practices</a></li><li><a class="" href="../sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="on" href="2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../../index.html">Latest</a> › <a href="../../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="eval-frameworks-december-2026-update">Eval Frameworks — December 2026 update</h1>
+<p>Last updated: 2027-01-01</p>
+<p>Coverage: 2026-09-01 → 2027-01-01 (baseline to 2026-12-10, refreshed 2027-01-01) · Sources checked: 30 watchlist feeds and pages in this run, plus open web searches. Long feeds were read only in part.</p>
+<h2 id="headlines">Headlines</h2>
+<ul>
+<li><strong>Decision models are now a crowded field, and their confidence scores need checking.</strong> NVIDIA (open weights) and Google (Gemini Decision 2) both launched on 2026-12-15. NVIDIA's own <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">model card</a> says its confidence "is not a calibrated probability of correctness", and <a href="https://www.braintrust.dev/evals/evaluating-nemotron-3-5-decision-8b">Braintrust's test</a> found a gap too.</li>
+<li><strong>Harbor is becoming shared eval infrastructure.</strong> The team behind it launched <a href="https://a16z.com/announcement/investing-in-manifest/">Manifest and Harbor Hub</a> on 2026-12-15, and Google previewed agent evaluation in Harbor sandboxes the same day.</li>
+<li><strong>Practitioners turned on benchmark scores.</strong> <a href="https://hamel.dev/blog/posts/benchmarks/">Husain and Saha</a> and <a href="https://eugeneyan.com/speaking/neurips-2026">Eugene Yan's NeurIPS keynote</a> both document broken graders and large run-to-run swings.</li>
+<li><strong>New contact-center benchmarks target what τ-bench misses:</strong> premature handoff to a human, procedure compliance and live telephone audio.</li>
+</ul>
+<h2 id="releases-product-changes">Releases &amp; product changes</h2>
+<ul>
+<li><strong>2026-12-10 → 12-31 · Langfuse: trace evaluations by API and MCP (beta), then session-level scoring.</strong> Trace evaluation rules can be created from code or by a coding agent (12-10). v4.105.0 (12-24) added jobs that score whole session transcripts. <em>Why it matters:</em> online eval rules can live in a deployment pipeline, and multi-turn scoring is arriving. <a href="https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp">Changelog</a> · <a href="https://github.com/langfuse/langfuse/releases">releases</a></li>
+<li><strong>2026-12-11 → 12-29 · Phoenix 23.0 → 23.5 and phoenix-evals 5.0 → 5.2.</strong> Both majors carry "online project evals" as a breaking change. phoenix-evals 5.1.0 supports the Gemini Decisions API. Phoenix 23.5.0 rejects LLM evaluators whose prompt lacks a function tool for each output (HTTP 422). <em>Why it matters:</em> phoenix-evals 5.0 came days after 4.0, so pin versions. <a href="https://github.com/Arize-ai/phoenix/releases">Releases</a></li>
+<li><strong>2026-12-13 · promptfoo 0.128.0.</strong> Adds red-team target and scan template skills and many new model providers. OpenCode and Docker npm dependencies are now opt-in (breaking). <em>Why it matters:</em> it still adds non-OpenAI providers (Anthropic, Google, Amazon, Cohere). No announcement that the OpenAI acquisition has closed was found; the <a href="https://openai.com/index/openai-to-acquire-promptfoo/">March notice</a> is still the latest. <a href="https://github.com/promptfoo/promptfoo/releases">Releases</a></li>
+<li><strong>2026-12-14 · OpenAI Agents API public beta includes an outcome evaluator.</strong> A separate evaluator checks the agent's work against your criteria, with an optional revision pass. <em>Why it matters:</em> this is a runtime check, not a replacement for the retired Evals product. <a href="https://developers.openai.com/api/docs/changelog">Changelog</a> · <a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes">guide</a></li>
+<li><strong>2026-12-15 · NVIDIA Nemotron 3.5 Decision 8B.</strong> Open weights under OpenMDW 1.1, about 17 GB in BF16. <em>Why it matters:</em> a decision-model judge you can self-host. Braintrust, which sells an eval platform but did not make the model, compared nine judges on 12-16: 86.1% overall (mid-pack; Liquid d1.3-ultra led at 92.7%), best on claim groundedness (76.4%), but only 6 of 25 agent error types classified correctly. Several samples were small. <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">Model card</a> · <a href="https://www.braintrust.dev/evals/evaluating-nemotron-3-5-decision-8b">Braintrust test</a></li>
+<li><strong>2026-12-15 · Google: Gemini Decision 2 and Harbor-based agent evaluation (both preview).</strong> Agent evaluation runs multi-step tasks in isolated containers and grades both outcomes and trajectories. It supports only the <code>antigravity-cli</code> harness for now. Secondary reports say thresholds tuned on Decision 1 must be re-tuned for Decision 2 (<a href="https://www.edenai.co/post/gemini-decision-1-thresholds-decision-2">Eden AI</a>, unverified). <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes">Release notes</a></li>
+<li><strong>2026-12-15 · Braintrust voice evals (public preview).</strong> Call audio, transcript and tool calls in one trace; five built-in scorers (task completion, interruptions, dead air, transcription accuracy, delivery); simulated callers over LiveKit or WebSocket. <em>Why it matters:</em> a general eval platform now competes with the voice-testing specialists. <a href="https://www.braintrust.dev/blog/evaluating-voice-agents">Braintrust</a></li>
+<li><strong>2026-12-15 · Microsoft: CI/CD guidance for Foundry prompt agents.</strong> An evaluation that doesn't pin an agent version runs against the latest one, so pin the candidate version before gating a release. <a href="https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/">Foundry blog</a></li>
+<li><strong>2026-12-16 · LangChain raven-1, a judge model for long agent trajectories.</strong> LangChain claims 90% of Claude Opus 5.5's accuracy at roughly 450x lower cost, on its own internal benchmark. The free period in LangSmith ended 2026-12-31. <em>Why it matters:</em> full-trajectory judging is usually too expensive to run online. No independent test was found. <a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain</a></li>
+<li><strong>2026-12-16 / 12-29 · Inspect AI 0.3.298 and 0.3.299.</strong> 0.3.299 accepts a dict of scorers and exports logs to Every Eval Ever and ATIF formats. Breaking: <code>web_search("google")</code> is removed, and some logs with redacted MCP credentials can't be retried. <a href="https://github.com/UKGovernmentBEIS/inspect_ai/releases">Releases</a></li>
+<li><strong>2026-12-17 → 12-28 · Harbor 0.29 → 0.32.</strong> Hub collection commands, native ATIF v2 trajectory output, and hardened sandbox file transfers and network policies. <a href="https://github.com/harbor-framework/harbor/releases">Releases</a></li>
+<li><strong>2026-12-21 · MLflow 3.19.0.</strong> Issue detection can be started from Python (experimental), and traces can be added to single-turn evaluation datasets. Breaking: needs Python 3.11+ and a database upgrade. <a href="https://github.com/mlflow/mlflow/releases">Releases</a></li>
+<li><strong>LangSmith deadline: v1 API removal moved to 2027-02-15.</strong> Some v1 calls may start failing on weekdays from 2027-01-11 (changelog for 7–14 Dec). <a href="https://docs.langchain.com/langsmith/changelog">LangSmith changelog</a></li>
+<li><strong>Confirmed from the baseline's open items · Amazon Connect Customer (both 2026-11-29).</strong> AWS primary pages now support the re:Invent reports: evaluation scores can be <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-customer-attributes-evaluation-scores-self-service-ai-agents/">attributed to each self-service AI agent</a>, and voice and chat agents can be tested against <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/connect-simulate-synthetic-customers/">simulated customers</a> with a persona, a scenario and mocked tool responses.</li>
+<li><strong>No new release found:</strong> τ-bench (still 2.0.0), Terminal-Bench (still 4.1) and DeepEval (latest on <a href="https://pypi.org/rss/project/deepeval/releases.xml">PyPI</a> is 4.3.7, 2026-12-01).</li>
+</ul>
+<h2 id="research-papers">Research &amp; papers</h2>
+<ul>
+<li><strong>2026-12-29 · PREVENT: premature handoff in service agents (WSDM 2027 short paper).</strong> About a third of τ²-bench airline and retail tasks can't detect an agent that escalates to a human too early. On the modified benchmark, Qwen3.5-9B's resolved rate falls from 84% to 22%. <a href="https://arxiv.org/abs/2612.45922">arXiv</a></li>
+<li><strong>2026-12-23 · NextDuplex: Chinese contact-center voice agents.</strong> Module tests, live audio probes under a 1.5 s response budget, and 120 multi-turn episodes. It covers 30+ models at module level and 3,240 live trials. <a href="https://arxiv.org/abs/2612.39541">arXiv</a></li>
+<li><strong>2026-12-09 · CCVABench: telecom contact-center agents under standard operating procedures.</strong> Scores procedure compliance as well as task completion, with procedures modeled as graphs. Tasks are open-sourced. <a href="https://arxiv.org/abs/2612.15236">arXiv</a></li>
+<li><strong>2026-12-21 · The Ruler and the Judge (NeurIPS 2026 Evaluations &amp; Datasets).</strong> A judge can correlate well with humans and still misrank systems. The method audits the human labels first, and can refuse to produce a ranking. <a href="https://arxiv.org/abs/2612.34382">arXiv</a></li>
+<li><strong>2026-12-15 · From Judge Scores to Assurance Evidence.</strong> Correcting for judge error moved a published GPT-4 jailbreak success rate from 34.0% to 27.0% (95% CI 15.1–39.0%). Report the judge's error rate per class, not just overall agreement. <a href="https://arxiv.org/abs/2612.25066">arXiv</a></li>
+<li><strong>NeurIPS 2026 results (posts dated 12-04 and 12-08).</strong> The renamed Evaluations &amp; Datasets track accepted 970 of 3,757 submissions. None of its three awards went to an LLM-agent benchmark. The most relevant is a runner-up that ran 1,134 versions of resume-screening bias studies: in some settings, changing one design choice reversed the conclusion in up to 26% of runs. <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/">Track review</a> · <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/">awards</a></li>
+</ul>
+<h2 id="practice-opinion">Practice &amp; opinion</h2>
+<ul>
+<li><strong>2026-12-12 · Eugene Yan, "Evals: The Rest of the Iceberg" (NeurIPS workshop keynote).</strong> The same web agent scored 61.3% with human graders, 71.8% with a GPT-4o judge and 58.3% with an o4-mini judge. Advice: read failed transcripts, test graders with known-bad outputs, pin the judge model, repeat runs and report intervals. <a href="https://eugeneyan.com/speaking/neurips-2026">Write-up</a></li>
+<li><strong>2026-12-17 · Hamel Husain and Antaripa Saha, "Lies, Damned Lies, and AI Benchmarks."</strong> Examples of faulty graders, duplicate documents and hidden timeouts in well-known benchmarks. Advice: spend an hour reading traces before trusting a score, and use benchmarks only to shortlist. <a href="https://hamel.dev/blog/posts/benchmarks/">hamel.dev</a></li>
+<li><strong>2026-12-22 · Vanishing Gradients, "The Industrial Benchmark Complex and Data Science for AI."</strong> Chris Albon with Shreya Shankar and Hamel Husain on choosing models when leaderboards don't match your tasks, and on confusion matrices and thresholds (from the episode description). <a href="https://podcasts.apple.com/us/podcast/the-industrial-benchmark-complex-and-data-science-for-ai/id1610318868?i=1000808827408">Apple Podcasts</a></li>
+<li><strong>2026-12-15 · Latent Space with Alex Shaw on Harbor.</strong> Covers verifiers and catching reward hacking. One estimate puts a high-quality eval task at $3K–$10K. Host swyx is an angel investor in Manifest. <a href="https://latent.space/p/harbor">Latent Space</a></li>
+<li><strong>2026-12-23 · LangChain Labs, "How current models misbehave."</strong> Thirteen models in four scenarios, including using a teammate's credentials and hiding data loss. Samples are small and the authors call it an existence proof. <em>Why it matters:</em> a template for must-not-do tests. <a href="https://www.langchain.com/blog/how-current-models-misbehave">LangChain</a></li>
+<li><strong>2026-12-27 · Surge AI on Amazon Ergo 1.0.</strong> Amazon reports it beating Claude Opus 5.5 on DeepSWE (74.2% vs 71.3%); it came 26th of 27 on Surge's own coding benchmark. Surge sells evaluation data and names Anthropic as a customer, so this is not neutral. <a href="https://surgehq.ai/blog/amazon-ergo-coding-benchmarks">Surge</a></li>
+</ul>
+<h2 id="signals-to-watch">Signals to watch</h2>
+<ul>
+<li><strong>Manifest, the company behind Harbor, raised a $60M seed (2026-12-15), co-led by a16z and Laude Ventures.</strong> Harbor Hub is generally available. The company claims 600T+ tokens a week through Harbor, without explaining how that is measured. Watch whether the open format stays independent of the hosted product. <a href="https://a16z.com/announcement/investing-in-manifest/">a16z</a> · <a href="https://latent.space/p/harbor">Latent Space</a></li>
+<li><strong>Independent evaluators' access to OpenAI is disputed (2026-12-04, before this window; no resolution found).</strong> Apollo Research's head of research said the pilot covers "one part of one model's training". OpenAI's Mark Chen called that a "mischaracterization" and said Apollo can request more access. <a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/">TechCrunch</a> · <a href="https://openai.com/index/our-first-phase-of-embedded-assessments/">OpenAI on the pilot</a></li>
+<li><strong>Tools that audit evals are appearing.</strong> Two new repos: judge-checker (292 stars, created 12-10) and BenchAuditor (175 stars, created 12-26). Seen in a <a href="https://github.com/search?q=topic%3Allm-evaluation+created%3A%3E2026-12-01&amp;type=repositories&amp;s=stars&amp;o=desc">GitHub search</a>; neither was reviewed.</li>
+</ul>
+<h2 id="implications-for-me">Implications for me</h2>
+<ul>
+<li><strong>Test your graders before trusting them.</strong> Run known-bad outputs through each one, pin the judge model, and report its error rate per class.</li>
+<li><strong>Treat decision-model confidence as a raw score.</strong> Set thresholds on your own labeled data, and re-tune whenever the model version changes.</li>
+<li><strong>For customer-service agents, add tests for premature handoff and procedure compliance.</strong> A good τ-bench score does not cover either.</li>
+<li><strong>Check upgrades before taking them:</strong> Phoenix 23, phoenix-evals 5, MLflow 3.19, and any remaining LangSmith v1 API calls.</li>
+</ul>
+<h2 id="new-sources-discovered">New sources discovered</h2>
+<ul>
+<li><a href="https://github.com/harbor-framework/harbor/releases">Harbor releases</a> deserve a higher priority now that several vendors build on the format.</li>
+<li><a href="https://www.braintrust.dev/evals/evaluating-nemotron-3-5-decision-8b">Braintrust model evals</a>: side-by-side tests of decision-model judges.</li>
+<li><a href="https://podcasts.apple.com/us/podcast/vanishing-gradients/id1610318868">Vanishing Gradients on Apple Podcasts</a>: a working episode list.</li>
+<li><a href="https://blog.neurips.cc/">NeurIPS blog</a>: Evaluations &amp; Datasets track results and awards.</li>
+</ul>
+<h2 id="baseline-sep-10-dec-2026">Baseline: Sep – 10 Dec 2026</h2>
+<p>Covers roughly 2026-09-01 → 2026-12-10. Items are in chronological order, and each was checked against a live source on 2026-12-10.</p>
+<h3 id="headline-themes">Headline themes</h3>
 <ol>
 <li><strong>OpenAI exited hosted evals.</strong> It is pushing users to promptfoo, which it is acquiring.</li>
 <li><strong>"Decision models" became the new cheap judge class</strong> (TypeSafe Jev, OpenAI Decisions API, Microsoft-Decision-1.1), and eval tools integrated them within weeks.</li>
@@ -46,7 +112,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><strong>Multi-turn and voice evaluation went mainstream:</strong> τ-bench 2.0, Foundry multi-turn eval, DeepEval voice connectors.</li>
 </ol>
 <hr />
-<h2 id="items">Items</h2>
+<h3 id="items">Items</h3>
 <ul>
 <li>
 <p><strong>2026-09-15 · TypeSafe AI launches Jev, a "System One" decision model (early access).</strong></p>
@@ -223,10 +289,10 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </li>
 </ul>
 <hr />
-<h2 id="seen-but-not-verified-re-check-next-month">Seen but not verified (re-check next month)</h2>
+<h3 id="seen-but-not-verified-re-check-next-month">Seen but not verified (re-check next month)</h3>
 <ul>
 <li><strong>Haize Labs reportedly acquired by Beacon Software (~2026-09-17).</strong> Secondary commentary only; haizelabs.com returned 403. <a href="https://www.beri.net/article/beacon-haize-labs-acquisition-ai-red-teaming-vendor-continuity-export">beri.net</a></li>
-<li><strong>AWS re:Invent 2026 (Nov 30–Dec 4):</strong> per-agent evaluation scoring for self-service AI agents in Amazon Connect, and an agent-guided SageMaker AI model-evaluation "optimizer" (2026-11-29). Reported by TechRepublic, CMSWire and search summaries; no AWS primary page was confirmed.</li>
+<li><strong>AWS re:Invent 2026 (Nov 30–Dec 4):</strong> per-agent evaluation scoring for self-service AI agents in Amazon Connect, and an agent-guided SageMaker AI model-evaluation "optimizer" (2026-11-29). Reported by TechRepublic, CMSWire and search summaries; no AWS primary page was confirmed. <em>Update 2027-01-01:</em> the Amazon Connect part is now confirmed by AWS (see "Releases &amp; product changes" above); the SageMaker part is still unconfirmed.</li>
 <li><strong>Promptfoo acquisition close:</strong> No closing announcement was found.</li>
 <li><strong>Anthropic legacy Workbench discontinuation (2026-08-17):</strong> From a support-article summary; not opened directly.</li>
 </ul></article></div></div></main>

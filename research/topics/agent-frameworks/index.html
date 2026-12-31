@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="agent-frameworks">Agent frameworks</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p>These are the frameworks, SDKs, managed platforms and protocols used to build agentic LLM applications, and how to choose between them. </p>
 <h2 id="tldr">TL;DR</h2>
 <ol>
@@ -57,9 +57,9 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li>OAuth access to protected MCP servers (Dec 8)</li>
 </ul>
 </li>
-<li><strong>OpenAI shut down Agent Builder, hosted Evals and the Assistants API in 2026.</strong> The Agents SDK is now OpenAI's route, with a v1.0 rewrite in alpha.</li>
+<li><strong>OpenAI shut down Agent Builder, hosted Evals and the Assistants API in 2026.</strong> The Agents SDK is now OpenAI's route, with a v1.0 rewrite still in alpha (alpha.7, 2026-12-14). Stay on the stable 0.x line, which now has optional A2A support.</li>
 <li><strong>Copilot Studio is now a real option for customer service.</strong><ul>
-<li>A Customer Conversation harness (preview, Oct).</li>
+<li>A Customer Conversation harness (preview in Oct, GA in Nov).</li>
 <li>MCP and A2A connections.</li>
 <li>Memory, GA in Nov.
    It's worth evaluating against a custom build for contact-centre CX.</li>
@@ -67,7 +67,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </li>
 <li><strong>MCP spec 2026-07-28 removed server sessions</strong>, so remote MCP servers can sit behind ordinary load balancers. Enterprise auth is now stable (IdP-provisioned access and Client ID Metadata Documents). Spec releases now come every March and September.</li>
 <li><strong>MCP, A2A 1.0, Agent Skills and AGENTS.md are all governed by the Agentic AI Foundation (Linux Foundation).</strong> Standardise tools on MCP and agent-to-agent links on A2A.</li>
-<li><strong>Durable execution is becoming standard.</strong> Temporal's integrations went GA on 2026-10-30 for most SDKs, but <strong>not</strong> the Claude Agent SDK. LangGraph and MAF have built-in checkpoints. Use durable execution for flows that last days or wait for human approval.</li>
+<li><strong>Durable execution is becoming standard.</strong> Temporal's integrations went GA on 2026-10-30 for most SDKs. The Claude Agent SDK has only a <strong>pre-release</strong> Python plugin (<a href="https://docs.temporal.io/develop/python/integrations/claude-agent-sdk">docs</a>). LangGraph and MAF have built-in checkpoints. Use durable execution for flows that last days or wait for human approval.</li>
 <li><strong>The OpenTelemetry conventions for AI tracing (GenAI spans) are still marked "Development"</strong> (first standalone release v0.1.0, 2026-11-21). Use them anyway: instrument from day one and build evals from production traces.</li>
 </ol>
 <h2 id="mental-model">Mental model</h2>
@@ -160,7 +160,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <ul>
 <li>Claude Agent SDK vs MAF, with Claude through the connector: which gives the better mix of Entra identity, Teams presence and Claude-native features (skills, compaction, advisor)?</li>
 <li>When will Claude's SDKs support A2A natively? Until then, which adapter should connect to Copilot Studio and Foundry agents?</li>
-<li>Will Temporal add a Claude Agent SDK integration, or is Managed Agents' self-hosted option enough durability for Claude-based agents?</li>
+<li>When will Temporal's pre-release Claude Agent SDK plugin reach GA, and is Managed Agents' self-hosted option enough durability for Claude-based agents?</li>
 <li>Copilot Studio's Customer Conversation harness vs a custom build for CX: where does it stop being flexible enough?</li>
 <li>The MAF repo shows only 268 stars against 2.7k forks. Is that a data glitch or a migration? Check before relying on community size.</li>
 </ul>
@@ -196,6 +196,14 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tbody>
 </table>
 <p>Related: <a href="../llm-selection/index.html">llm-selection</a> (which model for each agent role), <a href="../eval-frameworks/index.html">eval-frameworks</a> (testing agents), <a href="../agent-personas/index.html">agent-personas</a> (simulated users for multi-turn tests).</p>
-<h2 id="latest">Latest</h2></article></div></div></main>
+<h2 id="latest">Latest</h2>
+<p><strong>December 2026</strong> (<a href="updates/2026-12.html">full update</a>, refreshed 2027-01-01)</p>
+<ul>
+<li><strong>Agent skills are now a malware channel.</strong> JFrog found about 10,000 malicious skills on skills.sh, and many had passed audits. Allow-list and read skills before installing (<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog, 2026-12-21</a>).</li>
+<li><strong>Mastra's hosted platform was breached twice.</strong> Customers should rotate secrets (<a href="https://mastra.ai/blog/december-2026-security-incidents-mastra-platform">Mastra, 2026-12-30</a>).</li>
+<li><strong>Two expected releases haven't landed.</strong> OpenAI Agents SDK 1.0 is at <a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7">alpha.7</a> (2026-12-14), and A2A 1.1 is still a <a href="https://github.com/a2aproject/A2A/releases">release candidate</a>.</li>
+<li><strong>Agent identity is moving into platforms and gateways,</strong> with previews in <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">AgentCore</a> and Workload Authorization Grants in <a href="https://github.com/agentgateway/agentgateway/releases">agentgateway 1.9</a> (2026-12-30).</li>
+<li><strong>Expect breaking changes when you upgrade.</strong> Claude Agent SDK (TypeScript 0.3.347), Agent Framework (Python 1.28) and the Anthropic Terraform provider (0.2 and 0.3) all shipped them.</li>
+</ul></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

@@ -37,14 +37,14 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Eval Frameworks for LLM &amp; Agentic Applications</div><ul><li><a class="on" href="index.html">Overview</a></li><li><a class="" href="benchmarks.html">Benchmarks</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Eval Frameworks for LLM &amp; Agentic Applications</div><article><h1 id="eval-frameworks-for-llm-agentic-applications">Eval Frameworks for LLM &amp; Agentic Applications</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01</p>
 <p><strong>What this space is:</strong> tools and practices for checking whether an LLM-powered product (chatbot, voice agent, tool-using agent, RAG system) does what it should, keeps doing it after every prompt, model or tool change, and stays safe. In practice it combines <strong>test harnesses</strong> (datasets + graders + runners), <strong>observability platforms</strong> (traces → scores → datasets), <strong>simulators</strong> (synthetic users and callers), and <strong>red-teaming scanners</strong>. Late 2026 it is consolidating fast: model labs and data platforms are buying eval vendors (OpenAI–Promptfoo, ClickHouse–Langfuse, Cisco/Splunk–Galileo, Anthropic took in the Humanloop team), and OpenAI has <strong>shut down its own hosted Evals product (30 Nov 2026)</strong>.</p>
 <p>Files in this folder:
 - <a href="landscape.html">landscape.md</a>: tool-by-tool profiles plus a comparison matrix
 - <a href="practices.html">practices.md</a>: a playbook for setting up an eval framework, with agent and multi-turn specifics and anti-patterns
 - <a href="benchmarks.html">benchmarks.md</a>: public agent and LLM benchmarks, current leaders, and why they are not product evals
 - <a href="sources.html">sources.md</a>: a monthly monitoring watchlist (feeds, people, queries, creative signals)
-- <a href="updates/2026-12.html">updates/2026-12.md</a>: baseline "what's new" for Sep–Dec 2026</p>
+- <a href="updates/2026-12.html">updates/2026-12.md</a>: December 2026 update, plus the Sep–Dec 2026 baseline</p>
 <hr />
 <h2 id="tldr-for-a-practitioner-10-lines">TL;DR for a practitioner (10 lines)</h2>
 <ol>
@@ -56,7 +56,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li>Multi-turn CX agents need <strong>user simulation</strong> (personas × scenarios), as in τ-bench. Since Oct 2026 τ-bench 2.0 covers voice and six languages.</li>
 <li>Keep a <strong>regression suite near 100%</strong> as a CI gate, and a separate <strong>capability suite</strong> you hill-climb on.</li>
 <li>Close the loop: <strong>production traces → flagged failures → new dataset rows</strong>. Pick a platform that makes this one click.</li>
-<li>New in late 2026: <strong>"decision models"</strong> (TypeSafe Jev, OpenAI Decisions API, Microsoft-Decision-1.1) are a cheap, calibrated alternative to LLM judges for classification-style checks. Tune their thresholds yourself.</li>
+<li>New in late 2026: <strong>"decision models"</strong> (TypeSafe Jev, OpenAI Decisions API, Microsoft-Decision-1.1, Gemini Decision 2, and the open-weight NVIDIA Nemotron 3.5 Decision) are a cheap alternative to LLM judges for classification-style checks. Don't assume their confidence scores are calibrated: tune thresholds on your own labels, and re-tune when the model version changes.</li>
 <li>Avoid lock-in. Use <strong>OpenTelemetry/OpenInference</strong> tracing and keep datasets and graders in your repo. Vendors are being acquired and shut down (OpenAI Evals ended 2026-11-30).</li>
 </ol>
 <hr />
@@ -175,8 +175,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td>Cheap, high-volume classification judges</td>
-<td><strong>Decision models</strong> (Jev, OpenAI Decisions, Microsoft-Decision-1.1), or Phoenix/MLflow/DeepEval integrations</td>
-<td>Roughly 100× cheaper than generative judges; calibrated probabilities; you still must tune thresholds</td>
+<td><strong>Decision models</strong> (Jev, OpenAI Decisions, Microsoft-Decision-1.1, Gemini Decision 2; Nemotron 3.5 Decision to self-host), or Phoenix/MLflow/DeepEval integrations</td>
+<td>Roughly 100× cheaper than generative judges; probability outputs whose calibration varies by model, so you must tune thresholds</td>
 </tr>
 <tr>
 <td>Security red-teaming before launch</td>
@@ -194,7 +194,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <h2 id="open-questions-to-track-monthly">Open questions (to track monthly)</h2>
 <ul>
 <li><strong>Vendor survival and independence.</strong> Will promptfoo stay model-neutral inside OpenAI? Will Langfuse stay MIT under ClickHouse? What happens to Galileo users now that it is "Splunk Agent Observability"?</li>
-<li><strong>Decision models as judges.</strong> Do Jev, OpenAI Decisions and Microsoft-Decision-1.1 hold up on independent evaluations? No large-scale independent reproduction was found as of Dec 2026.</li>
+<li><strong>Decision models as judges.</strong> Do Jev, OpenAI Decisions and Microsoft-Decision-1.1 hold up on independent evaluations? Braintrust's <a href="https://www.braintrust.dev/evals/evaluating-nemotron-3-5-decision-8b">nine-judge comparison</a> (2026-12-16) is a start, but it covers Jev and not the OpenAI, Microsoft or Google models, and several of its samples are small.</li>
 <li><strong>Auto-eval and hill-climb agents</strong> (Anthropic <code>build-eval</code>/<code>hillclimb</code>, LangSmith Engine, Foundry agent optimizer, Arize Eval Health agent, MLflow issue detection). Do they overfit evals? Hamel's critique: they skip error analysis.</li>
 <li><strong>Voice-agent eval standards.</strong> τ-voice and voice-v2 vs vendor simulators. Is there a shared metric set for latency, barge-in and entity capture?</li>
 <li><strong>Benchmark validity.</strong> Benchmarks saturate and get contaminated (SWE-bench Verified dropped by OpenAI; Terminal-Bench reissued 2.0→2.1→3.0→4.0→4.1 in 13 months; the BFCL v4 critique).</li>
@@ -202,7 +202,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </ul>
 <h2 id="latest">Latest</h2>
 <ul>
-<li><strong>Dec 2026</strong> — baseline covering Sep–Dec 2026: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
+<li><strong>Dec 2026</strong> (refreshed 2027-01-01): NVIDIA and Google launched decision models on 15 Dec; Harbor's team launched Manifest and Harbor Hub; Husain and Yan published detailed critiques of benchmark scores; new contact-center benchmarks test premature handoff and procedure compliance. Includes the Sep–Dec baseline: <a href="updates/2026-12.html">updates/2026-12.md</a> · digest: <a href="../../digest/2026-12.html">news/2026-12.md</a></li>
 </ul></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

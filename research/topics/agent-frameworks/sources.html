@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="on" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="sources-monthly-watchlist-agent-frameworks">Sources &amp; monthly watchlist: Agent frameworks</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01 (candidates only; version baselines are from 2026-12-10)</p>
 <p><strong>Priority:</strong> ★★★ must-check monthly · ★★ nice to check · ★ occasional.
 ✅ = returned HTTP 200 on 2026-12-10. For feeds, ✅ also means the body parsed as RSS/Atom. GitHub release feeds follow <code>https://github.com/ORG/REPO/releases.atom</code>. The "Latest" column is the newest release entry in that feed on 2026-12-10. Machine-readable subset: feeds-additions.yaml (to merge into ../../radar/feeds.yaml). Cross-topic sources (LLM providers, general newsletters, podcasts) live in <a href="../../radar/global-sources.html">../../radar/global-sources.md</a> and aren't repeated here unless they matter especially to agent frameworks.</p>
 <p>Scanner tips: use a browser-like <code>User-Agent</code>. Send <code>GITHUB_TOKEN</code> for the GitHub API. Wait at least 3 s between arXiv calls. Several monorepos (LangGraph JS, Mastra, Vercel AI, Pydantic AI, LiteLLM) publish many package releases a day, so filter titles to the core package.</p>
@@ -1166,6 +1166,75 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 - Official registry API: <code>https://registry.modelcontextprotocol.io/v0.1/servers?updated_since={since_date}T00:00:00Z&amp;limit=100</code> ✅. Paginate with <code>metadata.nextCursor</code> and count new or updated servers per month. The API returns no total count.
 - Third-party catalogues (manual): https://glama.ai/mcp/servers ✅ · https://smithery.ai/ ✅ · PulseMCP returns 403 to scripts.
 - Baseline (secondary, <code>(unverified)</code>): about 39.2K registry servers on 2026-10-04, about 62% remote.</p>
-<p><strong>Other.</strong> The AAIF project list (new hosted projects are a strong standardisation signal), new SEPs in the MCP repo (<code>https://github.com/modelcontextprotocol/modelcontextprotocol/pulls?q=is:pr+label:SEP</code> <code>(label name unverified)</code>), and Microsoft Learn "what's new" pages for Agent ID, Copilot Studio and Foundry.</p></article></div></div></main>
+<p><strong>Other.</strong> The AAIF project list (new hosted projects are a strong standardisation signal), new SEPs in the MCP repo (<code>https://github.com/modelcontextprotocol/modelcontextprotocol/pulls?q=is:pr+label:SEP</code> <code>(label name unverified)</code>), and Microsoft Learn "what's new" pages for Agent ID, Copilot Studio and Foundry.</p>
+<hr />
+<h2 id="candidates-added-2027-01-01">Candidates (added 2027-01-01)</h2>
+<table>
+<thead>
+<tr>
+<th>Suggested pri</th>
+<th>Source</th>
+<th>URL</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★</td>
+<td>Bedrock AgentCore release notes</td>
+<td>https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html (add <code>.md</code> for a clean copy)</td>
+<td>The fullest AgentCore change list. Grouped by month, mostly without exact dates</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>JFrog Security Research</td>
+<td>https://research.jfrog.com/</td>
+<td>Primary source on the skills.sh malware campaign. Feed not checked</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>AAIF podcasts</td>
+<td>https://aaif.io/podcasts</td>
+<td>Agent identity, gateways and payments. The index shows no dates; open each episode</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>Temporal integrations docs</td>
+<td>https://docs.temporal.io/integrations</td>
+<td>Lists pre-release integrations that the blog leaves out</td>
+</tr>
+<tr>
+<td>★★</td>
+<td>METR blog</td>
+<td>https://metr.org/blog/</td>
+<td>Independent assessments of agent controls. Feed not checked</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Vercel security bulletins</td>
+<td>https://vercel.com/kb/bulletin</td>
+<td>Covers skills.sh incidents (index page not checked)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>agentgateway security advisories</td>
+<td>https://github.com/agentgateway/agentgateway/security/advisories</td>
+<td>Check when upgrading the gateway</td>
+</tr>
+<tr>
+<td>★</td>
+<td>ATIF spec</td>
+<td>https://atif.harborframework.com/spec/v2.0</td>
+<td>Agent run-log format from Harbor and Google (page not opened)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feed notes from this run</strong>
+- Anthropic Engineering mirror: nothing newer than 2026-11-25, so check it isn't stale.
+- LangChain RSS: many older posts share a 2026-12-20 timestamp (Tool Gateway is really from 2026-11-19). Confirm dates on the page.
+- Foundry docs "what's new" page: still shows August 2026. Use the Foundry devblog.
+- https://aaif.io/blog: the index shows no dates.
+- Claude blog RSS: links now point to <code>claude.com/resources/articles/</code>, and entries have no summaries.
+- TypeScript Agent SDK changelog: the GitHub page doesn't render for fetchers. Use https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md.</p></article></div></div></main>
 <footer class="wrap">Compiled monthly with AI-assisted research; every claim links to its source, and anything not checked against a live source is marked (unverified). Verify before relying on it.</footer>
 </body></html>

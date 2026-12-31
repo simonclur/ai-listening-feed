@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
 <main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Agent frameworks</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="on" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="protocols-and-infra.html">Protocols and infra</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Agent frameworks</div><article><h1 id="landscape-agent-frameworks-sdks-platforms-and-runtimes">Landscape: agent frameworks, SDKs, platforms and runtimes</h1>
-<p>Last updated: 2026-12-10</p>
+<p>Last updated: 2027-01-01 (targeted corrections only; stars and versions are from 2026-12-10 unless dated later)</p>
 <p><strong>How this was checked:</strong> I pulled GitHub stars, archive flags and latest releases from the GitHub API, and versions from the PyPI and npm registries, all on 2026-12-10. Status claims link to vendor docs or blogs. "(unverified)" means I couldn't confirm the claim against a live primary source on 2026-12-10, usually because it is a capability detail carried over from earlier docs.</p>
 <p><strong>The big picture, late 2026:</strong>
 1. <strong>Every model vendor now ships a "harness" plus a managed runtime.</strong> Anthropic has the Claude Agent SDK plus Managed Agents, OpenAI has the Agents SDK plus the Agents API, Google has ADK 2.0 plus Agent Runtime, Microsoft has Agent Framework plus Foundry hosted agents and the Copilot harness, and AWS has Strands plus the AgentCore harness. "Bring your own loop" is giving way to "configure a vendor loop".
@@ -90,7 +90,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <li><strong>What:</strong> A lightweight Python/TS SDK: agents, tools, <strong>handoffs</strong>, guardrails, sessions, tracing, realtime/voice agents and (since 0.14, 2026-04-15) <strong>native sandbox execution</strong>. Seven hosted sandbox providers are supported: Blaxel, Cloudflare, Daytona, E2B, Modal, Runloop and Vercel (<a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/">OpenAI</a>).</li>
 <li><strong>License:</strong> MIT. It is provider-agnostic through the Chat Completions or LiteLLM adapters.</li>
 <li><strong>Orchestration:</strong> <strong>Handoffs</strong> (control passes to a specialist) or agents-as-tools (the manager pattern).</li>
-<li><strong>MCP / A2A:</strong> MCP is supported (hosted and local). A2A isn't native (unverified).</li>
+<li><strong>MCP / A2A:</strong> MCP is supported (hosted and local). Optional A2A support arrived in Python 0.28.0 (client, 2026-12-18) and 0.29.0 (executor, 2026-12-21), and in JS extensions 0.25.0 (<a href="https://github.com/openai/openai-agents-python/releases">releases</a>).</li>
 <li><strong>Memory/state:</strong> Sessions (SQLite, Redis and others), server-side Conversations API, compaction.</li>
 <li><strong>Durability/HITL:</strong> Tool approvals and resumable <code>RunState</code>. Durable execution comes via <strong>Temporal</strong> (Python GA 2026-03-23, TS GA 2026-10-30) or DBOS.</li>
 <li><strong>Observability:</strong> Built-in tracing to the OpenAI dashboard plus many third-party processors.</li>
@@ -353,7 +353,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td><strong>Microsoft Copilot Studio</strong></td>
-<td>Low-code builder inside M365. Two harnesses: <strong>standard</strong> and <strong>Microsoft Copilot harness</strong> (production-ready preview Jun 2026), plus <strong>Customer Conversation harness</strong> (preview Oct 2026) for contact-centre CX with sub-agents and human escalation</td>
+<td>Low-code builder inside M365. Two harnesses: <strong>standard</strong> and <strong>Microsoft Copilot harness</strong> (production-ready preview Jun 2026), plus <strong>Customer Conversation harness</strong> (preview Oct 2026, GA Nov 2026) for contact-centre CX with sub-agents and human escalation</td>
 <td>Oct 2026: <strong>MCP and A2A publication channels</strong> (preview), Foundry and M365 Agents SDK agents as connected agents, A2A connected agents (preview), agent accounts with Entra ID, triggers. Nov 2026: task agents, <strong>memory GA</strong>, Teams Phone Agent voice GA. Claude Opus 4.8 GA as a model (Oct) (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">what's new</a>)</td>
 <td><strong>Copilot Credits</strong> (PAYG or prepaid; Aug 2026)</td>
 </tr>
@@ -406,7 +406,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td><strong>Temporal</strong></td>
 <td>Workflow-as-code durable execution (event-history replay)</td>
-<td><strong>AI framework integrations GA (2026-10-30):</strong> Google ADK (Py/Go/TS), OpenAI Agents SDK (Py, TS), Strands (Py/TS), LangGraph (Py), LangSmith, Vercel AI SDK, Gemini SDK. Workflow Streams token streaming (preview). Partner-built: Pydantic AI, Mastra, Braintrust (<a href="https://temporal.io/blog/ai-framework-integrations">blog</a>). Claude Agent SDK is not in the list</td>
+<td><strong>AI framework integrations GA (2026-10-30):</strong> Google ADK (Py/Go/TS), OpenAI Agents SDK (Py, TS), Strands (Py/TS), LangGraph (Py), LangSmith, Vercel AI SDK, Gemini SDK. Workflow Streams token streaming (preview). Partner-built: Pydantic AI, Mastra, Braintrust (<a href="https://temporal.io/blog/ai-framework-integrations">blog</a>). Claude Agent SDK is not in the GA list, but has a pre-release Python plugin, <code>temporalio-claude-agent-sdk</code> 0.0.4 (2026-12-07) (<a href="https://docs.temporal.io/develop/python/integrations/claude-agent-sdk">docs</a>)</td>
 <td>MIT; Temporal Cloud usage-based</td>
 <td>server v1.32.3 (2026-12-07); <code>temporalio</code> 1.38.0</td>
 <td>25.0k</td>
@@ -538,7 +538,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Handoffs / agents-as-tools</td>
 <td>✓</td>
 <td>✓</td>
-<td>?</td>
+<td>~ optional</td>
 <td>~ Temporal / ✓ approvals</td>
 <td>0.27.0; v1 α6 (12-09)</td>
 <td>31.1k</td>

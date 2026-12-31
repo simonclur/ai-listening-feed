@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Landscape: which LLM for what (as of 2026-12-10) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
+<title>Landscape: which LLM for what (as of 2027-01-01) · Agentic AI Radar</title><meta name="description" content="A monthly research digest on building agentic AI: evals, simulated users, agent frameworks and which model for what.">
 <link rel="alternate" type="application/rss+xml" title="Agentic AI Radar" href="../../feed.xml">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e6e3dc;--accent:#b4501f;--chip:#f3efe7}
@@ -36,23 +36,23 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <header class="site"><div class="wrap"><a class="brand" href="../../index.html">Agentic AI Radar</a>
 <nav><a href="../../index.html">Latest</a><a href="../../index.html#topics">Topics</a><a href="../../index.html#archive">Archive</a>
 <a href="../../feed.xml">RSS</a><a href="https://simonclur.github.io/ai-listening-feed/library.html">Listening library</a></nav></div></header>
-<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="on" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="landscape-which-llm-for-what-as-of-2026-12-10">Landscape: which LLM for what (as of 2026-12-10)</h1>
-<p>Last updated: 2026-12-10</p>
+<main class="wrap"><div class="layout"><aside class="side"><div class="eyebrow">Which LLM for what</div><ul><li><a class="" href="index.html">Overview</a></li><li><a class="on" href="landscape.html">Landscape</a></li><li><a class="" href="practices.html">Practices</a></li><li><a class="" href="sources.html">Sources</a></li></ul><div class="eyebrow">Monthly updates</div><ul><li><a class="" href="updates/2026-12.html">2026-12</a></li></ul></aside><div><div class="crumbs"><a href="../../index.html">Latest</a> › <a href="../../index.html#topics">Topics</a> › Which LLM for what</div><article><h1 id="landscape-which-llm-for-what-as-of-2027-01-01">Landscape: which LLM for what (as of 2027-01-01)</h1>
+<p>Last updated: 2027-01-01</p>
 <p><strong>About this file.</strong> It covers frontier and open-weight models, organised by provider, with cloud availability on Azure (Microsoft Foundry), AWS Bedrock and Google Vertex (now documented as "Gemini Enterprise Agent Platform").
 - Prices are USD per 1M tokens, input / output, on the vendor's own API, unless noted.
-- All facts were checked against live pages on 2026-12-10 unless marked <strong>(unverified)</strong>.
+- All facts were checked against live pages on 2026-12-10 unless marked <strong>(unverified)</strong>. The Claude, OpenAI, Gemini, DeepSeek, Mistral, Kimi and MiniMax rows, and the main leaderboards, were refreshed on 2027-01-01. Sources for the new rows are in the <a href="updates/2026-12.html">December update</a>.
 - Benchmark claims from vendors are labelled "vendor". Independent leaderboards are in <a href="#capability-leaders-by-task">§ Capability leaders</a>.</p>
 <p><strong>Big picture, December 2026</strong>
 1. <strong>Model naming has moved on from what most of us remember.</strong>
       - OpenAI now ships <strong>GPT-6</strong> in four tiers: Astra, Sol, Terra and Luna.
-      - Google ships <strong>Gemini 4</strong>: Carbon, Neon, Hydrogen and Live.
+      - Google ships <strong>Gemini 4</strong> (Carbon, Neon, Hydrogen), plus <strong>Gemini Helium</strong> and <strong>Gemini Live 1</strong>.
       - Meta moved from Llama to the closed <strong>Muse</strong> line, plus one open-weight Muse model.
       - Amazon's new flagship is <strong>Ergo</strong>, not Nova.
-      - Anthropic's tiers are now <strong>Fable</strong> (top), Opus, Sonnet and Haiku, all at version 5.5 or 5.2.
+      - Anthropic's tiers are now <strong>Fable</strong> (top), Opus, Sonnet and Haiku. The current versions are Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5.
 2. <strong>Frontier prices fell sharply in Q4.</strong>
-      - Opus 5.5 is $4/$20, down from $5/$25.
+      - Opus 5.5 and 5.6 are $4/$20, down from $5/$25.
       - Fable 5.2 is $8/$40, down from $10/$50.
-      - GPT-6.2 Astra is $8/$40, down from $10/$50 for GPT-6 Astra.
+      - GPT-6.2 and 6.3 Astra are $8/$40, down from $10/$50 for GPT-6 Astra.
       - Haiku 5.5 and GPT-6 Luna are both <strong>$0.10/$0.50</strong>, about 10× cheaper than the small models of a year ago.
 3. <strong>Thinking is "always on" in most new flagships, with an effort dial instead.</strong> Sub-agents and low-latency chat now depend on picking a model that tolerates low effort, or that allows thinking off. Examples:
       - Anthropic: low→max.
@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Hosted on Anthropic only</td>
 <td><code>bedrock-runtime</code> only (<code>global.anthropic.claude-fable-5-2</code>)</td>
 <td>Yes</td>
-<td>Most capable widely released model; tops AA Index, HLE, ARC-AGI-3 and Arena WebDev (see §Leaders). Long turns (minutes). No forced <code>tool_choice</code>. Needs 30-day retention (no ZDR).</td>
+<td>Tops HLE Diamond, SWE Atlas and the Arena agent board; overtaken by Opus 5.6 on the AA Index and ARC-AGI-3 (see §Leaders). Long turns (minutes). No forced <code>tool_choice</code>. Needs 30-day retention unless Anthropic authorises ZDR.</td>
 </tr>
 <tr>
 <td>Claude Mythos 5.2</td>
@@ -114,6 +114,28 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Same model as Fable 5.2 with fewer cyber/bio safeguards. Verified organisations only.</td>
 </tr>
 <tr>
+<td><strong>Claude Opus 5.6</strong> <code>claude-opus-5-6</code></td>
+<td>2026-12-21 (<a href="https://www.anthropic.com/claude-opus-5-6">post</a>)</td>
+<td><strong>4 / 20</strong> (fast mode 8 / 40, Google Cloud only)</td>
+<td>0.20</td>
+<td>Always on, default <code>medium</code></td>
+<td><strong>Hosted on Anthropic only</strong></td>
+<td><code>bedrock-runtime</code> only; <code>global</code> and <code>us</code> profiles, no <code>eu</code></td>
+<td>Yes</td>
+<td>#1 AA Index (65) and ARC-AGI-3 (86.6%). Needs 30-day retention unless eligible for ZDR. New refusal categories (LLM pretraining, cryptography research). Reports of silent, over-cautious data edits; no permanent fix yet.</td>
+</tr>
+<tr>
+<td><strong>Claude Sonnet 5.6</strong> <code>claude-sonnet-5-6</code></td>
+<td>2026-12-21 (<a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6">what's new</a>)</td>
+<td><strong>2 / 10</strong></td>
+<td>0.10</td>
+<td><strong>Always on</strong>, default <code>medium</code></td>
+<td>Azure + Anthropic</td>
+<td><code>bedrock-runtime</code> only; <code>global</code> and <code>us</code> profiles, no <code>eu</code></td>
+<td>Yes</td>
+<td>AA Index 59 at max. Fewer hallucinations than Sonnet 5.5 (35% vs 43%, AA). <code>between_tools</code> returns a 400 error.</td>
+</tr>
+<tr>
 <td><strong>Claude Opus 5.5</strong> <code>claude-opus-5-5</code></td>
 <td>2026-09-22 (<a href="https://www.anthropic.com/claude-opus-5-5">post</a>)</td>
 <td><strong>4 / 20</strong> (fast mode 8 / 40)</td>
@@ -122,7 +144,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><strong>Hosted on Azure</strong> and on Anthropic; fast mode as a <code>-fast</code> deployment</td>
 <td>Yes (mantle)</td>
 <td>Yes</td>
-<td>Anthropic's recommended default. Vendor: about Fable 5.1 level at about 40% lower cost than Opus 5. Arena WebDev #1 (tie). No forced <code>tool_choice</code>, so use <code>auto</code> + <code>strict</code> or structured outputs.</td>
+<td>Previous default, and still the newest Opus hosted on Azure or with a Bedrock <code>eu</code> profile. Vendor: about Fable 5.1 level at about 40% lower cost than Opus 5. No forced <code>tool_choice</code>, so use <code>auto</code> + <code>strict</code> or structured outputs.</td>
 </tr>
 <tr>
 <td><strong>Claude Sonnet 5.5</strong> <code>claude-sonnet-5-5</code></td>
@@ -144,7 +166,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Azure + Anthropic</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>First Haiku with effort control. Vendor: OSWorld 2.1 72.4%, TB 4.0 39.2% (Haiku 4.5: 0%). Pitched for sub-agents, routing, compaction and live support. AA Intelligence Index 43 (<a href="https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/">The Batch</a>).</td>
+<td>First Haiku with effort control. Vendor: OSWorld 2.1 72.4%, TB 4.0 39.2% (Haiku 4.5: 0%). Pitched for sub-agents, routing, compaction and live support. AA Intelligence Index 34 on v5.1 (43 on the older version).</td>
 </tr>
 <tr>
 <td>Older models, still served</td>
@@ -173,7 +195,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 - Opus 4.1: 08-05
 - <strong>Sonnet 4.5: 11-30.</strong> It is still on Bedrock <code>bedrock-runtime</code> as a deprecated model.</p>
 <p><strong>Azure specifics.</strong> Foundry has two hosting options.
-- <strong>Hosted on Azure:</strong> Opus 5.5 / 5 / 4.8, Sonnet 5.5 / 5 and Haiku 5.5 / 4.5. Available as Global Standard or US Data Zone (1.1× price).
+- <strong>Hosted on Azure:</strong> Opus 5.5 / 5 / 4.8 (<strong>not Opus 5.6</strong>), Sonnet 5.6 / 5.5 / 5 and Haiku 5.5 / 4.5. Available as Global Standard or US Data Zone (1.1× price).
     - Not supported here: code execution, the newer web search/fetch tools, Agent Skills, programmatic tool calling and the Files API.
 - <strong>Hosted on Anthropic:</strong> every model, including Fable.
 - <strong>Missing on both options:</strong> Batch API, Managed Agents, Models API and server-side refusal fallbacks.</p>
@@ -212,12 +234,20 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </thead>
 <tbody>
 <tr>
-<td><strong>gpt-6.2-astra</strong> (frontier)</td>
+<td><strong>gpt-6.3-astra</strong> (frontier)</td>
+<td>2026-12-11</td>
+<td>8 / 0.40 / 40</td>
+<td>16 / 60</td>
+<td>up to max</td>
+<td>#1 Arena Text (1551) and Arena WebDev (1933). AA Index 61. GA on Foundry with US, EU and APAC data zones (8.80 / 44); on Bedrock, no EU profile.</td>
+</tr>
+<tr>
+<td>gpt-6.2-astra (previous frontier)</td>
 <td>2026-11-17</td>
 <td>8 / 0.40 / 40</td>
 <td>16 / 60</td>
 <td>low → max</td>
-<td>#1 ARC-AGI-2 (95.8%). AA Index 62. Tool calling only via the Responses API; no custom temperature or logprobs.</td>
+<td>Ties for #1 on ARC-AGI-2 (95.8%). Tool calling only via the Responses API; no custom temperature or logprobs.</td>
 </tr>
 <tr>
 <td><strong>gpt-6.2-sol</strong> (everyday)</td>
@@ -274,7 +304,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 - 12-hour prompt caching since 2026-10-20; a cache write costs 2.5× the input rate.</p>
 <p><strong>o-series:</strong> folded into GPT, with no successor.
 - <code>o1</code>, <code>o1-pro</code>, <code>o3-mini</code> and <code>o4-mini</code> shut down 2026-10-23.
-- <strong><code>o3</code> / <code>o3-pro</code> and <code>gpt-5</code> / <code>-mini</code> / <code>-nano</code> / <code>-pro</code> shut down 2026-12-11.</strong></p>
+- <strong><code>o3</code> / <code>o3-pro</code> and <code>gpt-5</code> / <code>-mini</code> / <code>-nano</code> / <code>-pro</code> shut down 2026-12-11.</strong> On Azure, <code>gpt-5</code> and <code>gpt-5-nano</code> run to 2027-02-09 and <code>gpt-5-mini</code> to 2027-07-13.</p>
 <p><strong>Open weights:</strong>
 - <strong>gpt-oss-120b / 20b</strong> (Aug 2025, <strong>Apache 2.0</strong>). The 120b runs on one 80 GB GPU.
 - On Bedrock (also GovCloud since 2026-04-29), plus the <code>gpt-oss-safeguard</code> classifiers.
@@ -300,6 +330,11 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>On Azure.</td>
 </tr>
 <tr>
+<td><code>gpt-live-1.2</code></td>
+<td>$0.05/min audio, $0.07/min with video</td>
+<td>2026-12-18. Adds live video input. Not on Azure's list as of 2026-12-16.</td>
+</tr>
+<tr>
 <td><code>gpt-live-1.1</code></td>
 <td>$0.05/min active</td>
 <td>Full duplex, 2026-11-19. Azure has only <code>gpt-live-1</code> (GA 2026-09-10).</td>
@@ -311,6 +346,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 - <strong>Assistants API:</strong> shut down 2026-08-26.
 - <strong>GPT-4o / 4o-mini / 4.1 / 4.1-mini:</strong> shut down <strong>2027-01-14</strong> on the OpenAI API, <strong>2027-04-14 on Azure</strong> (<a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule">Azure retirements</a>).
 - <strong>Old <code>gpt-realtime</code> / <code>-mini</code> / <code>gpt-audio</code>:</strong> 2027-01-20.
+- <strong><code>gpt-realtime-2</code>:</strong> 2027-06-01 on the OpenAI API, but <strong>2027-01-20 on Azure</strong> (preview version). Move to <code>gpt-realtime-2.1</code>.
 - <strong><code>tts-1</code> and <code>gpt-4o-mini-tts</code>:</strong> 2027-01-06.
 - <strong>Whisper / <code>gpt-4o-transcribe</code>:</strong> 2027-02-26.
 - <strong>Evals API, <code>/v1/prompts</code>, Agent Builder:</strong> shut down 2026-11-30.</p>
@@ -351,7 +387,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>4 / 20 (intro price $2/$10 ended 11-30)</td>
 <td>not stated</td>
 <td>GA</td>
-<td><strong>#1 Arena Text (1527)</strong> and #1 Scale MultiChallenge; AA Index 60. Staged access at launch.</td>
+<td>#2 Arena Text (1531) and #1 Scale MultiChallenge; AA Index 55. Staged access at launch.</td>
 </tr>
 <tr>
 <td>gemini-4-neon</td>
@@ -359,15 +395,23 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>3 / 15</td>
 <td>low / medium / high (default) / xhigh</td>
 <td>GA</td>
-<td>AA Index 62 (xhigh).</td>
+<td>AA Index 59 (xhigh).</td>
 </tr>
 <tr>
-<td><strong>gemini-4-hydrogen</strong></td>
+<td><strong>gemini-helium</strong> (<a href="https://aistudio.google.com/docs/models/gemini-helium">docs</a>)</td>
+<td>2026-12-18</td>
+<td>1.50 / 7.50</td>
+<td>minimal → xhigh</td>
+<td>GA (verified enterprise customers, select regions)</td>
+<td>New workhorse tier. AA Index 55 (xhigh) at $3.78 per task. Implicit caching only.</td>
+</tr>
+<tr>
+<td>gemini-4-hydrogen</td>
 <td>2026-11-12</td>
 <td>1.50 / 7.50</td>
 <td>low → xhigh</td>
 <td>GA</td>
-<td>Workhorse tier.</td>
+<td>AA Index 51. Helium costs the same and scores higher.</td>
 </tr>
 <tr>
 <td>gemini-4-argon</td>
@@ -375,15 +419,39 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>4 / 20</td>
 <td>—</td>
 <td>Deprecated</td>
-<td><strong>Routes to Carbon from 2026-12-15.</strong> Tops Scale MCP Atlas (90.7).</td>
+<td><strong>Routes to Carbon since 2026-12-15.</strong> Tops Scale MCP Atlas (90.7).</td>
 </tr>
 <tr>
 <td><strong>gemini-3.8-flash</strong></td>
 <td>2026-09-02</td>
-<td>0.75 / 3.75, <strong>doubling to 1.50 / 7.50 on 2027-01-01</strong></td>
+<td><strong>1.50 / 7.50 since 2027-01-01</strong> (was 0.75 / 3.75)</td>
 <td>—</td>
 <td>GA (SFT GA 11-20)</td>
-<td>Plan for the price rise.</td>
+<td>Now the same price as Helium.</td>
+</tr>
+<tr>
+<td><strong>gemini-live-1</strong> (voice)</td>
+<td>2026-12-16</td>
+<td>audio 3 / 12 (about $0.023 per min in total); text 0.75 / 4.50</td>
+<td>Configurable</td>
+<td>Not confirmed (unverified)</td>
+<td>Production model. 90 on AA's Speech to Speech Index; 0.55 s to first audio.</td>
+</tr>
+<tr>
+<td>gemini-live-duplex-1 (voice)</td>
+<td>2026-12-16 (v1beta)</td>
+<td>$0.09/min audio</td>
+<td>—</td>
+<td>Not confirmed (unverified)</td>
+<td>Full duplex. Tops AA's Speech to Speech Index (91).</td>
+</tr>
+<tr>
+<td>gemini-decision-2</td>
+<td>2026-12-15</td>
+<td>0.10 input only</td>
+<td>—</td>
+<td>Preview</td>
+<td>Calibrated probabilities for routing and classification; no output tokens.</td>
 </tr>
 <tr>
 <td>gemini-3.5-flash-lite / 3.1-flash-lite</td>
@@ -403,7 +471,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 </tbody>
 </table>
-<p><strong>Caching:</strong> 12-hour durable implicit caching for Gemini 4 at no extra cost since 2026-12-04.</p>
+<p><strong>Caching:</strong> 12-hour durable implicit caching for Gemini 4 at no extra cost since 2026-12-04. <strong>From 2027-01-12, cache writes on Gemini 4 models cost 1.25× the input rate.</strong></p>
 <p><strong>Gemini 2.x retirements:</strong>
 - <strong>2.5 Pro</strong> routes to 3.8 Flash and <strong>2.5 Flash</strong> routes to 3.5 Flash-Lite, from 2026-12-01.
 - 2.0 Flash is shut down.</p>
@@ -479,7 +547,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p><strong>Sources:</strong> <a href="https://dev.meta.ai/models/muse-spark">dev.meta.ai</a> · <a href="https://research.meta.ai/blog/muse-spark-open">Muse Spark Open</a></p>
 <p><strong>Llama 4 (Scout / Maverick, 2025)</strong> is the last Llama release.
 - Licence: Llama 4 Community Licence (unverified).
-- Maverick-FP8 is sold by Azure (1M context, no tool calling listed) and is on Bedrock.</p>
+- Maverick-FP8 is sold by Azure (1M context, no tool calling listed) and is on Bedrock. <strong>Azure retires Llama 3.3 and Llama 4 on 2027-02-03.</strong></p>
 <p><strong>Muse models:</strong></p>
 <table>
 <thead>
@@ -529,7 +597,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </table>
 <ul>
 <li>Muse Spark 1.3 also has a "Contributor" tier at $0.10 / $0.20, but Meta trains on that traffic. Avoid it for customer data.</li>
-<li>Muse Wonder is #4 on Arena Text (1512).</li>
+<li>Muse Wonder is #5 on Arena Text (1514).</li>
 </ul>
 <h2 id="6-mistral">6. Mistral</h2>
 <p><strong>Sources:</strong> <a href="https://docs.mistral.ai/models/mistral-large-4-0">docs</a> · <a href="https://docs.mistral.ai/resources/release-notes">release notes</a></p>
@@ -552,6 +620,22 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><strong>0.70 / 2.10</strong></td>
 <td>Mistral Ecosystem Open Weight License (custom)</td>
 <td>Preview, tool calling yes; not on Bedrock</td>
+</tr>
+<tr>
+<td><strong>Mistral 5 Flash</strong> (<a href="https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview">notes</a>)</td>
+<td>Preview 2026-12-17</td>
+<td>422B total / 24.1B active MoE, 1M context, text + image. AA Index 37</td>
+<td><strong>0.21 / 0.60</strong></td>
+<td>Custom open-weight licence; organisations over $1B revenue need an agreement, even to self-host</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Mistral 5 Nano</strong></td>
+<td>Preview 2026-12-17</td>
+<td>95B total / 6.7B active MoE, 1M context, text + image. AA Index 34</td>
+<td><strong>0.105 / 0.30</strong></td>
+<td>As Mistral 5 Flash</td>
+<td>—</td>
 </tr>
 <tr>
 <td><strong>Mistral Small 4</strong> (v26.03)</td>
@@ -593,8 +677,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </thead>
 <tbody>
 <tr>
-<td><strong>DeepSeek V4.1-Flash-1017</strong> (<code>deepseek-flash</code>)</td>
-<td>763B total; 1M context, 384K max output; thinking on by default (can be turned off); tools, JSON, vision input</td>
+<td><strong>DeepSeek V4.1-Flash-1214</strong> (<code>deepseek-flash</code>; replaced 1017 on 2026-12-14)</td>
+<td>AA Index 40. Specs from the 1017 version: 763B total; 1M context, 384K max output; thinking on by default (can be turned off); tools, JSON, vision input</td>
 <td><strong>0.15 / 0.60</strong> (cache hit $0.003)</td>
 <td>MIT</td>
 </tr>
@@ -610,7 +694,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p><strong>API compatibility:</strong> OpenAI Responses and Anthropic-format APIs are both supported.</p>
 <p><strong>#1 on OpenRouter by token volume</strong> (see §Leaders).</p>
 <p><strong>Clouds:</strong>
-- Azure sells V4-Pro and V4-Flash-0731, but <strong>not V4.1</strong>.
+- Azure sells V4-Pro and V4-Flash, plus V4.1-Flash and V4.1-Flash-1017 in preview (both to 2027-03-06).
 - Bedrock has only V3.2, V3.1 and R1.
 - Vertex MaaS has V4.1-Flash.</p>
 <p><strong>Caveat:</strong> consider data-residency and governance before sending customer data to the first-party API. MIT-licensed weights can be self-hosted.</p>
@@ -677,14 +761,21 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>2 / 10 (unverified)</td>
 <td>Custom "Kimi K3.1 Pro License", MIT-style with a revenue clause for MaaS providers (unverified)</td>
 </tr>
+<tr>
+<td><strong>Kimi K3.2 Flash</strong> (<a href="https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/">TechNode</a>)</td>
+<td>API 2026-12-28</td>
+<td>1M context; five effort levels, low to max</td>
+<td>0.30 / 1.20</td>
+<td>Weights not released as of 2027-01-01</td>
+</tr>
 </tbody>
 </table>
 <ul>
 <li><strong>Agentic note:</strong> you must pass <code>reasoning_content</code> and <code>tool_calls</code> back on every turn.</li>
-<li><strong>Open-weights leader on the AA Intelligence Index</strong> (47). Kimi K3 leads AA-LCR long context (88.7%).</li>
-<li><strong>K2 series:</strong> closed to new users from 10-31; retires by end of Dec 2026.</li>
+<li><strong>K3.1 Pro is the open-weights leader on the AA Intelligence Index</strong> (43 on v5.1). K3.2 Flash scores 44. Kimi K3 leads AA-LCR long context (88.7%).</li>
+<li><strong>K2 series:</strong> closed to new users from 10-31; planned to retire by the end of Dec 2026 (completion not confirmed).</li>
 <li><strong>Clouds:</strong><ul>
-<li>Azure sells only K2.5, K2.6 and K2.7-Code, so check the migration path.</li>
+<li>Azure sells K3.1 Pro (GA, to 2027-11-04). K2.5 retires there on 2027-01-26, and K2.6 and K2.7-Code on 2027-04-16.</li>
 <li>Bedrock has K3.1 Pro Highspeed and K3.</li>
 </ul>
 </li>
@@ -751,9 +842,9 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td><strong>MiniMax-M4</strong> (<a href="https://platform.minimax.io/docs/guides/pricing">pricing</a>)</td>
 <td>API 2026-12-03</td>
-<td>2.74T total / 66B active, 1M context (unverified)</td>
+<td>2.74T total / 66B active, 1M context (unverified). AA Index 43</td>
 <td>0.80 / 3.10</td>
-<td>Weights "soon"</td>
+<td>Weights promised, but not on Hugging Face as of 2027-01-01</td>
 <td>—</td>
 </tr>
 <tr>
@@ -878,7 +969,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td>Phi-4 family</td>
 <td>—</td>
 <td>MIT licence</td>
-<td>No Phi-5 found. Foundry lists <strong>no tool calling</strong> for Phi-4 models.</td>
+<td><strong>Azure retires the serverless versions on 2027-01-17</strong>; managed compute remains. No Phi-5 found. Foundry lists <strong>no tool calling</strong> for Phi-4 models.</td>
 </tr>
 </tbody>
 </table>
@@ -925,6 +1016,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <ul>
 <li><strong>Nemotron 4</strong> was announced 2026-12-01: Super due early 2027 (<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA</a>).</li>
 <li>Nemotron 3.5 Embed, Rerank and Parse shipped in October.</li>
+<li><strong>Nemotron 3.5 Decision</strong> (2026-12-15): 8.5B open weights under OpenMDW 1.1. It returns a probability per option for routing and tool choice (<a href="https://www.unite.ai/nvidia-releases-nemotron-3-5-decision-for-structured-agent-choices/">Unite.AI</a>).</li>
 </ul>
 <h2 id="16-specialised-models">16. Specialised models</h2>
 <table>
@@ -985,7 +1077,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><strong>Cohere Rerank 4 Pro / Fast</strong> (<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-cohere-rerank-4-0-in-microsoft-foundry/4477076">MS</a>)</td>
 <td>—</td>
 <td>—</td>
-<td><strong>Foundry</strong>. 32K context, 100+ languages. Rerank 3.5 is being phased out</td>
+<td><strong>Foundry</strong>. 32K context, 100+ languages. Rerank 3.5 is being phased out. Azure now also sells Rerank 5 Pro / Fast and retires Rerank 4 on 2027-09-14</td>
 </tr>
 <tr>
 <td>Reranker</td>
@@ -1059,10 +1151,17 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td>Voice-to-voice</td>
-<td><strong>Gemini 4 Live</strong></td>
+<td><strong>Gemini Live 1</strong> / Live Duplex 1</td>
+<td>2026-12-16</td>
+<td>about $0.023/min / $0.09/min</td>
+<td>0.55 s / 0.58 s; 90 / 91 on AA's Speech to Speech Index</td>
+</tr>
+<tr>
+<td>Voice-to-voice</td>
+<td>Gemini 4 Live</td>
 <td>2026-12-02</td>
 <td>about $0.023/min</td>
-<td>0.39 s, 98.3%</td>
+<td>0.41 s, 97.9%</td>
 </tr>
 <tr>
 <td>Voice-to-voice</td>
@@ -1146,7 +1245,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <p>Speech scores are from the <a href="https://artificialanalysis.ai/speech-to-speech">AA speech-to-speech</a>, <a href="https://artificialanalysis.ai/speech-to-text">AA STT</a> and <a href="https://artificialanalysis.ai/text-to-speech/leaderboard">AA TTS</a> leaderboards. The Tau Voice V2 score is from <a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">VentureBeat</a>.</p>
 <hr />
 <h2 id="priceperformance-tiers">Price/performance tiers</h2>
-<p>List prices are $ per 1M tokens, input / output, for short context. AA Index means the <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index</a>, checked 2026-12-10, at the model's highest effort.</p>
+<p>List prices are $ per 1M tokens, input / output, for short context. AA Index means the <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index</a> v5.1, checked 2027-01-01, at the model's highest effort. AA re-based the index on 2026-12-18, so these scores can't be compared with earlier ones.</p>
 <table>
 <thead>
 <tr>
@@ -1161,25 +1260,33 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tbody>
 <tr>
 <td><strong>Frontier</strong></td>
-<td>Claude Fable 5.2</td>
-<td>8 / 40</td>
+<td>Claude Opus 5.6</td>
+<td>4 / 20</td>
 <td><strong>65</strong></td>
 <td>Hosted on Anthropic</td>
-<td>Hardest long-horizon agent tasks</td>
+<td>Hardest long-horizon agent tasks, if retention terms fit</td>
 </tr>
 <tr>
 <td></td>
-<td>GPT-6.2 Astra</td>
+<td>Claude Fable 5.2</td>
 <td>8 / 40</td>
 <td>62</td>
-<td>✓</td>
+<td>Hosted on Anthropic</td>
+<td>Same, at a much higher cost per task</td>
+</tr>
+<tr>
+<td></td>
+<td>GPT-6.3 Astra</td>
+<td>8 / 40</td>
+<td>61</td>
+<td>✓ incl. EU data zone</td>
 <td>Hard reasoning</td>
 </tr>
 <tr>
 <td></td>
 <td>Gemini 4 Neon / Carbon</td>
 <td>3 / 15 · 4 / 20</td>
-<td>62 / 60</td>
+<td>59 / 55</td>
 <td>✗</td>
 <td>Hard reasoning</td>
 </tr>
@@ -1187,7 +1294,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td></td>
 <td>Claude Opus 5.5</td>
 <td>4 / 20</td>
-<td>59</td>
+<td>55</td>
 <td>✓ Azure-hosted</td>
 <td><strong>Orchestrator default</strong></td>
 </tr>
@@ -1195,47 +1302,47 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td></td>
 <td>Muse Wonder 1.0</td>
 <td>4 / 20</td>
-<td>—</td>
+<td>40</td>
 <td>(unverified)</td>
 <td>—</td>
 </tr>
 <tr>
 <td><strong>Workhorse</strong></td>
+<td>Claude Sonnet 5.6</td>
+<td>2 / 10</td>
+<td>59</td>
+<td>✓ Azure-hosted</td>
+<td>Specialist sub-agents, coding, documents</td>
+</tr>
+<tr>
+<td></td>
 <td>Claude Sonnet 5.5</td>
 <td>2 / 10</td>
-<td>56 (<a href="https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/">The Batch</a>)</td>
-<td>✓</td>
-<td>Specialist sub-agents, coding, documents</td>
+<td>52 (quoted by Anthropic)</td>
+<td>✓ Azure-hosted</td>
+<td>Same; thinking can be turned off</td>
+</tr>
+<tr>
+<td></td>
+<td>Gemini Helium / Gemini 4 Hydrogen</td>
+<td>1.50 / 7.50</td>
+<td>55 / 51</td>
+<td>✗</td>
+<td>Same</td>
 </tr>
 <tr>
 <td></td>
 <td>GPT-6.2 Sol</td>
 <td>2 / 10</td>
-<td>—</td>
+<td>54</td>
 <td>✓</td>
-<td>Same</td>
-</tr>
-<tr>
-<td></td>
-<td>Grok 4.7</td>
-<td>2 / 6</td>
-<td>—</td>
-<td>✓</td>
-<td>Same</td>
-</tr>
-<tr>
-<td></td>
-<td>Gemini 4 Hydrogen</td>
-<td>1.50 / 7.50</td>
-<td>—</td>
-<td>✗</td>
 <td>Same</td>
 </tr>
 <tr>
 <td></td>
 <td>GPT-6.1 Terra</td>
 <td>1 / 5</td>
-<td>—</td>
+<td>47</td>
 <td>✓</td>
 <td>Same</td>
 </tr>
@@ -1243,15 +1350,39 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td></td>
 <td>Amazon Ergo 1.0</td>
 <td>1 / 3</td>
-<td>—</td>
+<td>35</td>
 <td>✗</td>
 <td>Same</td>
 </tr>
 <tr>
+<td></td>
+<td>Grok 4.7</td>
+<td>2 / 6</td>
+<td>34</td>
+<td>✓</td>
+<td>Same</td>
+</tr>
+<tr>
 <td><strong>Fast / cheap</strong></td>
+<td>Kimi K3.2 Flash</td>
+<td>0.30 / 1.20</td>
+<td>44</td>
+<td>✗</td>
+<td>Cheap agent and coding work</td>
+</tr>
+<tr>
+<td></td>
+<td>DeepSeek V4.1 Flash 1214</td>
+<td>0.15 / 0.60 off-peak</td>
+<td>40</td>
+<td>V4.1 1017 (preview)</td>
+<td>Same</td>
+</tr>
+<tr>
+<td></td>
 <td>Claude Haiku 5.5</td>
 <td>0.10 / 0.50 (≤100K)</td>
-<td>43</td>
+<td>34</td>
 <td>✓</td>
 <td>Routing, classification, live-chat turns, compaction</td>
 </tr>
@@ -1259,14 +1390,14 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td></td>
 <td>GPT-6 Luna</td>
 <td>0.10 / 0.50</td>
-<td>—</td>
+<td>24</td>
 <td>✓</td>
 <td>Same</td>
 </tr>
 <tr>
 <td></td>
 <td>Gemini 3.8 Flash</td>
-<td>0.75 / 3.75, doubling Jan 2027</td>
+<td>1.50 / 7.50 since 2027-01-01</td>
 <td>—</td>
 <td>✗</td>
 <td>Same</td>
@@ -1281,14 +1412,6 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </tr>
 <tr>
 <td></td>
-<td>DeepSeek V4.1 Flash</td>
-<td>0.15 / 0.60 off-peak</td>
-<td>—</td>
-<td>V4-Flash only</td>
-<td>Same</td>
-</tr>
-<tr>
-<td></td>
 <td>Mistral Small 4</td>
 <td>0.15 / 0.60</td>
 <td>—</td>
@@ -1299,16 +1422,24 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <td><strong>Open-weight self-host</strong></td>
 <td>Kimi K3.1 Pro</td>
 <td>custom licence</td>
-<td>47</td>
-<td>K2.x only</td>
+<td>43</td>
+<td>✓</td>
 <td>Top open intelligence</td>
 </tr>
 <tr>
 <td></td>
 <td>DeepSeek V4-Pro / V4.1-Flash</td>
 <td>MIT</td>
+<td>— / 40</td>
+<td>✓ (V4.1 in preview)</td>
+<td>Top open intelligence</td>
+</tr>
+<tr>
+<td></td>
+<td>Mistral 5 Flash</td>
+<td>custom licence (revenue gate)</td>
+<td>37</td>
 <td>—</td>
-<td>V4 versions only</td>
 <td>Top open intelligence</td>
 </tr>
 <tr>
@@ -1387,7 +1518,7 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 </table>
 <hr />
 <h2 id="capability-leaders-by-task">Capability leaders by task</h2>
-<p>These are independent leaderboards unless marked "vendor". All were accessed 2026-12-10. Many pages carry no snapshot date, so "live" means the page as viewed that day.</p>
+<p>These are independent leaderboards unless marked "vendor". The AA index, ARC-AGI, Arena, HLE Diamond, speech-to-speech and OpenRouter rows were re-read on 2027-01-01; the rest were accessed 2026-12-10. Many pages carry no snapshot date, so "live" means the page as viewed that day.</p>
 <table>
 <thead>
 <tr>
@@ -1401,16 +1532,16 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tbody>
 <tr>
 <td>Overall intelligence</td>
-<td>AA Intelligence Index</td>
-<td>Claude Fable 5.2 (max) <strong>65</strong> · GPT-6.2 Astra (max) 62 · Gemini 4 Neon (xhigh) 62 · Gemini 4 Carbon (high) 60 · Claude Opus 5.5 (max) 59. Open-weights leader: Kimi K3.1 Pro <strong>47</strong></td>
-<td>live</td>
+<td>AA Intelligence Index v5.1</td>
+<td>Claude Opus 5.6 (max) <strong>65</strong> · Claude Fable 5.2 (max) 62 · GPT-6.3 Astra (max) 61 · Gemini 4 Neon (xhigh) 59 · Claude Sonnet 5.6 (max) 59. Open-weights leader: Kimi K3.1 Pro <strong>43</strong></td>
+<td>live, 2027-01-01</td>
 <td><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a></td>
 </tr>
 <tr>
 <td>Overall intelligence</td>
 <td>Epoch Capabilities Index</td>
-<td>Claude Fable 5.2: 173, a record (pre-launch testing, may change)</td>
-<td>2026-11-09</td>
+<td>GPT-6.3 Astra passed Claude Fable 5.2 (173) for a new record; its score wasn't readable on the page</td>
+<td>2026-12-15</td>
 <td><a href="https://epoch.ai/benchmarks">Epoch AI</a></td>
 </tr>
 <tr>
@@ -1479,8 +1610,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Agents</td>
 <td>Arena Agent Index</td>
-<td>Fable 5.2 1432 · Opus 5.5 1358 · Gemini 4 Carbon 1311</td>
-<td>live</td>
+<td>Fable 5.2 1441 · GPT-6.3 Astra 1395 · Opus 5.5 1383 · Opus 5.6 (high) 1380 · Sonnet 5.6 1349</td>
+<td>live, 2027-01-01</td>
 <td><a href="https://arena.ai/leaderboard">arena.ai</a></td>
 </tr>
 <tr>
@@ -1500,22 +1631,22 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Reasoning</td>
 <td>HLE Diamond (Scale)</td>
-<td>Fable 5.2 72.4 · GPT-6.2 Astra 66.9 · Gemini 4 Neon 65.3</td>
+<td>Fable 5.2 72.4 · Opus 5.6 69.0 · GPT-6.2 Astra 66.9</td>
 <td>undated</td>
 <td><a href="https://labs.scale.com/leaderboard">Scale Labs</a></td>
 </tr>
 <tr>
 <td>Reasoning</td>
 <td>ARC-AGI-2</td>
-<td>GPT-6.2 Astra 95.8% · GPT-6 Astra 95.0% · Gemini 4 Carbon 94.2% · GPT-6.1 Sol 94.2%. Effectively saturated</td>
-<td>11-17 / 09-02 / 11-10 / 09-29</td>
+<td>GPT-6.3 Astra 95.8% · GPT-6.2 Astra 95.8% · Claude Opus 5.6 95.4%. Effectively saturated</td>
+<td>12-11 / 11-17 / 12-21</td>
 <td><a href="https://arcprize.org/leaderboard">ARC Prize</a></td>
 </tr>
 <tr>
 <td>Reasoning</td>
 <td><strong>ARC-AGI-3 (Standard)</strong></td>
-<td>Claude Fable 5.2 <strong>81.2%</strong> · Tufa Labs 72.6% · GPT-6.2 Astra 70.3% · Gemini 4 Carbon 65.1%</td>
-<td>11-09 → 12-04</td>
+<td>Claude Opus 5.6 <strong>86.6%</strong> · GPT-6.3 Astra 83.0% · Claude Fable 5.2 81.2%</td>
+<td>12-21 / 12-11 / 11-09</td>
 <td><a href="https://arcprize.org/leaderboard">ARC Prize</a></td>
 </tr>
 <tr>
@@ -1563,8 +1694,8 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Speech-to-speech (quality / latency)</td>
 <td>AA Big Bench Audio</td>
-<td>Ming-3.0-audio-flash 99.8% / 1.12 s · Phonic 1.1 99.5% / 0.80 s · Eleven Realtime v1 98.8% / 0.57 s · <strong>Gemini 4 Live 98.3% / 0.39 s</strong></td>
-<td>Nov 2026</td>
+<td>Ming-3.0-audio-flash 99.8% / 1.12 s · Phonic 1.1 99.5% / 0.80 s · Eleven Realtime v1 98.8% / 0.57 s · Gemini 4 Live 97.9% / 0.41 s · Gemini Live 1 96.9% / 0.55 s. On AA's combined Speech to Speech Index: <strong>Gemini Live Duplex 1 91</strong> · Gemini Live 1 90 · Phonic 1.1 90</td>
+<td>live, 2027-01-01</td>
 <td><a href="https://artificialanalysis.ai/speech-to-speech">Artificial Analysis</a></td>
 </tr>
 <tr>
@@ -1577,28 +1708,28 @@ footer{color:var(--muted);font-size:.85em;border-top:1px solid var(--line);paddi
 <tr>
 <td>Human preference, text</td>
 <td>Arena Text Elo</td>
-<td><strong>Gemini 4 Carbon 1527</strong> · Gemini 4 Argon 1520 · Gemini 4 Neon 1512 · Muse Wonder 1512 · Claude Opus 5.5 1507</td>
-<td>2026-11-22</td>
+<td><strong>GPT-6.3 Astra 1551</strong> · Gemini 4 Carbon 1531 · Gemini 4 Argon 1523 · Gemini 4 Neon 1519 · Muse Wonder 1514 (Opus 5.6 not in the top 15)</td>
+<td>2026-12-28</td>
 <td><a href="https://arena.ai/leaderboard/chat/text">arena.ai</a></td>
 </tr>
 <tr>
 <td>Human preference, webdev</td>
 <td>Arena WebDev Elo</td>
-<td><strong>Claude Fable 5.2 1817 · Claude Opus 5.5 1817</strong> · Sonnet 5.5 1772 · GPT-6.2 Astra 1769</td>
-<td>2026-12-06</td>
+<td><strong>GPT-6.3 Astra 1933</strong> · Claude Opus 5.6 1914 · Claude Opus 5.5 1821 · Claude Fable 5.2 1816 · GPT-6.2 Astra 1778</td>
+<td>2026-12-29</td>
 <td><a href="https://arena.ai/leaderboard/code/webdev">arena.ai</a></td>
 </tr>
 <tr>
 <td>Real-world usage</td>
 <td>OpenRouter weekly tokens</td>
-<td>DeepSeek V4.1 Flash-1017 about 71.7T · GLM 5.3 Flash 14.4T · Claude Opus 5.5 10.8T · GPT-6 Luna 7.9T · Kimi K3.1 Pro 6.7T</td>
-<td>week to 12-10</td>
+<td>DeepSeek V4.1 Flash-1214 125.4T · DeepSeek V4.1 Flash-1017 26.7T · Hy4.1 flash 24.9T · DeepSeek V4.1 Flash 9.3T · GPT-6 Luna 7.1T (Claude Opus 5.5 is #10 with 4T)</td>
+<td>weekly, read 2027-01-01</td>
 <td><a href="https://openrouter.ai/rankings">OpenRouter</a></td>
 </tr>
 </tbody>
 </table>
 <p>LMArena now lives at arena.ai.</p>
-<p><strong>Vendor-reported vs independent numbers: examples</strong>
+<p><strong>Vendor-reported vs independent numbers: examples</strong> (as of 2026-12-10, before GPT-6.3 Astra and Opus 5.6)
 1. <strong>ARC-AGI-3.</strong> Press reported GPT-6.2 Astra as "first to 100%". On arcprize.org that 100% is on the separate provider-adapter track. On the Standard track it scores 70.3%, behind Fable 5.2 at 81.2%.
 2. <strong>Terminal-Bench.</strong> Anthropic's launch tables use TB 4.0, with Sonnet 5.5 at 70.6% and Opus 5.5 at 66.4%. The independent TB 4.1 board shows the Claude models at 63.9–65.8% ±2.8 and a GitHub Copilot harness on top at 71.2%. Scores depend on both the harness and the benchmark version.
 3. <strong>Gemini 4 Carbon.</strong> Google's "best on nearly every benchmark" claim rests on its own evals. Independently it is #1 on Arena Text and MultiChallenge, but #4 on the AA Index.
